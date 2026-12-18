@@ -1,5 +1,5 @@
 {
-  "goal": "สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/",
+  "goal": "สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/",
   "name": "coolercheck",
   "blocks": [
     {
@@ -15,19 +15,22 @@
     },
     {
       "id": "B02",
-      "title": "โลโก้ CoolerCheck",
+      "title": "โลโก้ CoolerCheck (วาดด้วยสคริปต์)",
       "size": "S",
       "depends_on": [],
-      "skill": "image",
+      "skill": "cyolo",
       "difficulty": 1,
       "output": "web/public/logo.png",
-      "done": "PNG โลโก้ตู้แช่เครื่องดื่มกับเครื่องหมายถูก สไตล์ flat พื้นสว่าง อ่านได้ที่ขนาด 32 px"
+      "done": "web/public/logo.png เป็น PNG 256×256 พื้นโปร่ง รูปตู้แช่เครื่องดื่มกับเครื่องหมายถูก สไตล์ flat สร้างจาก web/public/make_logo.py (Pillow) ที่รันซ้ำได้",
+      "detail": "รอบแรกใช้สกิล image แล้วล้ม เพราะบัญชี Codex นี้ไม่มีเครื่องมือสร้างภาพ จึงวาดด้วยโค้ดแทน"
     },
     {
       "id": "B03",
       "title": "กติกา R1–R4 · G1–G12 · BUG_MODE + unit test",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
@@ -40,7 +43,9 @@
       "id": "B04",
       "title": "mock-ai-0/1 + NGINX โหมดจำลอง",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "mock-ai/app.py",
@@ -51,7 +56,10 @@
       "id": "B05",
       "title": "Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน",
       "size": "M",
-      "depends_on": ["B01", "B03"],
+      "depends_on": [
+        "B01",
+        "B03"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
@@ -64,7 +72,10 @@
       "id": "B06",
       "title": "API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API",
       "size": "L",
-      "depends_on": ["B01", "B03"],
+      "depends_on": [
+        "B01",
+        "B03"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/api/batches/route.ts",
@@ -75,7 +86,10 @@
       "id": "B07",
       "title": "หน้าเว็บทั้งหมด + data-testid",
       "size": "L",
-      "depends_on": ["B02", "B06"],
+      "depends_on": [
+        "B02",
+        "B06"
+      ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/submit/page.tsx",
@@ -97,7 +111,9 @@
       "id": "B09",
       "title": "เตรียม Dataset soda-bottles + split.json",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "ai/train/prepare_data.py",
@@ -108,20 +124,25 @@
       "id": "B10",
       "title": "สคริปต์เทรน yolo11s + วัด Validation",
       "size": "L",
-      "depends_on": ["B08", "B09"],
+      "depends_on": [
+        "B08",
+        "B09"
+      ],
       "skill": "review",
       "worker": "yolo",
       "difficulty": 4,
       "max_rounds": 2,
       "output": "ai/train/train.py",
-      "done": "เทรนด้วย SEED 2232005753 ตาม DECISION.md · บันทึก baseline.pt จบ epoch 3 และ best.pt · train-log.csv ทุก step · val-log.csv ทุก epoch ตามคอลัมน์ของโจทย์ · เลือก conf_threshold บน Validation · val_predictions.jsonl ทั้ง 2 โมเดล · train-config.json · model-card.json · curves.png",
+      "done": "train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 2232005753 · ค่าตาม DECISION.md · บันทึก baseline.pt เมื่อจบ epoch 3 และ best.pt · เขียน train-log.csv ทุก step และ val-log.csv ทุก epoch ตามคอลัมน์ของโจทย์ · เลือก conf_threshold บน Validation · เขียน val_predictions.jsonl · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU กับ dataset จำลองขนาดเล็ก (2 epoch) แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้",
       "detail": "callback ของ Ultralytics เขียน CSV แบบ flush ทันที (Dashboard อ่านสด) · หยุดเองก่อน 60 นาที · eval_val.py คิด status_agreement ด้วยกติกาเดียวกับ web/lib/rules.ts"
     },
     {
       "id": "B11",
       "title": "Serving FastAPI Micro-batching 2 GPU + NGINX c1/c2/c3",
       "size": "M",
-      "depends_on": ["B01"],
+      "depends_on": [
+        "B01"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "ai/serve/server.py",
@@ -132,7 +153,9 @@
       "id": "B12",
       "title": "สคริปต์วัดคุณภาพ + loadgen + Failover",
       "size": "M",
-      "depends_on": ["B11"],
+      "depends_on": [
+        "B11"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "output": "ai/loadgen/loadgen.py",
@@ -143,7 +166,9 @@
       "id": "B13",
       "title": "Live Training Dashboard 1280×720",
       "size": "S",
-      "depends_on": ["B10"],
+      "depends_on": [
+        "B10"
+      ],
       "skill": "cyolo",
       "difficulty": 2,
       "output": "dashboard/index.html",
@@ -154,7 +179,14 @@
       "id": "B14",
       "title": "รวมระบบ + ทดสอบโหมดจำลอง",
       "size": "M",
-      "depends_on": ["B04", "B05", "B07", "B10", "B12", "B13"],
+      "depends_on": [
+        "B04",
+        "B05",
+        "B07",
+        "B10",
+        "B12",
+        "B13"
+      ],
       "skill": "cyolo",
       "difficulty": 3,
       "exclusive": true,

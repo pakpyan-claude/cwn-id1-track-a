@@ -1,74 +1,86 @@
 {
  "name": "coolercheck",
- "goal": "สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/",
- "created": "2026-12-18T21:56:16+07:00",
- "max_agents": 6,
+ "goal": "สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/",
+ "created": "2026-12-18T22:51:54",
+ "quota_source": "โควตาจริง (team.py quota --json) · ความพร้อม: team.py check --json",
+ "assumed": false,
  "accounts": [
-  {
-   "account": "cyolo1",
-   "kind": "cyolo",
-   "logged_in": true,
-   "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-19T02:56:13+07:00",
-   "week_used": 0,
-   "week_reset": "2026-12-25T21:56:13+07:00",
-   "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T21:56:13+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
-   "slots": 3
-  },
   {
    "account": "yolo1",
    "kind": "yolo",
-   "logged_in": true,
-   "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-19T02:56:13+07:00",
+   "assumed": false,
+   "session_used": 0,
    "week_used": 0,
-   "week_reset": "2026-12-25T21:56:13+07:00",
-   "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T21:56:13+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
-   "slots": 3
+   "session_reset": "2026-12-19 03:20:00",
+   "week_reset": "2026-12-19 15:00:00",
+   "note": "",
+   "as_of": "2026-12-18T22:51:47+07:00",
+   "slots": 3,
+   "headroom": 100.0,
+   "left_after_plan": {
+    "session": 67.2,
+    "week": 95.88
+   }
   },
   {
    "account": "yolo2",
    "kind": "yolo",
-   "logged_in": true,
-   "plan": "default",
-   "assumed": true,
-   "session_used": 20,
-   "session_reset": "2026-12-19T02:56:13+07:00",
+   "assumed": false,
+   "session_used": 12,
+   "week_used": 58,
+   "session_reset": "2026-12-19 02:50:00",
+   "week_reset": "2026-12-21 06:00:00",
+   "note": "",
+   "as_of": "2026-12-18T22:51:50+07:00",
+   "slots": 3,
+   "headroom": 42.0,
+   "left_after_plan": {
+    "session": 87.5,
+    "week": 41.94
+   }
+  },
+  {
+   "account": "cyolo1",
+   "kind": "cyolo",
+   "assumed": false,
+   "session_used": 50,
    "week_used": 0,
-   "week_reset": "2026-12-25T21:56:13+07:00",
-   "cap_week": 100,
-   "headroom_session": 80,
-   "headroom_week": 100,
-   "headroom": 80,
-   "expires": "2026-12-25T21:56:13+07:00",
-   "hours_left": 168.0,
-   "use_first": 0.125,
-   "score": 39.5,
-   "slots": 3
+   "session_reset": "2027-01-17 22:47:00",
+   "week_reset": "2027-01-17 22:47:00",
+   "note": "ไม่มีข้อมูล session → ถือว่าใช้ 50%",
+   "as_of": "2026-12-18T22:47:25+07:00",
+   "slots": 3,
+   "headroom": 50.0,
+   "left_after_plan": {
+    "session": 16.5,
+    "week": 95.78
+   }
   }
  ],
- "notes": [
-  "ทุกบัญชีเป็นค่าสมมติ (--accounts มี % ครบ) → ไม่ได้เรียก team.py check/quota"
- ],
- "calib_k": {},
+ "excluded": [],
+ "cfg": {
+  "max_agents": 8,
+  "per_account_max": {
+   "yolo": 3,
+   "cyolo": 3
+  },
+  "weights": {
+   "urgency": 0.4,
+   "fit": 0.2,
+   "session": 0.15,
+   "speed": 0.15,
+   "load": -0.1,
+   "bonus": 0.0
+  },
+  "size_mtok": {
+   "S": 0.6,
+   "M": 1.5,
+   "L": 3.0
+  }
+ },
+ "k": {
+  "yolo": 1.18
+ },
  "critical_path": [
   "B01",
   "B03",
@@ -92,14 +104,31 @@
   "B02": 5.1,
   "B08": 5.7
  },
- "peak_agents": 6,
+ "cost": {
+  "B01": 0.6,
+  "B02": 0.6,
+  "B03": 1.5,
+  "B04": 1.5,
+  "B05": 1.5,
+  "B06": 3.0,
+  "B07": 3.0,
+  "B08": 0.6,
+  "B09": 1.5,
+  "B10": 3.0,
+  "B11": 1.5,
+  "B12": 1.5,
+  "B13": 0.6,
+  "B14": 1.5
+ },
+ "makespan_min": 125.9,
+ "peak": 5,
  "rounds": [
   {
    "t_min": 0.0,
    "start": [
     "B01",
-    "B08",
-    "B02"
+    "B02",
+    "B08"
    ]
   },
   {
@@ -129,377 +158,711 @@
    ]
   },
   {
-   "t_min": 44.4,
+   "t_min": 48.1,
    "start": [
     "B06",
     "B05"
    ]
   },
   {
-   "t_min": 64.0,
+   "t_min": 71.5,
    "start": [
     "B13"
    ]
   },
   {
-   "t_min": 69.4,
+   "t_min": 77.6,
    "start": [
     "B07"
    ]
   },
   {
-   "t_min": 94.4,
+   "t_min": 107.1,
    "start": [
     "B14"
    ]
   }
  ],
- "assign": {
+ "blocks": {
   "B01": {
    "id": "B01",
+   "status": "planned",
+   "start_min": 0.0,
+   "end_min": 7.5,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 0.6,
+     "score": 19.1,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.002,
+      "session": 0.484,
+      "speed": 0.7,
+      "load": 0.0
+     },
+     "why": "cyolo1 19.1 (U=0.032 F=0.002 S=0.484 S=0.7 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "alts": [],
+     "start_min": 0.0,
+     "end_min": 7.5
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 19.1 (U=0.032 F=0.002 S=0.484 S=0.7 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
    "skill": "cyolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 27.3,
-     "need": 0.6,
-     "why": "cyolo1 27.3 (U=0.125 F=0.002 S=0.784 S=0.7 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.0,
-   "end": 0.125,
-   "dur_base_h": 0.125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 27.3
-  },
-  "B08": {
-   "id": "B08",
-   "skill": "debate",
-   "accounts": [
-    {
-     "role": "candidate",
-     "account": "yolo1",
-     "score": 25.7,
-     "need": 0.6,
-     "why": "yolo1 25.7 (U=0.125 F=0.002 S=0.784 S=0.594 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2% · อันดับ 2 yolo2 25.7",
-     "alts": [
-      "yolo2 25.7"
-     ]
-    },
-    {
-     "role": "candidate",
-     "account": "cyolo1",
-     "score": 19.5,
-     "need": 0.6,
-     "why": "cyolo1 19.5 (U=0.125 F=0.002 S=0.769 S=0.416 L=0.333) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
-     "alts": []
-    },
-    {
-     "role": "judge",
-     "account": "yolo2",
-     "score": 25.9,
-     "need": 0.18,
-     "why": "yolo2 25.9 (U=0.125 F=0.001 S=0.795 S=0.594 L=0.0) · 0.18M ≈ 5ชม. 0.47% / สัปดาห์ 0.06%",
-     "alts": []
-    }
-   ],
-   "account": "yolo1",
-   "start": 0.0,
-   "end": 0.15,
-   "dur_base_h": 0.15,
-   "k": 1.0,
-   "status": "planned",
-   "score": 25.7
+   "title": "โครงโปรเจกต์ docker compose + DB schema",
+   "size": "S",
+   "difficulty": 2,
+   "depends_on": [],
+   "output": "docker-compose.yml",
+   "exclusive": false
   },
   "B02": {
    "id": "B02",
+   "status": "planned",
+   "start_min": 0.0,
+   "end_min": 7.5,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 0.6,
+     "score": 10.6,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.002,
+      "session": 0.469,
+      "speed": 0.372,
+      "load": 0.333
+     },
+     "why": "cyolo1 10.6 (U=0.032 F=0.002 S=0.469 S=0.372 L=0.333) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "alts": [],
+     "start_min": 0.0,
+     "end_min": 7.5
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 10.6 (U=0.032 F=0.002 S=0.469 S=0.372 L=0.333) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
    "skill": "image",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 15.2,
-     "need": 0.6,
-     "why": "cyolo1 15.2 (U=0.125 F=0.002 S=0.753 S=0.372 L=0.667) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.0,
-   "end": 0.125,
-   "dur_base_h": 0.125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 15.2
-  },
-  "B09": {
-   "id": "B09",
-   "skill": "cyolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 19.7,
-     "need": 1.5,
-     "why": "cyolo1 19.7 (U=0.125 F=0.005 S=0.714 S=0.482 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.125,
-   "end": 0.4375,
-   "dur_base_h": 0.3125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 19.7
-  },
-  "B11": {
-   "id": "B11",
-   "skill": "cyolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 13.5,
-     "need": 1.5,
-     "why": "cyolo1 13.5 (U=0.125 F=0.005 S=0.675 S=0.328 L=0.667) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.125,
-   "end": 0.4375,
-   "dur_base_h": 0.3125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 13.5
-  },
-  "B04": {
-   "id": "B04",
-   "skill": "cyolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 11.2,
-     "need": 1.5,
-     "why": "cyolo1 11.2 (U=0.125 F=0.005 S=0.636 S=0.218 L=0.667) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.15,
-   "end": 0.4625,
-   "dur_base_h": 0.3125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 11.2
-  },
-  "B12": {
-   "id": "B12",
-   "skill": "cyolo",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 14.0,
-     "need": 1.5,
-     "why": "cyolo1 14.0 (U=0.125 F=0.005 S=0.597 S=0.218 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
-     "alts": []
-    }
-   ],
-   "account": "cyolo1",
-   "start": 0.4375,
-   "end": 0.75,
-   "dur_base_h": 0.3125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 14.0
+   "title": "โลโก้ CoolerCheck",
+   "size": "S",
+   "difficulty": 1,
+   "depends_on": [],
+   "output": "web/public/logo.png",
+   "exclusive": false
   },
   "B03": {
    "id": "B03",
-   "skill": "review",
-   "accounts": [
-    {
-     "role": "worker",
-     "account": "yolo2",
-     "score": 30.5,
-     "need": 1.5,
-     "why": "yolo2 30.5 (U=0.125 F=0.005 S=0.756 S=0.938 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo1 30.3",
-     "alts": [
-      "yolo1 30.3"
-     ]
-    },
-    {
-     "role": "reviewer",
-     "account": "cyolo1",
-     "score": 17.0,
-     "need": 0.45,
-     "why": "cyolo1 17.0 (U=0.125 F=0.002 S=0.585 S=0.657 L=0.667) · 0.45M ≈ 5ชม. 1.17% / สัปดาห์ 0.15%",
-     "alts": []
-    }
-   ],
-   "account": "yolo2",
-   "start": 0.4375,
-   "end": 0.7395833333333333,
-   "dur_base_h": 0.3021,
-   "k": 1.0,
    "status": "planned",
-   "score": 30.5
-  },
-  "B10": {
-   "id": "B10",
-   "skill": "review",
-   "accounts": [
+   "start_min": 26.2,
+   "end_min": 48.1,
+   "roles": [
     {
-     "role": "worker",
+     "role": "ผู้ทำ",
      "account": "yolo1",
-     "score": 23.8,
-     "need": 3.0,
-     "why": "yolo1 23.8 (U=0.125 F=0.01 S=0.706 S=0.531 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 20.0",
+     "kind": "yolo",
+     "cost": 1.5,
+     "score": 52.3,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.005,
+      "session": 0.945,
+      "speed": 0.938,
+      "load": 0.0
+     },
+     "why": "yolo1 52.3 (U=0.598 F=0.005 S=0.945 S=0.938 L=0.0) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 39.0",
      "alts": [
-      "yolo2 20.0"
-     ]
+      "yolo2 39.0"
+     ],
+     "start_min": 26.2,
+     "end_min": 38.7
     },
     {
-     "role": "reviewer",
+     "role": "ผู้ตรวจ",
      "account": "cyolo1",
-     "score": 12.4,
-     "need": 0.9,
-     "why": "cyolo1 12.4 (U=0.125 F=0.003 S=0.562 S=0.372 L=0.667) · 0.90M ≈ 5ชม. 2.34% / สัปดาห์ 0.29%",
-     "alts": []
+     "kind": "cyolo",
+     "cost": 0.75,
+     "score": 8.7,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.003,
+      "session": 0.278,
+      "speed": 0.657,
+      "load": 0.667
+     },
+     "why": "cyolo1 8.7 (U=0.032 F=0.003 S=0.278 S=0.657 L=0.667) · 0.75M tok ≈ 5ชม. 1.95% / สัปดาห์ 0.24%",
+     "alts": [],
+     "start_min": 38.7,
+     "end_min": 48.1
     }
    ],
-   "account": "yolo1",
-   "start": 0.4625,
-   "end": 1.0666666666666667,
-   "dur_base_h": 0.6042,
    "k": 1.0,
-   "status": "planned",
-   "score": 23.8
-  },
-  "B06": {
-   "id": "B06",
-   "skill": "yolo",
    "accounts": [
+    "yolo1",
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: yolo1 52.3 (U=0.598 F=0.005 S=0.945 S=0.938 L=0.0) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 39.0 | ผู้ตรวจ: cyolo1 8.7 (U=0.032 F=0.003 S=0.278 S=0.657 L=0.667) · 0.75M tok ≈ 5ชม. 1.95% / สัปดาห์ 0.24%",
+   "skill": "review",
+   "title": "กติกา R1–R4 · G1–G12 · BUG_MODE + unit test",
+   "size": "M",
+   "difficulty": 4,
+   "depends_on": [
+    "B01"
+   ],
+   "output": "web/lib/rules.ts",
+   "exclusive": false
+  },
+  "B04": {
+   "id": "B04",
+   "status": "planned",
+   "start_min": 9.0,
+   "end_min": 27.8,
+   "roles": [
     {
-     "role": "worker",
-     "account": "yolo2",
-     "score": 27.1,
-     "need": 3.0,
-     "why": "yolo2 27.1 (U=0.125 F=0.01 S=0.678 S=0.781 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo1 23.0",
-     "alts": [
-      "yolo1 23.0"
-     ]
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 3.0,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.336,
+      "speed": 0.218,
+      "load": 0.667
+     },
+     "why": "cyolo1 3.0 (U=0.032 F=0.005 S=0.336 S=0.218 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 9.0,
+     "end_min": 27.8
     }
    ],
-   "account": "yolo2",
-   "start": 0.7395833333333333,
-   "end": 1.15625,
-   "dur_base_h": 0.4167,
    "k": 1.0,
-   "status": "planned",
-   "score": 27.1
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 3.0 (U=0.032 F=0.005 S=0.336 S=0.218 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "cyolo",
+   "title": "mock-ai-0/1 + NGINX โหมดจำลอง",
+   "size": "M",
+   "difficulty": 2,
+   "depends_on": [
+    "B01"
+   ],
+   "output": "mock-ai/app.py",
+   "exclusive": false
   },
   "B05": {
    "id": "B05",
-   "skill": "review",
-   "accounts": [
+   "status": "planned",
+   "start_min": 48.1,
+   "end_min": 70.0,
+   "roles": [
     {
-     "role": "worker",
+     "role": "ผู้ทำ",
      "account": "yolo1",
-     "score": 16.5,
-     "need": 1.5,
-     "why": "yolo1 16.5 (U=0.125 F=0.005 S=0.667 S=0.312 L=0.333) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 16.0",
+     "kind": "yolo",
+     "cost": 1.5,
+     "score": 33.3,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.005,
+      "session": 0.75,
+      "speed": 0.312,
+      "load": 0.667
+     },
+     "why": "yolo1 33.3 (U=0.598 F=0.005 S=0.75 S=0.312 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 29.6",
      "alts": [
-      "yolo2 16.0"
-     ]
+      "yolo2 29.6"
+     ],
+     "start_min": 48.1,
+     "end_min": 60.6
     },
     {
-     "role": "reviewer",
+     "role": "ผู้ตรวจ",
      "account": "cyolo1",
-     "score": 9.9,
-     "need": 0.45,
-     "why": "cyolo1 9.9 (U=0.125 F=0.002 S=0.55 S=0.218 L=0.667) · 0.45M ≈ 5ชม. 1.17% / สัปดาห์ 0.15%",
-     "alts": []
+     "kind": "cyolo",
+     "cost": 0.75,
+     "score": 4.6,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.003,
+      "session": 0.219,
+      "speed": 0.218,
+      "load": 0.333
+     },
+     "why": "cyolo1 4.6 (U=0.032 F=0.003 S=0.219 S=0.218 L=0.333) · 0.75M tok ≈ 5ชม. 1.95% / สัปดาห์ 0.24%",
+     "alts": [],
+     "start_min": 60.6,
+     "end_min": 70.0
     }
    ],
-   "account": "yolo1",
-   "start": 0.7395833333333333,
-   "end": 1.0416666666666665,
-   "dur_base_h": 0.3021,
    "k": 1.0,
-   "status": "planned",
-   "score": 16.5
-  },
-  "B13": {
-   "id": "B13",
-   "skill": "cyolo",
    "accounts": [
+    "yolo1",
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: yolo1 33.3 (U=0.598 F=0.005 S=0.75 S=0.312 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49% · อันดับ 2 yolo2 29.6 | ผู้ตรวจ: cyolo1 4.6 (U=0.032 F=0.003 S=0.219 S=0.218 L=0.333) · 0.75M tok ≈ 5ชม. 1.95% / สัปดาห์ 0.24%",
+   "skill": "review",
+   "title": "Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน",
+   "size": "M",
+   "difficulty": 4,
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "output": "web/lib/dispatcher.ts",
+   "exclusive": false
+  },
+  "B06": {
+   "id": "B06",
+   "status": "planned",
+   "start_min": 48.1,
+   "end_min": 77.6,
+   "roles": [
     {
-     "role": "worker",
-     "account": "cyolo1",
-     "score": 15.4,
-     "need": 0.6,
-     "why": "cyolo1 15.4 (U=0.125 F=0.002 S=0.535 S=0.153 L=0.0) · 0.60M ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
-     "alts": []
+     "role": "ผู้ทำ",
+     "account": "yolo1",
+     "kind": "yolo",
+     "cost": 3.0,
+     "score": 44.3,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.01,
+      "session": 0.789,
+      "speed": 0.781,
+      "load": 0.333
+     },
+     "why": "yolo1 44.3 (U=0.598 F=0.01 S=0.789 S=0.781 L=0.333) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 36.2",
+     "alts": [
+      "yolo2 36.2"
+     ],
+     "start_min": 48.1,
+     "end_min": 77.6
     }
    ],
-   "account": "cyolo1",
-   "start": 1.0666666666666667,
-   "end": 1.1916666666666667,
-   "dur_base_h": 0.125,
-   "k": 1.0,
-   "status": "planned",
-   "score": 15.4
+   "k": 1.18,
+   "accounts": [
+    "yolo1"
+   ],
+   "why": "ผู้ทำ: yolo1 44.3 (U=0.598 F=0.01 S=0.789 S=0.781 L=0.333) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 36.2",
+   "skill": "yolo",
+   "title": "API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API",
+   "size": "L",
+   "difficulty": 3,
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "output": "web/app/api/batches/route.ts",
+   "exclusive": false
   },
   "B07": {
    "id": "B07",
-   "skill": "yolo",
-   "accounts": [
+   "status": "planned",
+   "start_min": 77.6,
+   "end_min": 107.1,
+   "roles": [
     {
-     "role": "worker",
-     "account": "yolo2",
-     "score": 21.2,
-     "need": 3.0,
-     "why": "yolo2 21.2 (U=0.125 F=0.01 S=0.6 S=0.469 L=0.0) · 3.00M ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo1 21.1",
+     "role": "ผู้ทำ",
+     "account": "yolo1",
+     "kind": "yolo",
+     "cost": 3.0,
+     "score": 41.2,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.01,
+      "session": 0.672,
+      "speed": 0.469,
+      "load": 0.0
+     },
+     "why": "yolo1 41.2 (U=0.598 F=0.01 S=0.672 S=0.469 L=0.0) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 31.6",
      "alts": [
-      "yolo1 21.1"
-     ]
+      "yolo2 31.6"
+     ],
+     "start_min": 77.6,
+     "end_min": 107.1
     }
    ],
-   "account": "yolo2",
-   "start": 1.15625,
-   "end": 1.5729166666666665,
-   "dur_base_h": 0.4167,
-   "k": 1.0,
+   "k": 1.18,
+   "accounts": [
+    "yolo1"
+   ],
+   "why": "ผู้ทำ: yolo1 41.2 (U=0.598 F=0.01 S=0.672 S=0.469 L=0.0) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 31.6",
+   "skill": "yolo",
+   "title": "หน้าเว็บทั้งหมด + data-testid",
+   "size": "L",
+   "difficulty": 3,
+   "depends_on": [
+    "B02",
+    "B06"
+   ],
+   "output": "web/app/submit/page.tsx",
+   "exclusive": false
+  },
+  "B08": {
+   "id": "B08",
    "status": "planned",
-   "score": 21.2
+   "start_min": 0.0,
+   "end_min": 9.0,
+   "roles": [
+    {
+     "role": "ผู้ตอบ A",
+     "account": "yolo1",
+     "kind": "yolo",
+     "cost": 0.6,
+     "score": 47.6,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.002,
+      "session": 0.984,
+      "speed": 0.594,
+      "load": 0.0
+     },
+     "why": "yolo1 47.6 (U=0.598 F=0.002 S=0.984 S=0.594 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2% · อันดับ 2 yolo2 34.1",
+     "alts": [
+      "yolo2 34.1"
+     ],
+     "start_min": 0.0,
+     "end_min": 5.0
+    },
+    {
+     "role": "ผู้ตอบ B",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 0.6,
+     "score": 7.7,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.002,
+      "session": 0.453,
+      "speed": 0.416,
+      "load": 0.667
+     },
+     "why": "cyolo1 7.7 (U=0.032 F=0.002 S=0.453 S=0.416 L=0.667) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "alts": [],
+     "start_min": 0.0,
+     "end_min": 7.5
+    },
+    {
+     "role": "ผู้ตัดสิน",
+     "account": "yolo2",
+     "kind": "yolo",
+     "cost": 0.18,
+     "score": 34.2,
+     "parts": {
+      "urgency": 0.303,
+      "fit": 0.001,
+      "session": 0.875,
+      "speed": 0.594,
+      "load": 0.0
+     },
+     "why": "yolo2 34.2 (U=0.303 F=0.001 S=0.875 S=0.594 L=0.0) · 0.18M tok ≈ 5ชม. 0.47% / สัปดาห์ 0.06%",
+     "alts": [],
+     "start_min": 7.5,
+     "end_min": 9.0
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "yolo1",
+    "cyolo1",
+    "yolo2"
+   ],
+   "why": "ผู้ตอบ A: yolo1 47.6 (U=0.598 F=0.002 S=0.984 S=0.594 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2% · อันดับ 2 yolo2 34.1 | ผู้ตอบ B: cyolo1 7.7 (U=0.032 F=0.002 S=0.453 S=0.416 L=0.667) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2% | ผู้ตัดสิน: yolo2 34.2 (U=0.303 F=0.001 S=0.875 S=0.594 L=0.0) · 0.18M tok ≈ 5ชม. 0.47% / สัปดาห์ 0.06%",
+   "skill": "debate",
+   "title": "เลือก epoch · imgsz · วิธีเลือก conf_threshold",
+   "size": "S",
+   "difficulty": 3,
+   "depends_on": [],
+   "output": "ai/train/DECISION.md",
+   "exclusive": false
+  },
+  "B09": {
+   "id": "B09",
+   "status": "planned",
+   "start_min": 7.5,
+   "end_min": 26.2,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 11.5,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.414,
+      "speed": 0.482,
+      "load": 0.333
+     },
+     "why": "cyolo1 11.5 (U=0.032 F=0.005 S=0.414 S=0.482 L=0.333) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 7.5,
+     "end_min": 26.2
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 11.5 (U=0.032 F=0.005 S=0.414 S=0.482 L=0.333) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "cyolo",
+   "title": "เตรียม Dataset soda-bottles + split.json",
+   "size": "M",
+   "difficulty": 2,
+   "depends_on": [
+    "B01"
+   ],
+   "output": "ai/train/prepare_data.py",
+   "exclusive": false
+  },
+  "B10": {
+   "id": "B10",
+   "status": "planned",
+   "start_min": 27.8,
+   "end_min": 71.5,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "yolo1",
+     "kind": "yolo",
+     "cost": 3.0,
+     "score": 41.8,
+     "parts": {
+      "urgency": 0.598,
+      "fit": 0.01,
+      "session": 0.867,
+      "speed": 0.531,
+      "load": 0.333
+     },
+     "why": "yolo1 41.8 (U=0.598 F=0.01 S=0.867 S=0.531 L=0.333) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 32.5",
+     "alts": [
+      "yolo2 32.5"
+     ],
+     "start_min": 27.8,
+     "end_min": 52.8
+    },
+    {
+     "role": "ผู้ตรวจ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 3.9,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.239,
+      "speed": 0.372,
+      "load": 0.667
+     },
+     "why": "cyolo1 3.9 (U=0.032 F=0.005 S=0.239 S=0.372 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 52.8,
+     "end_min": 71.5
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "yolo1",
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: yolo1 41.8 (U=0.598 F=0.01 S=0.867 S=0.531 L=0.333) · 3.00M tok ≈ 5ชม. 7.8% / สัปดาห์ 0.98% · อันดับ 2 yolo2 32.5 | ผู้ตรวจ: cyolo1 3.9 (U=0.032 F=0.005 S=0.239 S=0.372 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "review",
+   "title": "สคริปต์เทรน yolo11s + วัด Validation",
+   "size": "L",
+   "difficulty": 4,
+   "depends_on": [
+    "B08",
+    "B09"
+   ],
+   "output": "ai/train/train.py",
+   "exclusive": false
+  },
+  "B11": {
+   "id": "B11",
+   "status": "planned",
+   "start_min": 7.5,
+   "end_min": 26.2,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 5.3,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.375,
+      "speed": 0.328,
+      "load": 0.667
+     },
+     "why": "cyolo1 5.3 (U=0.032 F=0.005 S=0.375 S=0.328 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 7.5,
+     "end_min": 26.2
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 5.3 (U=0.032 F=0.005 S=0.375 S=0.328 L=0.667) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "cyolo",
+   "title": "Serving FastAPI Micro-batching 2 GPU + NGINX c1/c2/c3",
+   "size": "M",
+   "difficulty": 3,
+   "depends_on": [
+    "B01"
+   ],
+   "output": "ai/serve/server.py",
+   "exclusive": false
+  },
+  "B12": {
+   "id": "B12",
+   "status": "planned",
+   "start_min": 26.2,
+   "end_min": 45.0,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 5.8,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.297,
+      "speed": 0.218,
+      "load": 0.333
+     },
+     "why": "cyolo1 5.8 (U=0.032 F=0.005 S=0.297 S=0.218 L=0.333) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 26.2,
+     "end_min": 45.0
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 5.8 (U=0.032 F=0.005 S=0.297 S=0.218 L=0.333) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "cyolo",
+   "title": "สคริปต์วัดคุณภาพ + loadgen + Failover",
+   "size": "M",
+   "difficulty": 3,
+   "depends_on": [
+    "B11"
+   ],
+   "output": "ai/loadgen/loadgen.py",
+   "exclusive": false
+  },
+  "B13": {
+   "id": "B13",
+   "status": "planned",
+   "start_min": 71.5,
+   "end_min": 79.0,
+   "roles": [
+    {
+     "role": "ผู้ทำ",
+     "account": "cyolo1",
+     "kind": "cyolo",
+     "cost": 0.6,
+     "score": 6.7,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.002,
+      "session": 0.204,
+      "speed": 0.153,
+      "load": 0.0
+     },
+     "why": "cyolo1 6.7 (U=0.032 F=0.002 S=0.204 S=0.153 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+     "alts": [],
+     "start_min": 71.5,
+     "end_min": 79.0
+    }
+   ],
+   "k": 1.0,
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 6.7 (U=0.032 F=0.002 S=0.204 S=0.153 L=0.0) · 0.60M tok ≈ 5ชม. 1.56% / สัปดาห์ 0.2%",
+   "skill": "cyolo",
+   "title": "Live Training Dashboard 1280×720",
+   "size": "S",
+   "difficulty": 2,
+   "depends_on": [
+    "B10"
+   ],
+   "output": "dashboard/index.html",
+   "exclusive": false
   },
   "B14": {
    "id": "B14",
-   "skill": "cyolo",
-   "accounts": [
+   "status": "planned",
+   "start_min": 107.1,
+   "end_min": 125.9,
+   "roles": [
     {
-     "role": "worker",
+     "role": "ผู้ทำ",
      "account": "cyolo1",
-     "score": 14.2,
-     "need": 1.5,
-     "why": "cyolo1 14.2 (U=0.125 F=0.005 S=0.496 S=0.109 L=0.0) · 1.50M ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
-     "alts": []
+     "kind": "cyolo",
+     "cost": 1.5,
+     "score": 5.5,
+     "parts": {
+      "urgency": 0.032,
+      "fit": 0.005,
+      "session": 0.165,
+      "speed": 0.109,
+      "load": 0.0
+     },
+     "why": "cyolo1 5.5 (U=0.032 F=0.005 S=0.165 S=0.109 L=0.0) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+     "alts": [],
+     "start_min": 107.1,
+     "end_min": 125.9
     }
    ],
-   "account": "cyolo1",
-   "start": 1.5729166666666665,
-   "end": 1.8854166666666665,
-   "dur_base_h": 0.3125,
    "k": 1.0,
-   "status": "planned",
-   "score": 14.2
+   "accounts": [
+    "cyolo1"
+   ],
+   "why": "ผู้ทำ: cyolo1 5.5 (U=0.032 F=0.005 S=0.165 S=0.109 L=0.0) · 1.50M tok ≈ 5ชม. 3.9% / สัปดาห์ 0.49%",
+   "skill": "cyolo",
+   "title": "รวมระบบ + ทดสอบโหมดจำลอง",
+   "size": "M",
+   "difficulty": 3,
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07",
+    "B10",
+    "B12",
+    "B13"
+   ],
+   "output": "INTEGRATION.md",
+   "exclusive": true
   }
- }
+ },
+ "runs": [
+  {
+   "run_id": "20261218-225208-kstw",
+   "started": "2026-12-18T22:52:08",
+   "workers": "cyolo1,yolo1,yolo2",
+   "simulate": null,
+   "detach": true,
+   "run_dir": "/workspace/.agent-team/20261218-225208-kstw"
+  }
+ ]
 }

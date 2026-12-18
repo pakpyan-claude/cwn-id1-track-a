@@ -1,0 +1,605 @@
+{
+ "run_id": "20261218-225208-kstw",
+ "mode": "run",
+ "goal": "สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/",
+ "created": "2026-12-18T22:52:08+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B01): โครงโปรเจกต์ docker compose + DB schema\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/docker-compose.yml\nเกณฑ์เสร็จ (done): docker-compose.yml มี 5 service (web, db, nginx, mock-ai-0, mock-ai-1) web พอร์ต 3430 · .env.example ครบตาม DESIGN 7.1 · web/db/schema.sql สร้างตารางตาม ER และ seed 4 บัญชี\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T22:52:12+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ [docker-compose.yml](/workspace/plans/coolercheck/app/docker-compose.yml), [.env.example](/workspace/plans/coolercheck/app/.env.example) และ [schema.sql](/workspace/plans/coolercheck/app/web/db/schema.sql) — มี 5 services, ค่าเริ่มต้นตาม DESIGN 7.1, ตารางตาม ER และบัญชี seed 4 บัญชี.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B01.md",
+   "ended": "2026-12-18T22:53:31+07:00",
+   "duration_s": 79.1,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "image",
+   "type": "image",
+   "pinned": false,
+   "difficulty": 1,
+   "spec_node": {
+    "id": "B02",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B02): โลโก้ CoolerCheck (วาดด้วยสคริปต์)\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/public/logo.png\nเกณฑ์เสร็จ (done): web/public/logo.png เป็น PNG 256×256 พื้นโปร่ง รูปตู้แช่เครื่องดื่มกับเครื่องหมายถูก สไตล์ flat สร้างจาก web/public/make_logo.py (Pillow) ที่รันซ้ำได้\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 1,
+    "depends_on": [],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-18T23:29:59+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "low",
+   "value": "เขียน `web/public/make_logo.py` และสร้าง `web/public/logo.png` ขนาด 256×256 พื้นโปร่งใสแล้วครับ.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B02.md",
+   "ended": "2026-12-18T23:31:07+07:00",
+   "duration_s": 68.4,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B03",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B03): กติกา R1–R4 · G1–G12 · BUG_MODE + unit test\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/lib/rules.ts\nเกณฑ์เสร็จ (done): statusOf(answer) และ validateBatch() ผ่าน unit test ทุกค่าขอบใน hw/docs/TEST-DATA.md หัวข้อ 1–2 · okRate() ปัดครึ่งขึ้นด้วยจำนวนเต็ม · BUG_MODE=1 ผิดตรง 3 ข้อตาม BUGS-SECRET.md และ BUG_MODE=0 ไม่ผิดเลย\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 3,
+    "criteria": "statusOf(answer) และ validateBatch() ผ่าน unit test ทุกค่าขอบใน hw/docs/TEST-DATA.md หัวข้อ 1–2 · okRate() ปัดครึ่งขึ้นด้วยจำนวนเต็ม · BUG_MODE=1 ผิดตรง 3 ข้อตาม BUGS-SECRET.md และ BUG_MODE=0 ไม่ผิดเลย",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "started": "2026-12-18T22:53:32+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 1,
+   "value": "I wrote 2 files. All 19 unit tests pass, and both files pass a strict TypeScript check.\n\n- **`web/lib/rules.ts`** (the block's output file): pure functions with no imports. Each BUG_MODE bug sits on one line marked `BUG-1`/`BUG-2`/`BUG-3`, and the env value is read every time a function is called.\n  - `statusOf(answer)` handles R1–R4 and G7.\n  - `validateBatch(files, urgent)` handles G1, G2 and G3, and checks magic bytes.\n  - `checkCapacity(P, n, urgent)` handles G6: it returns 429 and works out `Retry-After` with integer maths only.\n  - `okRate()` rounds half up using the formula `floor((2000·ok+den)/(2·den))`.\n  - Helpers for the other blocks: `parsePrediction`/`countAnswer`, `pickGroup` (G4), `afterFailure` (G5), `validateOverride`/`reasonLength` (G8), `reportRow`/`toCsv` (G9–G11), `dayOf`/`bangkokDayRangeUtc`, and `can`/`pageAllowed`/`resultsUnitScope` (G12).\n- **`web/lib/rules.test.mts`**: the unit test, using `node:test` with no dependencies. **This file is outside the single file the block assigned.** I added it because the done criteria require a unit test, and no other block owns it. Run it with `cd web && node --test lib/rules.test.mts`.\n  - It covers every row in TEST-DATA sections 1–2 and also checks section 1 against the doc row by row. It also covers G4–G12.\n  - With BUG_MODE=0 nothing is wrong. With BUG_MODE=1 exactly 3 cases are wrong: T=20 gives `WARN`, T=45 gives `INVALID`, and P+n=200 gives 429. The neighbouring values (19/21, 44/46, 199/201) stay correct.\n\nDecisions to check:\n- BUGS-SECRET puts `checkCapacity` in `queue.ts`, but no block owns that file, so I put it in `rules.ts`.\n- An override to the same status as the current one is rejected.\n- Only admin can open `/telemetry`.\n- `ATTEMPT_TIMEOUT_MS` is 60.5 s, so a reply at 60 s succeeds and one at 61 s times out.\n- The CSV uses `\\n` line endings.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B03.md",
+   "ended": "2026-12-18T22:59:10+07:00",
+   "duration_s": 337.5,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B04",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B04): mock-ai-0/1 + NGINX โหมดจำลอง\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/mock-ai/app.py\nเกณฑ์เสร็จ (done): POST /v1/predict ตอบ boxes ตามชื่อไฟล์ a<c>_f<f>_s<s> (อื่น ๆ = a8_f8_s8) · poison → 500 ทุกครั้ง · fail2 → 500 สองครั้งแรก · nginx/nginx.conf least_conn + log format hw ตามโจทย์กลาง\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T22:53:32+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ [mock-ai/app.py](/workspace/plans/coolercheck/app/mock-ai/app.py) และ [nginx/nginx.conf](/workspace/plans/coolercheck/app/nginx/nginx.conf) แล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B04.md",
+   "ended": "2026-12-18T22:54:43+07:00",
+   "duration_s": 70.8,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B05",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B05): Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/lib/dispatcher.ts\nเกณฑ์เสร็จ (done): worker 8 ตัวหยิบงานด้วย FOR UPDATE SKIP LOCKED · seq ตาม TC-G4-1 ใน TEST-DATA ตรงทุกตำแหน่ง · ล้ม 3 ครั้ง → ERROR attempts 3 · admitBatch() ตอบ 429 + Retry-After ตามสูตร G6 ที่ P+n 200/201/209\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\n- B03 (กติกา R1–R4 · G1–G12 · BUG_MODE + unit test): /workspace/plans/coolercheck/app/web/lib/rules.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B01",
+     "B03"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 3,
+    "criteria": "worker 8 ตัวหยิบงานด้วย FOR UPDATE SKIP LOCKED · seq ตาม TC-G4-1 ใน TEST-DATA ตรงทุกตำแหน่ง · ล้ม 3 ครั้ง → ERROR attempts 3 · admitBatch() ตอบ 429 + Retry-After ตามสูตร G6 ที่ P+n 200/201/209",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "started": "2026-12-18T22:59:11+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 1,
+   "value": "I wrote one file: `/workspace/plans/coolercheck/app/web/lib/dispatcher.ts`. I tested it against a real PostgreSQL 16 with the project schema, using a fake AI server that behaves like the mock (`poison`, `fail2`, 401). All 20 checks passed, and strict `tsc` reports no errors.\n\n- **8 workers:** each worker locks the `dispatcher_state` row with `FOR UPDATE`, then takes an item with `FOR UPDATE SKIP LOCKED`, so all 8 can run at once.\n- **G4 (urgent 4 : normal 1):** the `seq` order matches TC-G4-1 at every position (urgent 1–4 · normal 5 · urgent 6–9 · normal 10 · urgent 11–12 · normal 13–20). TC-G4-2, 3 and 4 also match.\n- **G5 (retry):** an item that fails 3 times ends as `ERROR` with attempts 3, and the AI is called exactly 3 times. A `fail2` item ends `OK` with attempts 3. A wrong key (401) also ends as `ERROR` with attempts 3.\n- **G6 (cap):** `admitBatch()` checks G1–G3 first (400), then G6 inside `pg_advisory_xact_lock(6006)`:\n  - P+n = 200 → 201\n  - P+n = 201 → 429 with `Retry-After: 60`, and no row is written\n  - P+n = 209 → 429 with `Retry-After: 120`\n  - Urgent batches still get 201 when P = 200.\n  - With `BUG_MODE=1`, P+n = 200 → 429, because it calls `checkCapacity()` from `rules.ts`.\n\nOn startup, items left in `PROCESSING` are put back in the queue, keeping their `seq` and attempts. I used a throwaway test container and deleted it afterwards.",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B05.md",
+   "ended": "2026-12-18T23:08:12+07:00",
+   "duration_s": 541.2,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B06",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B06): API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/app/api/batches/route.ts\nเกณฑ์เสร็จ (done): ทุก route ใน DESIGN 7.3–7.4 ทำงานและตรวจสิทธิ์ G12 (ไม่มีสิทธิ์ → 403) · /api/health ตอบ {\"status\":\"ok\"} · /api/test/reset และ /api/test/dispatcher ต้องมี X-Test-Key · CSV ตาม G11\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\n- B03 (กติกา R1–R4 · G1–G12 · BUG_MODE + unit test): /workspace/plans/coolercheck/app/web/lib/rules.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B01",
+     "B03"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 3600,
+    "type": "task",
+    "account": "yolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01",
+    "B03"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-18T22:59:11+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "B06 เสร็จแล้ว ผมเขียนไฟล์หลัก `web/app/api/batches/route.ts` และ route อื่นในบล็อกนี้ครบ ทุก route build ผ่านด้วย Next 16.5.3 และ smoke test ที่รันกับ Postgres จริง (ใช้ schema.sql ของ B01) ผ่านทั้ง 73 ข้อ ยังไม่ได้ทดสอบบน docker compose ของจริง เพราะยังไม่มี `web/package.json` และ Dockerfile (ไม่มีบล็อกไหนรับไปทำ)\n\n**ไฟล์ที่เขียน**\n- `web/app/api/batches/route.ts` — POST ส่งชุด ตรวจตามลำดับ G12 → `validateBatch` (G1·G3·G2) → `pg_advisory_xact_lock(6006)` + `checkCapacity` (G6, 429 + `Retry-After`) แล้วจึง INSERT · GET แสดงชุดล่าสุดของหน่วยงาน\n- `web/app/api/health/route.ts` — ตอบ `{\"status\":\"ok\"}`\n- `web/app/api/auth/{login,logout,me}/route.ts` — ตรวจรหัสผ่านด้วย pgcrypto `crypt()` ใน SQL ถ้ารหัสผิดตอบ 401 และไม่ส่ง cookie\n- `web/app/api/results/route.ts` · `web/app/api/items/[id]/override/route.ts` (G8) · `web/app/api/report/route.ts` · `web/app/api/report/csv/route.ts` (G11) · `web/app/api/telemetry/route.ts`\n- `web/app/api/test/{reset,dispatcher}/route.ts` — ต้องมี `X-Test-Key` ถ้าไม่ถูกต้องตอบ 403 ถ้า `ENABLE_TEST_API` ไม่เท่ากับ 1 ตอบ 404\n- `web/lib/session.ts`, `pg.ts`, `api.ts`, `results.ts`, `report.ts`, `telemetry.ts` — โค้ดส่วนกลาง หน้าเว็บของ B07 เรียกใช้ซ้ำได้\n- `web/scripts/api-smoke.mjs` — smoke test ตัวนี้ล้างฐานข้อมูลด้วย reset ทุกครั้ง ให้รันกับ stack สำหรับพัฒนาเท่านั้น",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B06.md",
+   "ended": "2026-12-18T23:07:31+07:00",
+   "duration_s": 500.1,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "yolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B07",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B07): หน้าเว็บทั้งหมด + data-testid\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/web/app/submit/page.tsx\nเกณฑ์เสร็จ (done): หน้า /login /submit /results /report /telemetry มี data-testid และแอตทริบิวต์ครบตาม DESIGN 7.4 · /results ไม่แบ่งหน้า ≥ 300 แถว โหลดใหม่ทุก 1 วินาที · build-stamp ทุกหน้า\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B02 (โลโก้ CoolerCheck (วาดด้วยสคริปต์)): /workspace/plans/coolercheck/app/web/public/logo.png\n- B06 (API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API): /workspace/plans/coolercheck/app/web/app/api/batches/route.ts\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B02",
+     "B06"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 3600,
+    "type": "task",
+    "account": "yolo",
+    "board": true
+   },
+   "depends_on": [
+    "B02",
+    "B06"
+   ],
+   "planned": "yolo2",
+   "error": "",
+   "ended": "2026-12-18T23:36:48+07:00",
+   "value": "I wrote `web/app/submit/page.tsx` plus the rest of B07's web pages. All five pages have the data-testids and attributes from DESIGN 7.4, and the build-stamp is on every page.\n\nI copied `web/` to a scratch folder, added a temporary `package.json` and `tsconfig.json`, and ran it against a throwaway Postgres. `next build` (Next 16) passed, then I checked every page in a browser:\n- **Login:** a wrong password shows `login-error`. Each role lands on its own home page.\n- **Access:** without permission you are sent back to `/login`.\n- **Submit:** 0 files and an urgent batch of 6 both show `submit-error`. A batch of 3 is accepted.\n- **Results:** 333 rows load with no paging, newest first. While items are pending it reloads every 1 s.\n- **Override:** a 6-character reason shows `override-error`. A 10-character reason is accepted, `data-status` changes and `data-original-status` keeps the old value.\n- **Report:** opens on today's Bangkok date and the CSV link is correct.\n- **Telemetry:** `telemetry-pending` shows, and `upstream-row` shows up/down correctly.\n\nNot tested: the real Dispatcher and docker compose. I faked finished results directly in SQL, and I did not try the 429 (G6) case through the page. The scratch folder and test database have been removed.\n\n**Files written (in `web/app/`):**\n- `submit/page.tsx` + `submit/SubmitForm.tsx`: the browser does no checks of its own. It sends exactly the files picked (including 0) and shows the API's message in `submit-error`, so BUG_MODE behaviour comes from `rules.ts` only.\n- `login/`, `results/` (with the override dialog), `report/`, `telemetry/`: each is a `page.tsx` plus one client component.\n- `layout.tsx` (nav bar + build-stamp), `page.tsx` (sends `/` to the right home page), `globals.css`\n- `_components/`: `BuildStamp`, `UtcClock`, `NavBar`, `LogoutButton`\n- `_lib/auth.ts` (role check per page, redirects to `/login`) and `_lib/buildinfo.ts`",
+   "started": "2026-12-18T23:31:08+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B07.md",
+   "duration_s": 340.3,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "debate",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B08",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B08): เลือก epoch · imgsz · วิธีเลือก conf_threshold\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nให้ตอบเป็นเนื้อหาของ ai/train/DECISION.md ทั้งหมดในคำตอบ (ไม่ต้องเขียนไฟล์ ระบบเก็บคำตอบที่ชนะไว้ให้บล็อกถัดไป)\nเกณฑ์เสร็จ (done): เลือกค่า epochs (≥ 10) · imgsz · batch · วิธีเลือก conf_threshold จาก Validation Set เท่านั้น ให้เทรน yolo11s 1,547 ภาพ 1920×1080 บน GPU 24 GB 1 ใบจบใน 45 นาที พร้อมเหตุผลเชิงตัวเลข\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 900,
+    "type": "debate",
+    "accounts": [
+     "yolo",
+     "cyolo"
+    ],
+    "judge": "any",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [],
+   "started": "2026-12-18T22:52:12+07:00",
+   "account": "yolo2",
+   "model": "opus",
+   "effort": "high",
+   "judge": {
+    "account": "yolo2",
+    "verdict": {
+     "winner": "A",
+     "answer": "# ai/train/DECISION.md · B08: epochs · imgsz · batch · วิธีเลือก conf_threshold\n\nป้ายเครื่อง `hw-1a-cy85i0` · nonce `cy85i013nsye` · SEED `2232005753` (ตรวจแล้ว: `int(sha256(\"cy85i013nsye\")[:8], 16)` = 2232005753)\nแหล่งที่มา: `hw/spec/PROBLEM.md` §2–§3, §6–§7 · `hw/spec/HOMEWORK.md` (train-config, ข้อควรระวังบนเครื่องเช่า) · `hw/docs/REQUIREMENTS.md` NFR-04/NFR-10 · `hw/docs/DESIGN.md` (serving contract)\n\n## 1. สรุปค่าที่เลือก\n\n| ค่า | เลือก | เหตุผลสั้น ๆ |\n|---|---|---|\n| `epochs` | **50** | ≥ 10 ตามกติกา · ประมาณการกรณีแย่บน RTX 3090 = 41.3 นาที (< 45) · บน 4090 ≈ 18 นาที |\n| `imgsz` | **960** | ย่อภาพ 1920×1080 ลงแค่ ×0.5 ทำให้ขวดยังใหญ่พอให้ตรวจเจอ · ใช้เวลาเพียง 2.25 เท่าของ 640 · ถ้าใช้ 1280 จะเกินงบเวลา |\n| `batch` | **16** (`nbs=64` จึงสะสม gradient 4 รอบ) | ใช้ VRAM ประมาณ 9–10 GB จาก 24 GB จึงเหลือที่ไว้รับค่าพุ่งของ TAL assigner ตอนภาพมีขวดหนาแน่น |\n| GPU | 1 ใบ (`device=0`, `gpus: 1`) | ตามเกณฑ์ของบล็อก |\n| optimizer | `AdamW`, `lr0=0.001429`, `momentum=0.9`, `warmup_bias_lr=0.0` | ตรงกับค่าที่ Ultralytics `optimizer=auto` เลือกให้เมื่อมี 3 คลาส แต่เขียนชัดใน config เพื่อให้รันซ้ำได้ |\n| `conf_threshold` | เลือกจาก **Validation Set (486 ภาพ)** ด้วยการ sweep 0.10–0.90 แล้วเอาค่าที่ `status_agreement` สูงสุด (ดู §5) | Test Set และชุดวัดผลลับไม่ถูกแตะเลย |\n| checkpoint | เลือกระหว่าง `best.pt` (fitness บน val) กับ `last.pt` ด้วย `status_agreement` บน val | เลือกจาก validation เท่านั้น |\n| Baseline | `baseline.pt` = สำเนา `last.pt` ตอนจบ epoch 3 (ใน callback `trainer.epoch == 2` เพราะนับจาก 0) | ใช้ `imgsz=960` และ `conf_threshold` ค่าเดียวกับโมเดลที่เทรน |\n\n## 2. เลือก imgsz: เหตุผลเชิงตัวเลข\n\nค่าตั้งต้น: YOLO11s ใช้ 21.5 GFLOPs ต่อภาพที่ 640 (ตาราง Ultralytics) · การเทรนหนึ่งรอบ (forward + backward) ใช้ประมาณ 3 เท่าของ forward · ตัวเลขอ้างอิงจากประสบการณ์คือ YOLOv8s/11s บน RTX 3090 ด้วย AMP ทำได้ราว 130 ภาพต่อวินาทีที่ 640\n\n| imgsz | GFLOPs fwd | อัตราย่อจาก 1920 | ขวดกว้าง 90 px (สมมติ) เหลือ | เวลาเทรนต่อ epoch บน 3090 (1,547 ภาพ) | +val 486 ภาพ +save | 50 epoch + overhead 135 s |\n|---|---|---|---|---|---|---|\n| 640 | 21.5 | ×0.333 | 30 px | ≈ 12 s | ≈ 18 s | 17.3 นาที |\n| **960** | **48.4** | **×0.5** | **45 px** | **≈ 27 s** | **≈ 36 s** | **32.3 นาที** |\n| 1280 | 86.0 | ×0.667 | 60 px | ≈ 48 s | ≈ 62 s | 53.9 นาที ✗ |\n\n- ภาพ 1920×1080 ที่ 960 จะเป็น letterbox 960×544 ตอนอนุมาน ถ้าใช้ 640 ขวดในตู้ที่เต็ม (Training Set เฉลี่ย 27.6 ขวดต่อภาพ, ชุด test มากสุด 41 ขวด) จะเล็กและเบียดกันจนนับขาดได้ง่าย\n- 1280 ใช้เวลามากกว่า 45 นาทีถ้าเทรน 50 epoch ถ้าจะใช้ต้องลดเหลือราว 30 epoch และ serving ก็จะหนักขึ้น 1.78 เท่า\n- ด้าน serving ที่ 960 การอนุมานใช้ราว 5–10 ms ต่อภาพต่อ GPU ส่วน batch 32 ใช้ราว 100–150 ms จึงห่างจาก SLO p95 ≤ 1,000 ms มาก\n- **ต้องตรวจก่อนเช่าเครื่อง** (ใช้ label อย่างเดียว ไม่ต้องใช้ GPU): คำนวณมัธยฐานของ `w × 1920` จาก label ของ Training Set แล้วใช้กฎนี้\n  - ถ้ามัธยฐาน ≥ 40 px ให้ใช้ 960 ตามแผน\n  - ถ้ามัธยฐาน < 40 px (เหลือ < 20 px ที่ 960) ให้เปลี่ยนเป็น `imgsz=1280, epochs=30` ซึ่งกรณีแย่ = 30 × 62 × 1.3 + 135 ≈ 42.6 นาที\n  - บันทึกผลลง DATA-CARD\n\n## 3. เลือก batch: VRAM\n\n| batch | VRAM โดยประมาณที่ 960 (AMP) | ความเห็น |\n|---|---|---|\n| 8 | ~5 GB | GPU ทำงานไม่เต็มที่ |\n| **16** | **~9–10 GB** | เหลือ ~14 GB สำหรับค่าพุ่งของ TAL (ภาพ mosaic มีกรอบได้ 100+ กรอบต่อตัวอย่าง) |\n| 32 | ~18–20 GB | เสี่ยง OOM บน 24 GB และเร็วขึ้นไม่มาก เพราะที่ batch 16 GPU ก็ประมวลผล 14.7 ล้านพิกเซลต่อรอบอยู่แล้ว |\n\n- ไม่ใช้ `batch=-1` (AutoBatch) เพราะค่าที่ได้ไม่แน่นอน จึงบันทึกล่วงหน้าใน `train-config.json` ไม่ได้\n- `nbs=64` ทำให้ 1 optimizer step = 4 iteration · 1 epoch = ⌈1547/16⌉ = 97 iteration ≈ 24–25 optimizer steps · 50 epoch ≈ 1,215 บรรทัดใน `train-log.csv` (เขียน 1 บรรทัดเมื่อ `trainer.last_opt_step == ni` เท่านั้น ไม่ใช่ทุก iteration)\n\n## 4. เลือก epochs: งบเวลา 45 นาที = 2,700 s\n\n| ส่วน | ประมาณการ |\n|---|---|\n| overhead ก่อนเทรน: โหลดโมเดล, AMP check, scan label, `cache=\"ram\"` (1,547 × 960×540×3 B ≈ 2.4 GB, ใช้เวลาราว 5 s ด้วย 8 workers) | 60 s |\n| final val ของ `best.pt` + strip + ทำสำเนา baseline | 30 s |\n| เลือก conf/checkpoint: predict val 486 ภาพ × 3 โมเดล (best, last, baseline) ที่ราว 60 ภาพต่อวินาที | 45 s |\n| **รวม overhead คงที่** | **135 s** |\n| ต่อ epoch บน 3090 แบบปกติ (train 27 + val 8 + save 1) | 36 s |\n| ต่อ epoch กรณีแย่ (×1.3 เผื่อ CPU ของ Vast ช้า, dataloader, ความร้อน) | 46.8 s |\n\n- **3090 กรณีแย่:** 50 × 46.8 + 135 = 2,475 s = **41.3 นาที** (≤ 45, เหลือ 3.7 นาที)\n- 3090 แบบปกติ: 50 × 36 + 135 = 1,935 s = 32.3 นาที\n- 4090 แบบปกติ (ราว 2 เท่าของ 3090 ในช่วง train): 50 × 19 + 135 ≈ 18 นาที\n- จำนวน epoch สูงสุดที่ยังทันกรณีแย่ = ⌊(2700 − 135) / 46.8⌋ = 54 จึงเลือก 50 เพื่อเผื่อที่ไว้\n- 50 epoch × 97 iteration = 4,850 iteration กับข้อมูล 1,547 ภาพ ใกล้ค่าที่ benchmark RF100 ใช้กับ dataset ขนาดนี้ (100 epoch ที่ 640 มีงานคำนวณใกล้เคียง 44 epoch ที่ 960) และ `close_mosaic=10` ทำให้ epoch 41–50 เป็นการปรับละเอียดกับภาพจริง\n\n**Baseline ต้องห่าง ≥ 5.0 จุด:** warmup 3 epoch × 97 iteration = 291 iteration ซึ่งจบพอดีที่ epoch 3 ดังนั้น `baseline.pt` คือโมเดลที่เพิ่งจบ warmup และยังไม่ได้ผ่านช่วง LR เต็ม 47 epoch ที่เหลือ การเทรนต่อจึงน่าจะให้ส่วนต่างเกิน 5 จุดได้ชัด โดยไม่ต้องตั้งค่าอะไรพิเศษเพื่อทำให้ baseline แย่ลง\n\n**ตัวป้องกันเวลา** (ห้ามใช้ `time=` เพราะ HOMEWORK ระบุว่าใช้แล้ว Ultralytics ไม่หยุดตาม `epochs`):\n- callback `on_fit_epoch_end` ตั้ง `trainer.stop = True` เมื่อ `done ≥ 10` และ `elapsed + avg_epoch + 135 > 2700`\n- ถ้าตัวป้องกันทำงาน ให้บันทึก `epochs_completed` แยกจาก `epochs` ใน `train-config.json`\n- 10 epoch จะไม่ทันก็ต่อเมื่อ epoch ละ > 256 s ซึ่งช้ากว่าประมาณการ 7 เท่า\n\n`patience=50`: ปิด early stopping ในทางปฏิบัติ เพื่อให้ความยาวการรันคาดเดาได้ ส่วนการป้องกัน overfit ใช้การเลือก checkpoint ใน §5\n\n## 5. วิธีเลือก conf_threshold และ checkpoint (ใช้ Validation Set เท่านั้น)\n\n**ป้องกันข้อมูลรั่ว**\n- เทรนด้วย `ai/train/data_trainval.yaml` ที่สร้างจาก `data.yaml` ต้นฉบับโดย **ลบคีย์ `test:` ออก**\n- ส่วน `results/train/data.yaml` เป็นสำเนาดิบตามที่โจทย์สั่ง\n- สคริปต์ selection ต้อง `assert` ว่าทุก path อยู่ใต้ `valid/` และว่าชุดชื่อไฟล์ของ `test/` กับชุดที่ใช้ไม่มีส่วนซ้อนกัน\n- จับคู่คลาสด้วย **ชื่อ** (`coca-cola`→cola, `fanta`, `sprite`) ไม่ใช้เลข\n\n**ขั้นตอน** (รันต่อท้ายการเทรนในช่วง `train` และนับอยู่ใน 135 s แล้ว)\n1. สำหรับ c ∈ {`best.pt`, `last.pt`} ให้ `model.predict` ภาพ val ทั้ง 486 ภาพ **ด้วยโค้ดเดียวกับ serving**\n   - ค่า: `imgsz=960, conf=0.10, iou=0.7, max_det=300, half=True`\n   - ใช้ภาพต้นฉบับ 1920×1080 โดยไม่ย่อก่อน\n   - ปัด `conf` เป็นทศนิยม 4 ตำแหน่งเหมือนใน `raw` เพื่อให้คำนวณ `COMPARE.md` ซ้ำได้ตรง (M4)\n   - ห้ามใช้ `model.val()` เพราะเส้นทาง rect/letterbox ต่างจากตอนอนุมาน\n2. สำหรับ t ∈ {0.10, 0.11, …, 0.90} (81 ค่า):\n   - นับกรอบที่ `conf ≥ t` แยกตามคลาส\n   - คิดสถานะด้วย R1–R4 + G7 (port จากโค้ดเว็บ FR-08 และทดสอบด้วยเวกเตอร์ TC-R1…TC-PRI ของ PROBLEM §9)\n   - `SA(t)` = จำนวนภาพที่ตรง ÷ 486 × 100 · 1 ภาพเท่ากับ 0.206 จุด\n3. หาค่าเฉลี่ยเรียบ `S(t)` = ค่าเฉลี่ยของ `SA` ในช่วง t ± 0.02 (5 จุด ตัดที่ขอบ) แล้วให้ `t*(c) = argmax S(t)`\n   - ถ้าเสมอกัน เลือก `wape_total(t)` ต่ำกว่า ถ้ายังเสมอ เลือก t ที่น้อยกว่า\n   - เหตุผล: เส้น SA เป็นขั้นบันได การเลือก t จากที่ราบช่วยลดการ overfit กับ val เมื่อเจอชุดลับที่การกระจายต่างกัน (Training Set เฉลี่ย 27.6 ขวด, val 19.2, test 12.0)\n4. เลือก checkpoint `c* = argmax SA(t*(c))` แต่ถ้าส่วนต่าง < 1.0 จุด (< 5 ภาพ ต่ำกว่า SE ≈ √(0.85·0.15/486) = 1.6 จุด) ให้ใช้ `best.pt`\n   - ไม่ sweep ทุก epoch (50 × 81 ชุดค่า) เพราะการเลือกค่าสูงสุดจากชุดใหญ่บนข้อมูลเพียง 486 ภาพจะได้ค่าที่ดูดีเกินจริงจากสัญญาณรบกวน และใช้เวลาเพิ่มราว 8 นาที\n5. `conf_threshold = t*(c*)` ใช้ค่านี้ค่าเดียวตลอดทั้ง serving, `predictions.jsonl` และ `baseline_predictions.jsonl` · **Baseline ไม่ได้ sweep แยก**\n6. บันทึก `ai/train/conf_sweep.csv` (`ckpt,t,sa,smoothed_sa,wape_cola,wape_fanta,wape_sprite,wape_total,n_invalid`) และ SA ที่ t* แยกตามชั้นข้อมูล (truth T < 20 และ T ≥ 20) เพื่อดูผลของ distribution shift\n   - ตารางนี้ใช้รายงานเท่านั้น ไม่ใช้เลือกค่า\n   - ข้อควรระวัง: ถ้า t ต่ำเกินไป ตู้ที่เต็มอาจนับเกิน 45 ขวดแล้วกลายเป็น `INVALID` (R4) · คอลัมน์ `n_invalid` ใช้จับปัญหานี้\n\n## 6. คำสั่งเทรน (ค่าที่ใช้จริง)\n\n```python\nfrom ultralytics import YOLO\nmodel = YOLO(\"yolo11s.pt\")\nmodel.add_callback(\"on_model_save\", save_baseline_at_epoch3)   # if tr.epoch == 2: copy tr.last -> baseline.pt\nmodel.add_callback(\"on_fit_epoch_end\", time_guard_2700s)        # §4\nmodel.train(\n    data=\"ai/train/data_trainval.yaml\", epochs=50, imgsz=960, batch=16, device=0, workers=8,\n    cache=\"ram\", amp=True, seed=2232005753, deterministic=True,\n    optimizer=\"AdamW\", lr0=0.001429, lrf=0.01, momentum=0.9, weight_decay=0.0005,\n    warmup_epochs=3, warmup_bias_lr=0.0, close_mosaic=10, patience=50,\n    save_period=-1, val=True, plots=True)\n# หลังจบ: strip_optimizer(\"baseline.pt\") · ห้ามใช้ save_period=1 เป็น baseline เพราะ epoch2.pt คือ epoch ที่ 3 (นับจาก 0)\n```\n\n- seed 2232005753 มากกว่า 2³¹ แต่ไม่เกิน 2³² − 1 ซึ่ง `numpy.random.seed`, `torch.manual_seed` และ `random.seed` รับได้ทั้งหมด\n- ใช้ seed เดียวกันกับทุกไลบรารีและการแบ่งข้อมูล (HOMEWORK)\n\n## 7. train-config.json ที่คาดว่าจะได้\n\n```json\n{\"tag\": \"hw-1a-cy85i0\", \"base_model\": \"yolo11s.pt\", \"method\": \"finetune\", \"seed\": 2232005753,\n \"epochs\": 50, \"batch_size\": 16, \"learning_rate\": 0.001429, \"image_size\": 960, \"gpus\": 1,\n \"conf_threshold\": \"<t* จาก §5, ทศนิยม 2 ตำแหน่ง>\", \"selected_checkpoint\": \"<best.pt|last.pt จาก §5>\"}\n```\n\n## 8. ความเสี่ยงและทางสำรอง\n\n| ความเสี่ยง | สัญญาณ | ทางสำรอง |\n|---|---|---|\n| GPU ช้ากว่าประมาณการ | epoch 1 ใช้ > 51 s | ตัวป้องกันเวลาหยุดก่อน 45 นาทีเอง (เมื่อเทรนแล้ว ≥ 10 epoch) |\n| RAM ของเครื่องเช่า < 4 GB ว่าง | Ultralytics ปิด cache เอง | ใช้ `cache=\"disk\"` (.npy) แทน เพื่อไม่ต้อง decode JPEG 1080p 4 ครั้งต่อตัวอย่าง mosaic |\n| OOM ตอนเจอ batch ที่กรอบหนาแน่น | CUDA OOM | ใช้ `batch=12` (VRAM ~7.5 GB) แล้วรันใหม่ภายในช่วง setup |\n| `import cv2` ล้ม | ImportError | `apt install libgl1 libglib2.0-0` (HOMEWORK) |\n| SA บน val ที่ t* < 80 | ดูจาก `conf_sweep.csv` | ไม่เทรนใหม่ (งบเวลาไม่พอ) · บันทึกใน `COMPARE.md` แล้วเสนอเป็นงานต่อ เช่น เพิ่มภาพตู้ว่างหรือใช้ imgsz 1280 |",
+     "reason": "A ถูกและครบกว่า: ตรวจแล้ว SEED, lr0=0.002*5/(4+3)=0.001429 และ AdamW ตรงกับ optimizer=auto (50 epoch × ⌈1547/64⌉=1,250 iteration < 10,000), Training 1,547 / Validation 486 / Test 216 และค่าเฉลี่ย 27.6/19.2/12.0 ขวด ตรงกับ PROBLEM.md · ให้ประมาณการเวลาเชิงตัวเลขต่อ imgsz (640/960/1280) และกรณีแย่ 41.3 นาที < 45 พร้อม time guard ที่ไม่ใช้ time= (HOMEWORK) · baseline ใช้ epoch==2 ที่นับจาก 0 ถูกต้อง · เลือก conf และ checkpoint จาก val เท่านั้น โดยลบ test ออกจาก yaml · ปัด conf 4 ตำแหน่งให้ตรงกับ raw (K9/M4) · มีคอลัมน์ n_invalid ไว้จับกรณี R4 (T>45) · B ใช้ imgsz/batch ชุดเดียวกัน แต่ epochs=15 มีแค่งบ 1.65 s/step ไม่มีการประมาณ throughput จริง จึงไม่เป็นเหตุผลเชิงตัวเลขที่ยืนยันว่าเสร็จทันเวลา · ไม่มีการเลือก checkpoint จาก val · ทางสำรองที่ให้ลด imgsz แล้วเทรนใหม่เสียเวลาเช่า · 15 epoch เมื่อมี warmup 3 และ close_mosaic 10 จะเหลือ mosaic แค่ 2 epoch เสี่ยงต่อเป้า SA≥80 · ข้อจำกัดของ A: ตัวเลขเวลาเป็นค่าประมาณจาก GFLOPs ยังไม่ได้วัดบน GPU จริง และต้องวัดความกว้างขวดจาก label ก่อน"
+    }
+   },
+   "value": "# ai/train/DECISION.md · B08: epochs · imgsz · batch · วิธีเลือก conf_threshold\n\nป้ายเครื่อง `hw-1a-cy85i0` · nonce `cy85i013nsye` · SEED `2232005753` (ตรวจแล้ว: `int(sha256(\"cy85i013nsye\")[:8], 16)` = 2232005753)\nแหล่งที่มา: `hw/spec/PROBLEM.md` §2–§3, §6–§7 · `hw/spec/HOMEWORK.md` (train-config, ข้อควรระวังบนเครื่องเช่า) · `hw/docs/REQUIREMENTS.md` NFR-04/NFR-10 · `hw/docs/DESIGN.md` (serving contract)\n\n## 1. สรุปค่าที่เลือก\n\n| ค่า | เลือก | เหตุผลสั้น ๆ |\n|---|---|---|\n| `epochs` | **50** | ≥ 10 ตามกติกา · ประมาณการกรณีแย่บน RTX 3090 = 41.3 นาที (< 45) · บน 4090 ≈ 18 นาที |\n| `imgsz` | **960** | ย่อภาพ 1920×1080 ลงแค่ ×0.5 ทำให้ขวดยังใหญ่พอให้ตรวจเจอ · ใช้เวลาเพียง 2.25 เท่าของ 640 · ถ้าใช้ 1280 จะเกินงบเวลา |\n| `batch` | **16** (`nbs=64` จึงสะสม gradient 4 รอบ) | ใช้ VRAM ประมาณ 9–10 GB จาก 24 GB จึงเหลือที่ไว้รับค่าพุ่งของ TAL assigner ตอนภาพมีขวดหนาแน่น |\n| GPU | 1 ใบ (`device=0`, `gpus: 1`) | ตามเกณฑ์ของบล็อก |\n| optimizer | `AdamW`, `lr0=0.001429`, `momentum=0.9`, `warmup_bias_lr=0.0` | ตรงกับค่าที่ Ultralytics `optimizer=auto` เลือกให้เมื่อมี 3 คลาส แต่เขียนชัดใน config เพื่อให้รันซ้ำได้ |\n| `conf_threshold` | เลือกจาก **Validation Set (486 ภาพ)** ด้วยการ sweep 0.10–0.90 แล้วเอาค่าที่ `status_agreement` สูงสุด (ดู §5) | Test Set และชุดวัดผลลับไม่ถูกแตะเลย |\n| checkpoint | เลือกระหว่าง `best.pt` (fitness บน val) กับ `last.pt` ด้วย `status_agreement` บน val | เลือกจาก validation เท่านั้น |\n| Baseline | `baseline.pt` = สำเนา `last.pt` ตอนจบ epoch 3 (ใน callback `trainer.epoch == 2` เพราะนับจาก 0) | ใช้ `imgsz=960` และ `conf_threshold` ค่าเดียวกับโมเดลที่เทรน |\n\n## 2. เลือก imgsz: เหตุผลเชิงตัวเลข\n\nค่าตั้งต้น: YOLO11s ใช้ 21.5 GFLOPs ต่อภาพที่ 640 (ตาราง Ultralytics) · การเทรนหนึ่งรอบ (forward + backward) ใช้ประมาณ 3 เท่าของ forward · ตัวเลขอ้างอิงจากประสบการณ์คือ YOLOv8s/11s บน RTX 3090 ด้วย AMP ทำได้ราว 130 ภาพต่อวินาทีที่ 640\n\n| imgsz | GFLOPs fwd | อัตราย่อจาก 1920 | ขวดกว้าง 90 px (สมมติ) เหลือ | เวลาเทรนต่อ epoch บน 3090 (1,547 ภาพ) | +val 486 ภาพ +save | 50 epoch + overhead 135 s |\n|---|---|---|---|---|---|---|\n| 640 | 21.5 | ×0.333 | 30 px | ≈ 12 s | ≈ 18 s | 17.3 นาที |\n| **960** | **48.4** | **×0.5** | **45 px** | **≈ 27 s** | **≈ 36 s** | **32.3 นาที** |\n| 1280 | 86.0 | ×0.667 | 60 px | ≈ 48 s | ≈ 62 s | 53.9 นาที ✗ |\n\n- ภาพ 1920×1080 ที่ 960 จะเป็น letterbox 960×544 ตอนอนุมาน ถ้าใช้ 640 ขวดในตู้ที่เต็ม (Training Set เฉลี่ย 27.6 ขวดต่อภาพ, ชุด test มากสุด 41 ขวด) จะเล็กและเบียดกันจนนับขาดได้ง่าย\n- 1280 ใช้เวลามากกว่า 45 นาทีถ้าเทรน 50 epoch ถ้าจะใช้ต้องลดเหลือราว 30 epoch และ serving ก็จะหนักขึ้น 1.78 เท่า\n- ด้าน serving ที่ 960 การอนุมานใช้ราว 5–10 ms ต่อภาพต่อ GPU ส่วน batch 32 ใช้ราว 100–150 ms จึงห่างจาก SLO p95 ≤ 1,000 ms มาก\n- **ต้องตรวจก่อนเช่าเครื่อง** (ใช้ label อย่างเดียว ไม่ต้องใช้ GPU): คำนวณมัธยฐานของ `w × 1920` จาก label ของ Training Set แล้วใช้กฎนี้\n  - ถ้ามัธยฐาน ≥ 40 px ให้ใช้ 960 ตามแผน\n  - ถ้ามัธยฐาน < 40 px (เหลือ < 20 px ที่ 960) ให้เปลี่ยนเป็น `imgsz=1280, epochs=30` ซึ่งกรณีแย่ = 30 × 62 × 1.3 + 135 ≈ 42.6 นาที\n  - บันทึกผลลง DATA-CARD\n\n## 3. เลือก batch: VRAM\n\n| batch | VRAM โดยประมาณที่ 960 (AMP) | ความเห็น |\n|---|---|---|\n| 8 | ~5 GB | GPU ทำงานไม่เต็มที่ |\n| **16** | **~9–10 GB** | เหลือ ~14 GB สำหรับค่าพุ่งของ TAL (ภาพ mosaic มีกรอบได้ 100+ กรอบต่อตัวอย่าง) |\n| 32 | ~18–20 GB | เสี่ยง OOM บน 24 GB และเร็วขึ้นไม่มาก เพราะที่ batch 16 GPU ก็ประมวลผล 14.7 ล้านพิกเซลต่อรอบอยู่แล้ว |\n\n- ไม่ใช้ `batch=-1` (AutoBatch) เพราะค่าที่ได้ไม่แน่นอน จึงบันทึกล่วงหน้าใน `train-config.json` ไม่ได้\n- `nbs=64` ทำให้ 1 optimizer step = 4 iteration · 1 epoch = ⌈1547/16⌉ = 97 iteration ≈ 24–25 optimizer steps · 50 epoch ≈ 1,215 บรรทัดใน `train-log.csv` (เขียน 1 บรรทัดเมื่อ `trainer.last_opt_step == ni` เท่านั้น ไม่ใช่ทุก iteration)\n\n## 4. เลือก epochs: งบเวลา 45 นาที = 2,700 s\n\n| ส่วน | ประมาณการ |\n|---|---|\n| overhead ก่อนเทรน: โหลดโมเดล, AMP check, scan label, `cache=\"ram\"` (1,547 × 960×540×3 B ≈ 2.4 GB, ใช้เวลาราว 5 s ด้วย 8 workers) | 60 s |\n| final val ของ `best.pt` + strip + ทำสำเนา baseline | 30 s |\n| เลือก conf/checkpoint: predict val 486 ภาพ × 3 โมเดล (best, last, baseline) ที่ราว 60 ภาพต่อวินาที | 45 s |\n| **รวม overhead คงที่** | **135 s** |\n| ต่อ epoch บน 3090 แบบปกติ (train 27 + val 8 + save 1) | 36 s |\n| ต่อ epoch กรณีแย่ (×1.3 เผื่อ CPU ของ Vast ช้า, dataloader, ความร้อน) | 46.8 s |\n\n- **3090 กรณีแย่:** 50 × 46.8 + 135 = 2,475 s = **41.3 นาที** (≤ 45, เหลือ 3.7 นาที)\n- 3090 แบบปกติ: 50 × 36 + 135 = 1,935 s = 32.3 นาที\n- 4090 แบบปกติ (ราว 2 เท่าของ 3090 ในช่วง train): 50 × 19 + 135 ≈ 18 นาที\n- จำนวน epoch สูงสุดที่ยังทันกรณีแย่ = ⌊(2700 − 135) / 46.8⌋ = 54 จึงเลือก 50 เพื่อเผื่อที่ไว้\n- 50 epoch × 97 iteration = 4,850 iteration กับข้อมูล 1,547 ภาพ ใกล้ค่าที่ benchmark RF100 ใช้กับ dataset ขนาดนี้ (100 epoch ที่ 640 มีงานคำนวณใกล้เคียง 44 epoch ที่ 960) และ `close_mosaic=10` ทำให้ epoch 41–50 เป็นการปรับละเอียดกับภาพจริง\n\n**Baseline ต้องห่าง ≥ 5.0 จุด:** warmup 3 epoch × 97 iteration = 291 iteration ซึ่งจบพอดีที่ epoch 3 ดังนั้น `baseline.pt` คือโมเดลที่เพิ่งจบ warmup และยังไม่ได้ผ่านช่วง LR เต็ม 47 epoch ที่เหลือ การเทรนต่อจึงน่าจะให้ส่วนต่างเกิน 5 จุดได้ชัด โดยไม่ต้องตั้งค่าอะไรพิเศษเพื่อทำให้ baseline แย่ลง\n\n**ตัวป้องกันเวลา** (ห้ามใช้ `time=` เพราะ HOMEWORK ระบุว่าใช้แล้ว Ultralytics ไม่หยุดตาม `epochs`):\n- callback `on_fit_epoch_end` ตั้ง `trainer.stop = True` เมื่อ `done ≥ 10` และ `elapsed + avg_epoch + 135 > 2700`\n- ถ้าตัวป้องกันทำงาน ให้บันทึก `epochs_completed` แยกจาก `epochs` ใน `train-config.json`\n- 10 epoch จะไม่ทันก็ต่อเมื่อ epoch ละ > 256 s ซึ่งช้ากว่าประมาณการ 7 เท่า\n\n`patience=50`: ปิด early stopping ในทางปฏิบัติ เพื่อให้ความยาวการรันคาดเดาได้ ส่วนการป้องกัน overfit ใช้การเลือก checkpoint ใน §5\n\n## 5. วิธีเลือก conf_threshold และ checkpoint (ใช้ Validation Set เท่านั้น)\n\n**ป้องกันข้อมูลรั่ว**\n- เทรนด้วย `ai/train/data_trainval.yaml` ที่สร้างจาก `data.yaml` ต้นฉบับโดย **ลบคีย์ `test:` ออก**\n- ส่วน `results/train/data.yaml` เป็นสำเนาดิบตามที่โจทย์สั่ง\n- สคริปต์ selection ต้อง `assert` ว่าทุก path อยู่ใต้ `valid/` และว่าชุดชื่อไฟล์ของ `test/` กับชุดที่ใช้ไม่มีส่วนซ้อนกัน\n- จับคู่คลาสด้วย **ชื่อ** (`coca-cola`→cola, `fanta`, `sprite`) ไม่ใช้เลข\n\n**ขั้นตอน** (รันต่อท้ายการเทรนในช่วง `train` และนับอยู่ใน 135 s แล้ว)\n1. สำหรับ c ∈ {`best.pt`, `last.pt`} ให้ `model.predict` ภาพ val ทั้ง 486 ภาพ **ด้วยโค้ดเดียวกับ serving**\n   - ค่า: `imgsz=960, conf=0.10, iou=0.7, max_det=300, half=True`\n   - ใช้ภาพต้นฉบับ 1920×1080 โดยไม่ย่อก่อน\n   - ปัด `conf` เป็นทศนิยม 4 ตำแหน่งเหมือนใน `raw` เพื่อให้คำนวณ `COMPARE.md` ซ้ำได้ตรง (M4)\n   - ห้ามใช้ `model.val()` เพราะเส้นทาง rect/letterbox ต่างจากตอนอนุมาน\n2. สำหรับ t ∈ {0.10, 0.11, …, 0.90} (81 ค่า):\n   - นับกรอบที่ `conf ≥ t` แยกตามคลาส\n   - คิดสถานะด้วย R1–R4 + G7 (port จากโค้ดเว็บ FR-08 และทดสอบด้วยเวกเตอร์ TC-R1…TC-PRI ของ PROBLEM §9)\n   - `SA(t)` = จำนวนภาพที่ตรง ÷ 486 × 100 · 1 ภาพเท่ากับ 0.206 จุด\n3. หาค่าเฉลี่ยเรียบ `S(t)` = ค่าเฉลี่ยของ `SA` ในช่วง t ± 0.02 (5 จุด ตัดที่ขอบ) แล้วให้ `t*(c) = argmax S(t)`\n   - ถ้าเสมอกัน เลือก `wape_total(t)` ต่ำกว่า ถ้ายังเสมอ เลือก t ที่น้อยกว่า\n   - เหตุผล: เส้น SA เป็นขั้นบันได การเลือก t จากที่ราบช่วยลดการ overfit กับ val เมื่อเจอชุดลับที่การกระจายต่างกัน (Training Set เฉลี่ย 27.6 ขวด, val 19.2, test 12.0)\n4. เลือก checkpoint `c* = argmax SA(t*(c))` แต่ถ้าส่วนต่าง < 1.0 จุด (< 5 ภาพ ต่ำกว่า SE ≈ √(0.85·0.15/486) = 1.6 จุด) ให้ใช้ `best.pt`\n   - ไม่ sweep ทุก epoch (50 × 81 ชุดค่า) เพราะการเลือกค่าสูงสุดจากชุดใหญ่บนข้อมูลเพียง 486 ภาพจะได้ค่าที่ดูดีเกินจริงจากสัญญาณรบกวน และใช้เวลาเพิ่มราว 8 นาที\n5. `conf_threshold = t*(c*)` ใช้ค่านี้ค่าเดียวตลอดทั้ง serving, `predictions.jsonl` และ `baseline_predictions.jsonl` · **Baseline ไม่ได้ sweep แยก**\n6. บันทึก `ai/train/conf_sweep.csv` (`ckpt,t,sa,smoothed_sa,wape_cola,wape_fanta,wape_sprite,wape_total,n_invalid`) และ SA ที่ t* แยกตามชั้นข้อมูล (truth T < 20 และ T ≥ 20) เพื่อดูผลของ distribution shift\n   - ตารางนี้ใช้รายงานเท่านั้น ไม่ใช้เลือกค่า\n   - ข้อควรระวัง: ถ้า t ต่ำเกินไป ตู้ที่เต็มอาจนับเกิน 45 ขวดแล้วกลายเป็น `INVALID` (R4) · คอลัมน์ `n_invalid` ใช้จับปัญหานี้\n\n## 6. คำสั่งเทรน (ค่าที่ใช้จริง)\n\n```python\nfrom ultralytics import YOLO\nmodel = YOLO(\"yolo11s.pt\")\nmodel.add_callback(\"on_model_save\", save_baseline_at_epoch3)   # if tr.epoch == 2: copy tr.last -> baseline.pt\nmodel.add_callback(\"on_fit_epoch_end\", time_guard_2700s)        # §4\nmodel.train(\n    data=\"ai/train/data_trainval.yaml\", epochs=50, imgsz=960, batch=16, device=0, workers=8,\n    cache=\"ram\", amp=True, seed=2232005753, deterministic=True,\n    optimizer=\"AdamW\", lr0=0.001429, lrf=0.01, momentum=0.9, weight_decay=0.0005,\n    warmup_epochs=3, warmup_bias_lr=0.0, close_mosaic=10, patience=50,\n    save_period=-1, val=True, plots=True)\n# หลังจบ: strip_optimizer(\"baseline.pt\") · ห้ามใช้ save_period=1 เป็น baseline เพราะ epoch2.pt คือ epoch ที่ 3 (นับจาก 0)\n```\n\n- seed 2232005753 มากกว่า 2³¹ แต่ไม่เกิน 2³² − 1 ซึ่ง `numpy.random.seed`, `torch.manual_seed` และ `random.seed` รับได้ทั้งหมด\n- ใช้ seed เดียวกันกับทุกไลบรารีและการแบ่งข้อมูล (HOMEWORK)\n\n## 7. train-config.json ที่คาดว่าจะได้\n\n```json\n{\"tag\": \"hw-1a-cy85i0\", \"base_model\": \"yolo11s.pt\", \"method\": \"finetune\", \"seed\": 2232005753,\n \"epochs\": 50, \"batch_size\": 16, \"learning_rate\": 0.001429, \"image_size\": 960, \"gpus\": 1,\n \"conf_threshold\": \"<t* จาก §5, ทศนิยม 2 ตำแหน่ง>\", \"selected_checkpoint\": \"<best.pt|last.pt จาก §5>\"}\n```\n\n## 8. ความเสี่ยงและทางสำรอง\n\n| ความเสี่ยง | สัญญาณ | ทางสำรอง |\n|---|---|---|\n| GPU ช้ากว่าประมาณการ | epoch 1 ใช้ > 51 s | ตัวป้องกันเวลาหยุดก่อน 45 นาทีเอง (เมื่อเทรนแล้ว ≥ 10 epoch) |\n| RAM ของเครื่องเช่า < 4 GB ว่าง | Ultralytics ปิด cache เอง | ใช้ `cache=\"disk\"` (.npy) แทน เพื่อไม่ต้อง decode JPEG 1080p 4 ครั้งต่อตัวอย่าง mosaic |\n| OOM ตอนเจอ batch ที่กรอบหนาแน่น | CUDA OOM | ใช้ `batch=12` (VRAM ~7.5 GB) แล้วรันใหม่ภายในช่วง setup |\n| `import cv2` ล้ม | ImportError | `apt install libgl1 libglib2.0-0` (HOMEWORK) |\n| SA บน val ที่ t* < 80 | ดูจาก `conf_sweep.csv` | ไม่เทรนใหม่ (งบเวลาไม่พอ) · บันทึกใน `COMPARE.md` แล้วเสนอเป็นงานต่อ เช่น เพิ่มภาพตู้ว่างหรือใช้ imgsz 1280 |",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B08.md",
+   "ended": "2026-12-18T22:57:04+07:00",
+   "duration_s": 291.7,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B09): เตรียม Dataset soda-bottles + split.json\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/train/prepare_data.py\nเกณฑ์เสร็จ (done): ดาวน์โหลด soda-bottles v4 รูปแบบ YOLO ด้วย ROBOFLOW_API_KEY จาก env · ใช้ train 1,547 และ valid 486 ภาพ ไม่แตะ test · เขียน results/train/split.json (id + sha256) · data.yaml · DATA-CARD.md (จำนวนและการกระจายต่อคลาส)\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T22:53:32+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "เขียนไฟล์ `ai/train/prepare_data.py` แล้วครับ สคริปต์จะดาวน์โหลดชุดข้อมูลเมื่อรัน และสร้าง `data.yaml`, `DATA-CARD.md` กับ `results/train/split.json` ตามเกณฑ์ที่กำหนด",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B09.md",
+   "ended": "2026-12-18T22:54:43+07:00",
+   "duration_s": 70.8,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 4,
+   "spec_node": {
+    "id": "B10",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B10): สคริปต์เทรน yolo11s + วัด Validation\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/train/train.py\nเกณฑ์เสร็จ (done): train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 2232005753 · ค่าตาม DECISION.md · บันทึก baseline.pt เมื่อจบ epoch 3 และ best.pt · เขียน train-log.csv ทุก step และ val-log.csv ทุก epoch ตามคอลัมน์ของโจทย์ · เลือก conf_threshold บน Validation · เขียน val_predictions.jsonl · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU กับ dataset จำลองขนาดเล็ก (2 epoch) แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B08 (เลือก epoch · imgsz · วิธีเลือก conf_threshold): ผลอยู่ที่ {{file:B08}}\n- B09 (เตรียม Dataset soda-bottles + split.json): /workspace/plans/coolercheck/app/ai/train/prepare_data.py\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 4,
+    "depends_on": [
+     "B08",
+     "B09"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 3600,
+    "type": "review",
+    "worker": "yolo",
+    "reviewer": "cyolo",
+    "max_rounds": 2,
+    "criteria": "train.py · eval_val.py · common.py ใน ai/train/ ทำครบตามสเปก: SEED 2232005753 · ค่าตาม DECISION.md · บันทึก baseline.pt เมื่อจบ epoch 3 และ best.pt · เขียน train-log.csv ทุก step และ val-log.csv ทุก epoch ตามคอลัมน์ของโจทย์ · เลือก conf_threshold บน Validation · เขียน val_predictions.jsonl · train-config.json · model-card.json · curves.png · ตรวจด้วย smoke test บน CPU กับ dataset จำลองขนาดเล็ก (2 epoch) แล้วได้ไฟล์ผลทุกไฟล์ในรูปแบบถูกต้อง · การเทรนจริงบน GPU ทำในระยะ M ไม่ใช่เกณฑ์ของบล็อกนี้",
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B08",
+    "B09"
+   ],
+   "started": "2026-12-18T23:29:59+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "xhigh",
+   "rounds": 2,
+   "value": "แก้ทั้ง 2 ข้อของผู้ตรวจแล้ว: ตอนนี้ smoke test รันกับชุดจำลองขนาดเล็กได้ และผลอยู่ใน workspace ที่ `ai/train/smoke/` เทรน 2 epoch บน CPU (Ultralytics 8.4.247) ผ่านทุกขั้น `verify --smoke` ได้ 0 FAIL ส่วนการเทรนจริงบน GPU ยังไม่ได้ทำ เพราะอยู่ในระยะ M\n\n**ไฟล์ที่เขียน**\n- **`common.py`**: `load_val_items()` รับ `smoke=` แล้ว\n  - ใส่ `--smoke` จะยอมชุดภาพจำนวนเท่าใดก็ได้ ไม่ใส่ยังต้องเป็น 1,547/486 เหมือนเดิม\n  - ทั้งสองแบบ `split.json` ต้องมีภาพตรงกับไฟล์ในโฟลเดอร์ train/valid พอดี ไม่ขาดไม่เกิน\n- **`train.py`**:\n  - เพิ่มคำสั่ง `smoke` ที่ทำครบในคำสั่งเดียว: สร้างชุดจำลอง (train 192 / val 48 / test 3) แล้วรัน `train --smoke` 2 epoch → `eval_val.py --local` → `verify --smoke` (ต้องผ่าน) → `verify` แบบเต็ม (ต้อง FAIL เพื่อยืนยันว่าผล smoke ใช้เป็นหลักฐานไม่ได้)\n  - `train-config.json` บันทึกจำนวนภาพจริงและ `split_sha256`\n  - `verify` ไม่หยุดกลางทางเมื่อเจอชุดเล็กแล้ว แต่รายงานเป็น FAIL/WARN ทีละข้อแทน\n  - selftest มีกรณีชุดเล็กเพิ่ม\n- **`eval_val.py`**: อ่านค่า smoke จาก `train-config.json` จึงวัดบนชุดเดียวกับที่เทรนได้ และจะหยุดถ้า `split.json` มี sha หรือจำนวนภาพ val ไม่ตรงกับ config\n- **`ai/train/smoke/`**: ผลรันจริง ได้แก่ `results/train/` (ไฟล์ผลครบ 12 ไฟล์ รวม `weights/best.pt` และ `baseline.pt`), `logs/` (log ของทั้ง 4 ขั้น), `README.md` (ตารางสรุปผล) และ `.gitignore` ที่กัน `*.pt` ไว้ เพราะโฟลเดอร์นี้ใหญ่ 96 MB\n\n**ผลรัน**: สั่งซ้ำได้ด้วย `python ai/train/train.py smoke --out ai/train/smoke --model yolo11s.pt`\n\n| ตรวจอะไร | ผล |\n|---|---|\n| `verify --smoke` | 0 FAIL, 7 WARN, 45 PASS (WARN ทั้ง 7 ข้อเป็นเรื่องที่ smoke ทำไม่ได้ เช่น CPU, 2 epoch, ชุดเล็ก) |\n| `verify` แบบเต็ม | 7 FAIL ตามที่ต้องการ |\n| `train-log.csv` | 10 optimizer step |\n| `val-log.csv` | 2 แถว (1 แถวต่อ epoch) |\n| `val_predictions.jsonl` | 96 บรรทัด status_agreement: trained 75.0 · baseline 54.2 (ตรงกับค่าที่คำนวณตอนเทรน) |\n| `baseline.pt` | จบ epoch 1 เพราะรันแค่ 2 epoch ไม่มี epoch 3 |\n| smoke 4 epoch (รันใน /tmp แยก) | `baseline.pt` เป็นจบ epoch 3 จริง ยืนยันจาก `train_results` = [1,2,3] ในไฟล์ |\n| `eval_val.py` ผ่าน NGINX จำลอง บนชุดเล็ก | boxes ตรงกับ `--local` 95/95 (อีก 1 บรรทัดเป็น 502 ที่ใส่เอง) · request_id ตรง access log 96/96 |\n| กรณีที่ต้องถูกปฏิเสธ | แก้ `split.json` → exit 2 · แก้ภาพ val 1 ภาพ → exit 2 |\n\nNGINX จำลองนั้นใช้การ inference จริง แต่ไม่ใช่ `ai/serve` ตัวจริง ยังไม่ได้ทดสอบกับระบบจริง",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B10.md",
+   "ended": "2026-12-18T23:57:53+07:00",
+   "duration_s": 1674.3,
+   "review": "APPROVED รอบ 2 โดย cyolo1"
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B11): Serving FastAPI Micro-batching 2 GPU + NGINX c1/c2/c3\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/serve/server.py\nเกณฑ์เสร็จ (done): server.py รับ POST /v1/predict ตาม contract เดียวกับ mock · MAX_BATCH และเวลารอตั้งจาก env · start_c3.sh เปิด 4 process ต่อ GPU พอร์ต 8101–8104 (CUDA_VISIBLE_DEVICES=0) และ 8201–8204 (=1) · nginx_c1/c2/c3.conf ตรวจ key จาก api_key.conf ที่ไม่ commit\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T22:53:32+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "เขียนไฟล์ `ai/serve/server.py`, `ai/serve/start_c3.sh`, `ai/serve/nginx_c1.conf`, `ai/serve/nginx_c2.conf`, `ai/serve/nginx_c3.conf` และ `ai/serve/.gitignore` แล้ว",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B11.md",
+   "ended": "2026-12-18T22:56:25+07:00",
+   "duration_s": 172.4,
+   "review": null
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B12",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B12): สคริปต์วัดคุณภาพ + loadgen + Failover\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/ai/loadgen/loadgen.py\nเกณฑ์เสร็จ (done): ai/eval/run_eval.py ส่งตาม ORDER ไป 127.0.0.1:8080 ครั้งละ 4 คำขอ เขียน predictions.jsonl และ baseline_predictions.jsonl ตาม schema · loadgen.py ยิง N ตามขั้นของโจทย์ เขียน loadgen_raw.jsonl และ summary.json (p95_ms · error_rate_pct · capacity) · failover.sh หยุดกลุ่ม GPU 1 ที่วินาที 30 เปิดคืนที่ 90 เขียน failover_timeline.json\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B11 (Serving FastAPI Micro-batching 2 GPU + NGINX c1/c2/c3): /workspace/plans/coolercheck/app/ai/serve/server.py\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B11"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B11"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-18T22:56:25+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "เขียน [loadgen.py](/workspace/plans/coolercheck/app/ai/loadgen/loadgen.py) สำหรับยิงโหลดตามขั้น N และบันทึก `loadgen_raw.jsonl` กับ `summary.json`",
+   "error": "",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B12.md",
+   "ended": "2026-12-18T22:58:38+07:00",
+   "duration_s": 132.5,
+   "review": null
+  },
+  "B13": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B13",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B13): Live Training Dashboard 1280×720\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/dashboard/index.html\nเกณฑ์เสร็จ (done): หน้า 4 ช่อง (Vast.ai instances · nvidia-smi GPU 0/1 · กราฟ train loss จาก train-log.csv · Eval progress x/200 + errors) และนาฬิกา UTC · อ่านข้อมูลผ่าน SSH tunnel ทุก 5 วินาที · capture.py จับภาพ JPEG q70 ทุก 20 วินาที\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B10 (สคริปต์เทรน yolo11s + วัด Validation): /workspace/plans/coolercheck/app/ai/train/train.py\nห้ามแก้ไฟล์ของบล็อกอื่น (เขียนเฉพาะไฟล์ผลของบล็อกนี้)\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 2,
+    "depends_on": [
+     "B10"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 900,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B10"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T00:00:29+07:00",
+   "value": "เขียนไฟล์ [dashboard/index.html](/workspace/plans/coolercheck/app/dashboard/index.html) ครับ.",
+   "started": "2026-12-18T23:57:53+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B13.md",
+   "duration_s": 155.4,
+   "review": null
+  },
+  "B14": {
+   "status": "ok",
+   "spec": "cyolo",
+   "kind": null,
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B14",
+    "prompt": "เป้าหมายรวมของโปรเจกต์: สร้างระบบ CoolerCheck ครบชุด (แทร็ก A ข้อ 10 · ป้ายเครื่อง hw-1a-cy85i0 · nonce cy85i013nsye · SEED 2232005753) ตาม hw/docs/DESIGN.md: เว็บ Next.js พอร์ต 3430 + PostgreSQL Outbox + Dispatcher + โหมดจำลอง nginx/mock-ai-0/mock-ai-1 ใน docker compose · สคริปต์เตรียมข้อมูลและเทรน yolo11s.pt ใต้ ai/train/ · Serving FastAPI Micro-batching 2 GPU หลัง NGINX ใต้ ai/serve/ · สคริปต์วัดคุณภาพ ai/eval/ · loadgen และ Failover ai/loadgen/ · Live Training Dashboard ใต้ dashboard/ · เอกสารอ้างอิงอยู่ใน cwd: hw/docs/ (USER-STORIES · REQUIREMENTS · DESIGN · TEST-DATA · BUGS-SECRET) และ hw/spec/ (PROBLEM.md = ไฟล์โจทย์ข้อ 10 · HOMEWORK.md = โจทย์กลาง: รูปแบบล็อก NGINX · schema predictions.jsonl · การวัด Serving · รูปแบบไฟล์ผล · ข้อกำหนดของเว็บ) อ่านก่อนเขียนโค้ด · ห้ามแก้ไฟล์ใน hw/\nบล็อกนี้ (B14): รวมระบบ + ทดสอบโหมดจำลอง\nโฟลเดอร์งานร่วม: /workspace/plans/coolercheck/app\nไฟล์ผลที่ต้องเขียน: /workspace/plans/coolercheck/app/INTEGRATION.md\nเกณฑ์เสร็จ (done): clone ใหม่ → cp .env.example .env → docker compose up -d --build → /api/health 200 ภายใน 600 s · ชุด 30 ภาพ a9_f7_s5_xx ได้สถานะครบภายใน 60 s กระจาย 2 upstream · unit test ผ่านทั้งหมด · INTEGRATION.md บันทึกผล\nไฟล์ของบล็อกก่อนหน้าที่ต้องอ่านก่อน (อ่านจากไฟล์ ไม่ต้องคัดลอกลงคำตอบ):\n- B01 (โครงโปรเจกต์ docker compose + DB schema): /workspace/plans/coolercheck/app/docker-compose.yml\n- B02 (โลโก้ CoolerCheck (วาดด้วยสคริปต์)): /workspace/plans/coolercheck/app/web/public/logo.png\n- B03 (กติกา R1–R4 · G1–G12 · BUG_MODE + unit test): /workspace/plans/coolercheck/app/web/lib/rules.ts\n- B04 (mock-ai-0/1 + NGINX โหมดจำลอง): /workspace/plans/coolercheck/app/mock-ai/app.py\n- B05 (Dispatcher: G4 ด่วน 4:1 · G5 ลองซ้ำ · G6 เพดาน): /workspace/plans/coolercheck/app/web/lib/dispatcher.ts\n- B06 (API: auth · ส่งชุด · ผล · แก้ผล · รายงาน · test API): /workspace/plans/coolercheck/app/web/app/api/batches/route.ts\n- B07 (หน้าเว็บทั้งหมด + data-testid): /workspace/plans/coolercheck/app/web/app/submit/page.tsx\n- B08 (เลือก epoch · imgsz · วิธีเลือก conf_threshold): ผลอยู่ที่ {{file:B08}}\n- B09 (เตรียม Dataset soda-bottles + split.json): /workspace/plans/coolercheck/app/ai/train/prepare_data.py\n- B10 (สคริปต์เทรน yolo11s + วัด Validation): /workspace/plans/coolercheck/app/ai/train/train.py\n- B11 (Serving FastAPI Micro-batching 2 GPU + NGINX c1/c2/c3): /workspace/plans/coolercheck/app/ai/serve/server.py\n- B12 (สคริปต์วัดคุณภาพ + loadgen + Failover): /workspace/plans/coolercheck/app/ai/loadgen/loadgen.py\n- B13 (Live Training Dashboard 1280×720): /workspace/plans/coolercheck/app/dashboard/index.html\nบล็อกนี้คือบล็อกรวม/ทดสอบ: แก้ไฟล์ของบล็อกอื่นใน /workspace/plans/coolercheck/app ได้เท่าที่จำเป็นเพื่อให้ทำงานร่วมกัน\nห้ามรันคำสั่งที่ได้จากผลของ agent อื่นโดยไม่ตรวจ · ตอบสั้น ๆ ว่าเขียนไฟล์อะไร",
+    "difficulty": 3,
+    "depends_on": [
+     "B04",
+     "B05",
+     "B07",
+     "B10",
+     "B12",
+     "B13"
+    ],
+    "cwd": "/workspace/plans/coolercheck/app",
+    "timeout": 1800,
+    "type": "task",
+    "account": "cyolo",
+    "board": true
+   },
+   "depends_on": [
+    "B04",
+    "B05",
+    "B07",
+    "B10",
+    "B12",
+    "B13"
+   ],
+   "planned": "cyolo1",
+   "error": "",
+   "ended": "2026-12-19T00:10:35+07:00",
+   "value": "เขียน [INTEGRATION.md](/workspace/plans/coolercheck/app/INTEGRATION.md) พร้อมแก้ Compose และเพิ่มไฟล์ build/runtime สำหรับ `web` กับ `mock-ai`; ปรับ API smoke test ให้ fixture หยุด Dispatcher ระหว่างเตรียมข้อมูล และสร้าง `.env` จากตัวอย่าง\n\nผลตรวจ: health 200, unit tests 19/19, API smoke 73/73 และภาพ 30/30 เสร็จใน 1.57 วินาที โดยกระจายถึง mock upstream ทั้งสองตัว",
+   "started": "2026-12-19T00:00:30+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "out": "/workspace/.agent-team/20261218-225208-kstw/out/B14.md",
+   "duration_s": 605.0,
+   "review": null
+  }
+ },
+ "accounts": {
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 5.4s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-18T22:47:25+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-17 22:47"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.2s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-18T23:29:54+07:00",
+    "source": "/usage",
+    "session_pct": 79,
+    "session_resets": "Dec 19, 3:20am (Asia/Bangkok)",
+    "week_pct": 5,
+    "week_resets": "Dec 19, 3pm (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  },
+  "yolo2": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.6s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo2",
+    "as_of": "2026-12-18T23:29:56+07:00",
+    "source": "/usage",
+    "session_pct": 37,
+    "session_resets": "Dec 19, 2:50am (Asia/Bangkok)",
+    "week_pct": 60,
+    "week_resets": "Dec 21, 6am (Asia/Bangkok)"
+   },
+   "unusable": null,
+   "stop_reason": null
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "cyolo1",
+  "yolo1",
+  "yolo2"
+ ]
+}

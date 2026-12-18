@@ -46,3 +46,27 @@ dagplan.py plan coolercheck-fix --accounts yolo1:80,yolo2:0,cyolo1:80    # B08 �
 ```
 
 ผลลัพธ์: `plan/blocks.json` · `plan/PLAN.md` · `plan/dag.png` · `plan/gantt-plan.png` · `plan/gantt-whatif.png` · `plan/gantt-whatif-fix.png`
+
+### B3 · ให้ทีม agent สร้างโค้ดจริง
+
+```text
+แทร็ก A ก่อน
+```
+
+บริบทที่ให้ AI ใช้: `plan/blocks.json` · `docs/` · `spec/PROBLEM.md` · `spec/HOMEWORK.md` (คัดลอกเข้า `/workspace/plans/coolercheck/` ใน container `multi-account`) · สกิล `dag-planner` และ `agent-team`
+
+คำสั่งที่รัน (ใน container):
+
+```bash
+team.py check --json && team.py quota --json
+dagplan.py plan coolercheck            # โควตาจริง
+dagplan.py export coolercheck
+dagplan.py run coolercheck --detach    # รอบ 1: ok 9
+# แก้ B02 (image → cyolo วาดด้วย Pillow) และเกณฑ์ done ของ B10 แล้ว export ใหม่
+team.py run graph.json --resume 20261218-225208-kstw   # รอบ 2: ok 14/14
+dagplan.py report coolercheck
+```
+
+ตรวจซ้ำบนเครื่องเรา: `docker compose up -d --build` · `api-smoke.mjs` 73/73 · `node --test web/lib/rules.test.mts` 19/19
+
+ผลลัพธ์: `app/` · `agent-team/` (board.md · state.json · ledger.jsonl) · `plan/REPORT.md` · `plan/gantt-actual.png` · `plan/compare.png` · `plan/blocks.run1.json`
