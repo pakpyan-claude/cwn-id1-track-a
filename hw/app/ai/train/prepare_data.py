@@ -3,10 +3,17 @@
 
 Requires ``ROBOFLOW_API_KEY`` in the environment and the ``roboflow`` Python
 package. The downloaded test split is never opened or included in outputs.
+
+    python ai/train/prepare_data.py [--dataset DIR] [--results DIR]
+
+Outputs (M1, phase ``setup``): <results>/split.json and <results>/DATA-CARD.md, where
+<results> defaults to the same folder train.py uses (~/hw/results/train or
+$HW_RESULTS_DIR/train), plus ai/train/data.yaml (class ids for train.py).
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -18,7 +25,12 @@ from typing import Iterable
 
 HERE = Path(__file__).resolve().parent
 DATASET_DIR = HERE / "datasets" / "soda-bottles-4"
-RESULTS_DIR = HERE / "results" / "train"
+
+
+def default_results_dir() -> Path:
+    """Same rule as common.default_results_dir(), so train.py finds split.json."""
+    env = os.environ.get("HW_RESULTS_DIR")
+    return (Path(env).expanduser() if env else Path("~/hw/results").expanduser()) / "train"
 EXPECTED = {"train": 1547, "valid": 486}
 CLASS_NAMES = ("coca-cola", "fanta", "sprite")
 
@@ -84,6 +96,13 @@ def class_counts(images: Iterable[Path], split_dir: Path) -> Counter[int]:
 
 
 def main() -> int:
+    global DATASET_DIR
+    parser = argparse.ArgumentParser(description="Download soda-bottles v4 and write split.json + DATA-CARD.md")
+    parser.add_argument("--dataset", type=Path, default=DATASET_DIR)
+    parser.add_argument("--results", type=Path, default=default_results_dir())
+    args = parser.parse_args()
+    DATASET_DIR = args.dataset.resolve()
+    RESULTS_DIR = args.results.expanduser().resolve()
     api_key = os.environ.get("ROBOFLOW_API_KEY")
     if not api_key:
         raise SystemExit("ROBOFLOW_API_KEY is required in the environment")
@@ -151,9 +170,9 @@ def main() -> int:
             + f" | {class_total} |"
         )
     rows.extend(["", "Class IDs: `0=coca-cola`, `1=fanta`, `2=sprite`.", ""])
-    (HERE / "DATA-CARD.md").write_text("\n".join(rows), encoding="utf-8")
+    (RESULTS_DIR / "DATA-CARD.md").write_text("\n".join(rows), encoding="utf-8")
     print(f"Prepared {EXPECTED['train']} train and {EXPECTED['valid']} validation images.")
-    print(f"Wrote {RESULTS_DIR / 'split.json'}, {HERE / 'data.yaml'}, and {HERE / 'DATA-CARD.md'}")
+    print(f"Wrote {RESULTS_DIR / 'split.json'}, {RESULTS_DIR / 'DATA-CARD.md'}, and {HERE / 'data.yaml'}")
     return 0
 
 

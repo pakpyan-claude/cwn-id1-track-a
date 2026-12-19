@@ -19,7 +19,17 @@
 3. **loadgen ยิงพร้อมกันได้ไม่เกิน ~32 คน** — `asyncio.to_thread` ใช้ thread pool เริ่มต้น `min(32, cpu+4)` · ขั้น 48–256 คนจะถูกบีบเงียบ ๆ ทำให้ความจุผิด → ตั้ง executor ให้เท่ากับขั้นสูงสุด
 4. **`start_c3.sh` ฆ่าทุก process เมื่อกลุ่มใดตาย** — ใช้ `wait -n` แล้ว `exit` → trap ปิด GPU 0 ด้วยตอนทดสอบ Failover → เปลี่ยนเป็น `wait` · เพิ่ม `start_gpu1.sh` สำหรับเปิดกลุ่ม GPU 1 กลับหลังครบ 90 วินาที
 
+## ซ้อมกับ dataset จริง (หลังได้ `ROBOFLOW_API_KEY`)
+
+| ขั้น | คำสั่ง | ผล |
+|---|---|---|
+| M1 เตรียมข้อมูล | `prepare_data.py --dataset <tmp> --results <tmp>/results/train` | ดาวน์โหลด soda-bottles v4 (620 MB) ใน 2.8 นาที · train 1,547 / val 486 ตรงโจทย์ · `split.json` ไม่มีภาพ test · ลำดับคลาส `0=coca-cola 1=fanta 2=sprite` ตรงกันทั้ง Roboflow · `common.py` · โจทย์ · `DATA-CARD.md`: train 14,556 / 13,535 / 14,665 วัตถุ · val 3,144 / 2,993 / 3,207 |
+| M2 เทรนย่อ | `train.py train --smoke --device cpu --epochs 2 --imgsz 320 --fraction 0.1` | 8.6 นาทีบน CPU · mAP50 0.311 → 0.615 · baseline.pt ตรวจได้ว่ามาจาก epoch 1 · เลือก `conf_threshold` จาก val 486 ภาพ · ไฟล์ผลครบ |
+
+5. **`prepare_data.py` เขียน `split.json` และ `DATA-CARD.md` ผิดที่** — เขียนไว้ใต้ `ai/train/` แต่ `train.py` และโจทย์ M1 ใช้ `results/train/` → เพิ่ม `--dataset` · `--results` (ค่าเริ่มต้นเดียวกับ `train.py`: `~/hw/results/train` หรือ `$HW_RESULTS_DIR/train`) · กัน `ai/train/data.yaml` · `datasets/` ไม่ให้เข้า repo
+
+หมายเหตุ: รอบย่อเลือก `conf_threshold` = 0.90 ซึ่งเป็นขอบบนของช่วงที่กวาด (0.10–0.90) เพราะโมเดล 2 epoch ยังทาย false positive เยอะ · รอบจริงถ้าค่าที่เลือกชนขอบ ให้ดูว่าควรกวาดช่วงกว้างขึ้นหรือไม่
+
 ## ยังซ้อมไม่ได้
 
-- `prepare_data.py` กับ soda-bottles v4 จริง: ยังไม่มี `ROBOFLOW_API_KEY`
 - เวลาเทรนจริงบน GPU 24 GB · micro-batching บน GPU · loadgen ระดับสูง: ต้องใช้เครื่องเช่า
