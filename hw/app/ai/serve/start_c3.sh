@@ -32,5 +32,6 @@ for port in 8201 8202 8203 8204; do
   pids+=("$!")
 done
 
-wait -n "${pids[@]}"
-exit $?
+# Wait for all of them. Do not exit when one group dies: the failover test (C4)
+# stops every GPU 1 process (ports 82xx) while GPU 0 must keep serving.
+wait

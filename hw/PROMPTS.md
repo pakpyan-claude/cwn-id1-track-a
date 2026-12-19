@@ -70,3 +70,13 @@ dagplan.py report coolercheck
 ตรวจซ้ำบนเครื่องเรา: `docker compose up -d --build` · `api-smoke.mjs` 73/73 · `node --test web/lib/rules.test.mts` 19/19
 
 ผลลัพธ์: `app/` · `agent-team/` (board.md · state.json · ledger.jsonl) · `plan/REPORT.md` · `plan/gantt-actual.png` · `plan/compare.png` · `plan/blocks.run1.json`
+
+## ซ้อมก่อนเช่าเครื่อง (Step 3)
+
+```text
+เริ่ม Step 3
+```
+
+บริบทที่ให้ AI ใช้: checklist ข้อ "ซ้อมเทรน 1 epoch, eval, loadgen, dashboard กับ mock หรือข้อมูลชุดเล็ก" · หัวข้อ "การวัด Serving" · "รูปแบบล็อก NGINX" · "รูปแบบของไฟล์ผล" ในโจทย์กลาง
+
+ผลและบั๊กที่แก้: `results/answers/S3-rehearsal.md`

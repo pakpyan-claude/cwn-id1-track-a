@@ -10,12 +10,23 @@ Example (run on the GPU host after selecting the matching NGINX config):
 
 Each invocation benchmarks one deployed configuration. Run it once per c1,
 c2, and c3 deployment; the raw file is appended so all runs can be combined.
+
+Failover (after c3, same raw/summary files):
+  AI_API_KEY=... python ai/loadgen/loadgen.py --config failover \
+    --nonce cy85i013nsye --manifest hidden_eval/manifest.csv --images hidden_eval \
+    --stop-cmd 'pkill -f "uvicorn server:app .*--port 82"' \
+    --restart-cmd 'bash ai/serve/start_gpu1.sh'
+  N_f = max(1, floor(c3 capacity x 0.5)) read from summary.json (or --n-users).
+  90 s without warm-up; --stop-cmd runs at second 30; --restart-cmd runs after
+  second 90. Writes results/serving/failover_timeline.json and summary["failover"].
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
@@ -222,11 +233,97 @@ async def run_level(
     }
 
 
+def to_epoch(value: str) -> float:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
+def run_shell(command: str) -> None:
+    completed = subprocess.run(command, shell=True, check=False)
+    print(f"[failover] $ {command} -> exit {completed.returncode}", flush=True)
+
+
+async def failover(args: argparse.Namespace, n_users: int) -> tuple[dict[str, Any], dict[str, Any]]:
+    """C4: closed-loop N_f users for 90 s, stop the GPU 1 group at second 30."""
+    ids = ordered_ids(read_ids(args.manifest), args.nonce)
+    asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(max_workers=n_users + 8))
+    t0_epoch = time.time()
+    t0_utc = utc_now()
+    end_epoch = t0_epoch + args.failover_duration
+    rows: list[dict[str, Any]] = []
+    stop_info: dict[str, Any] = {}
+
+    async def user_loop(user: int) -> None:
+        j = 0
+        while time.time() < end_epoch:
+            item_id = ids[(user + j) % len(ids)]
+            j += 1
+            result = await asyncio.to_thread(do_request, args.url, args.api_key, image_path(args.images, item_id), args.timeout)
+            rows.append({
+                "tag": args.tag, "request_id": result["request_id"], "x_upstream": result["x_upstream"],
+                "status": result["status"], "error": result["error"], "config": "failover",
+                "n": n_users, "run": args.run, "user": user, "item_id": item_id,
+                "level_start": t0_utc, "t_start": result["t_start"],
+                "t_first": result["t_first"], "t_end": result["t_end"],
+            })
+
+    async def stopper() -> None:
+        await asyncio.sleep(max(0.0, t0_epoch + args.stop_at - time.time()))
+        stop_info["epoch"] = time.time()
+        stop_info["utc"] = utc_now()
+        print(f"[failover] t={stop_info['epoch'] - t0_epoch:.2f}s stop GPU 1 group", flush=True)
+        await asyncio.to_thread(run_shell, args.stop_cmd)
+
+    print(f"[failover] N_f={n_users} for {args.failover_duration:.0f}s, stop at {args.stop_at:.0f}s", flush=True)
+    await asyncio.gather(stopper(), *(user_loop(user) for user in range(n_users)))
+    restart_utc = None
+    if args.restart_cmd:
+        restart_utc = utc_now()
+        await asyncio.to_thread(run_shell, args.restart_cmd)
+    rows.sort(key=lambda row: row["t_start"])
+    append_jsonl(args.raw, rows)
+
+    stop_rel = stop_info["epoch"] - t0_epoch
+    buckets = {"0_30": [0, 0], "30_40": [0, 0], "40_90": [0, 0]}  # [errors, stream_broken]
+    for row in rows:
+        start_rel = to_epoch(row["t_start"]) - t0_epoch
+        end_rel = to_epoch(row["t_end"]) - t0_epoch if row["t_end"] else None
+        if start_rel < 30 and not (end_rel is not None and end_rel <= stop_rel):
+            key = "30_40"  # started before the stop but still in flight when it happened
+        elif start_rel < 30:
+            key = "0_30"
+        elif start_rel < 40:
+            key = "30_40"
+        else:
+            key = "40_90"
+        if row["error"] is not None or row["status"] != 200:
+            buckets[key][0] += 1
+    result = {
+        "n_users": n_users,
+        "requests": len(rows),
+        "errors_0_30": buckets["0_30"][0],
+        "errors_30_40": buckets["30_40"][0],
+        "errors_40_90": buckets["40_90"][0],
+        "pass": buckets["40_90"][0] == 0,
+    }
+    timeline = {
+        "tag": args.tag,
+        "t0_utc": t0_utc,
+        "stop_utc": stop_info["utc"],
+        "restart_utc": restart_utc,
+        "stopped_upstreams": [value.strip() for value in args.stopped_upstreams.split(",") if value.strip()],
+        "n_users": n_users,
+    }
+    return result, timeline
+
+
 async def benchmark(args: argparse.Namespace) -> dict[str, Any]:
     ids = ordered_ids(read_ids(args.manifest), args.nonce)
     levels = tuple(int(value) for value in args.levels.split(","))
     if not levels or any(value < 1 for value in levels) or tuple(sorted(levels)) != levels:
         raise ValueError("--levels must be an ascending comma-separated list of positive integers")
+    # asyncio.to_thread uses the default executor (min(32, cpu + 4) threads), which
+    # would silently cap the number of concurrent users. Size it for the top level.
+    asyncio.get_running_loop().set_default_executor(ThreadPoolExecutor(max_workers=max(levels) + 8))
     results: list[dict[str, Any]] = []
     consecutive_failures = 0
     for n_users in levels:
@@ -268,6 +365,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--run", type=int, default=1)
     parser.add_argument("--timeout", type=float, default=TIMEOUT_SECONDS)
     parser.add_argument("--slo-ms", type=float, default=1000.0)
+    parser.add_argument("--n-users", type=int, default=0, help="failover: N_f (default from summary c3 capacity)")
+    parser.add_argument("--stop-cmd", default='pkill -f "uvicorn server:app .*--port 82"',
+                        help="failover: shell command that stops every GPU 1 process (ports 82xx)")
+    parser.add_argument("--restart-cmd", default="", help="failover: shell command run after the 90 s window")
+    parser.add_argument("--stopped-upstreams", default="127.0.0.1:8201,127.0.0.1:8202,127.0.0.1:8203,127.0.0.1:8204")
+    parser.add_argument("--stop-at", type=float, default=30.0)
+    parser.add_argument("--failover-duration", type=float, default=90.0)
+    parser.add_argument("--timeline", type=Path, default=Path("results/serving/failover_timeline.json"))
     return parser.parse_args()
 
 
@@ -280,7 +385,6 @@ def main() -> int:
         print("error: --run, --timeout, and --slo-ms must be positive", file=sys.stderr)
         return 2
     try:
-        config_result = asyncio.run(benchmark(args))
         args.summary.parent.mkdir(parents=True, exist_ok=True)
         summary = {}
         if args.summary.exists():
@@ -288,6 +392,14 @@ def main() -> int:
                 summary = json.loads(args.summary.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
                 summary = {}
+        if args.config == "failover":
+            n_users = args.n_users or max(1, int((summary.get("c3") or {}).get("capacity", 0) * 0.5))
+            config_result, timeline = asyncio.run(failover(args, n_users))
+            args.timeline.parent.mkdir(parents=True, exist_ok=True)
+            args.timeline.write_text(json.dumps(timeline, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"[failover] {json.dumps(config_result)}", flush=True)
+        else:
+            config_result = asyncio.run(benchmark(args))
         summary["slo"] = {"p95_ms": args.slo_ms, "error_rate_pct_lt": 1.0}
         summary[args.config] = config_result
         args.summary.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
