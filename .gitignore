@@ -31,3 +31,7 @@ playwright-report/
 hw/app/ai/train/data.yaml
 hw/app/ai/train/datasets/
 hw/app/ai/train/results/
+
+# Playwright storage state (kept outside the repo, never committed)
+vast_state*.json
+*storage_state*.json
