@@ -7,6 +7,9 @@ services:
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER:-coolercheck}:${POSTGRES_PASSWORD:-coolercheck-dev}@db:5432/${POSTGRES_DB:-coolercheck}
       AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+    volumes:
+      # read-only, for the short commit in build-stamp (FR-14)
+      - ../../.git:/repo-git:ro
     ports:
       - "3430:3000"
     depends_on:

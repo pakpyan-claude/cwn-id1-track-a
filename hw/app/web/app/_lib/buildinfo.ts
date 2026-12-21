@@ -14,9 +14,28 @@ export interface BuildInfo {
 }
 
 let cachedCommit: string | null = null;
+let cachedAt = 0;
+
+/** HEAD of a git dir without the git binary (the compose file mounts the repo's .git read-only at /repo-git). */
+function readGitHead(dir: string): string {
+  try {
+    const head = readFileSync(path.join(dir, "HEAD"), "utf8").trim();
+    if (!head.startsWith("ref:")) return head;
+    const ref = head.slice(4).trim();
+    try {
+      return readFileSync(path.join(dir, ref), "utf8").trim();
+    } catch {
+      const packed = readFileSync(path.join(dir, "packed-refs"), "utf8");
+      const line = packed.split("\n").find((l) => l.trim().endsWith(" " + ref));
+      return line ? line.split(" ")[0] : "";
+    }
+  } catch {
+    return "";
+  }
+}
 
 function shortCommit(): string {
-  if (cachedCommit) return cachedCommit;
+  if (cachedCommit && Date.now() - cachedAt < 30_000) return cachedCommit;
   const fromEnv =
     process.env.GIT_COMMIT || process.env.COMMIT_SHA || process.env.SOURCE_COMMIT || process.env.NEXT_PUBLIC_GIT_COMMIT;
   let c = fromEnv?.trim() || "";
@@ -32,6 +51,9 @@ function shortCommit(): string {
     }
   }
   if (!c) {
+    c = readGitHead(process.env.GIT_DIR_MOUNT || "/repo-git");
+  }
+  if (!c) {
     try {
       c = execFileSync("git", ["rev-parse", "--short", "HEAD"], { stdio: ["ignore", "pipe", "ignore"], timeout: 2000 })
         .toString()
@@ -41,6 +63,7 @@ function shortCommit(): string {
     }
   }
   cachedCommit = /^[0-9a-f]{7,40}$/i.test(c) ? c.slice(0, 7) : c || "unknown";
+  cachedAt = Date.now();
   return cachedCommit;
 }
 
