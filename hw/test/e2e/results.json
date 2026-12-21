@@ -5,14 +5,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a3_f3_s3.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+   "a3_f3_s3.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
   ],
-  "seconds": 2.5,
-  "at_utc": "2026-12-21T08:07:18Z",
+  "seconds": 2.4,
+  "at_utc": "2026-12-21T08:56:45Z",
   "gif": "evidence/gif/TC-R1-1.gif",
   "video_s": 3.3,
   "speed": 1.0,
-  "bytes": 338638
+  "bytes": 304796
  },
  "TC-R1-2": {
   "id": "TC-R1-2",
@@ -20,14 +20,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a4_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
+   "a4_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.3,
-  "at_utc": "2026-12-21T08:07:22Z",
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T08:56:48Z",
   "gif": "evidence/gif/TC-R1-2.gif",
-  "video_s": 3.7,
+  "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 447483
+  "bytes": 327222
  },
  "TC-R1-3": {
   "id": "TC-R1-3",
@@ -35,14 +35,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a5_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
+   "a5_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
   ],
-  "seconds": 3.2,
-  "at_utc": "2026-12-21T08:07:26Z",
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T08:56:50Z",
   "gif": "evidence/gif/TC-R1-3.gif",
-  "video_s": 4.6,
+  "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 480222
+  "bytes": 377675
  },
  "TC-R1-4": {
   "id": "TC-R1-4",
@@ -50,14 +50,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a7_f6_s6.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
+   "a7_f6_s6.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:29Z",
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T08:56:53Z",
   "gif": "evidence/gif/TC-R1-4.gif",
-  "video_s": 3.6,
+  "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 393447
+  "bytes": 383689
  },
  "TC-R1-5": {
   "id": "TC-R1-5",
@@ -65,14 +65,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a8_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+   "a8_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:31Z",
+  "at_utc": "2026-12-21T08:56:56Z",
   "gif": "evidence/gif/TC-R1-5.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 364831
+  "bytes": 347414
  },
  "TC-R1-6": {
   "id": "TC-R1-6",
@@ -80,14 +80,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a9_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+   "a9_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:34Z",
+  "at_utc": "2026-12-21T08:56:59Z",
   "gif": "evidence/gif/TC-R1-6.gif",
-  "video_s": 3.6,
+  "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 378736
+  "bytes": 376327
  },
  "TC-R2-1": {
   "id": "TC-R2-1",
@@ -95,14 +95,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a12_f12_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+   "a12_f12_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:37Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:57:03Z",
   "gif": "evidence/gif/TC-R2-1.gif",
-  "video_s": 3.6,
+  "video_s": 4.5,
   "speed": 1.0,
-  "bytes": 372814
+  "bytes": 392819
  },
  "TC-R3-1": {
   "id": "TC-R3-1",
@@ -110,14 +110,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a12_f12_s1.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
+   "a12_f12_s1.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.1,
-  "at_utc": "2026-12-21T08:07:40Z",
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T08:57:06Z",
   "gif": "evidence/gif/TC-R3-1.gif",
-  "video_s": 3.6,
+  "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 374094
+  "bytes": 406358
  },
  "TC-R3-2": {
   "id": "TC-R3-2",
@@ -125,14 +125,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a12_f12_s2.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
+   "a12_f12_s2.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:43Z",
+  "at_utc": "2026-12-21T08:57:08Z",
   "gif": "evidence/gif/TC-R3-2.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 406633
+  "bytes": 373528
  },
  "TC-R3-3": {
   "id": "TC-R3-3",
@@ -140,14 +140,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a12_f12_s3.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+   "a12_f12_s3.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.3,
-  "at_utc": "2026-12-21T08:07:46Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:57:12Z",
   "gif": "evidence/gif/TC-R3-3.gif",
-  "video_s": 3.6,
+  "video_s": 4.5,
   "speed": 1.0,
-  "bytes": 388943
+  "bytes": 412579
  },
  "TC-R3-4": {
   "id": "TC-R3-4",
@@ -155,14 +155,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a12_f12_s4.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+   "a12_f12_s4.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:49Z",
+  "at_utc": "2026-12-21T08:57:15Z",
   "gif": "evidence/gif/TC-R3-4.gif",
-  "video_s": 3.7,
+  "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 404495
+  "bytes": 374064
  },
  "TC-R4-1": {
   "id": "TC-R4-1",
@@ -170,14 +170,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a0_f0_s0.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
+   "a0_f0_s0.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:51Z",
+  "at_utc": "2026-12-21T08:57:18Z",
   "gif": "evidence/gif/TC-R4-1.gif",
-  "video_s": 3.5,
+  "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 351702
+  "bytes": 354633
  },
  "TC-R4-2": {
   "id": "TC-R4-2",
@@ -185,14 +185,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a1_f0_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+   "a1_f0_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:54Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:57:22Z",
   "gif": "evidence/gif/TC-R4-2.gif",
-  "video_s": 3.6,
+  "video_s": 4.6,
   "speed": 1.0,
-  "bytes": 341465
+  "bytes": 434205
  },
  "TC-R4-3": {
   "id": "TC-R4-3",
@@ -200,14 +200,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a1_f1_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
+   "a1_f1_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:07:57Z",
+  "at_utc": "2026-12-21T08:57:25Z",
   "gif": "evidence/gif/TC-R4-3.gif",
-  "video_s": 3.6,
+  "video_s": 3.5,
   "speed": 1.0,
-  "bytes": 408030
+  "bytes": 316393
  },
  "TC-R4-4": {
   "id": "TC-R4-4",
@@ -215,14 +215,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a20_f18_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+   "a20_f18_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:00Z",
+  "at_utc": "2026-12-21T08:57:28Z",
   "gif": "evidence/gif/TC-R4-4.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 346628
+  "bytes": 379041
  },
  "TC-R4-5": {
   "id": "TC-R4-5",
@@ -230,14 +230,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a20_f19_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+   "a20_f19_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 3.2,
-  "at_utc": "2026-12-21T08:08:04Z",
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T08:57:30Z",
   "gif": "evidence/gif/TC-R4-5.gif",
-  "video_s": 4.5,
+  "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 373779
+  "bytes": 389783
  },
  "TC-R4-6": {
   "id": "TC-R4-6",
@@ -245,14 +245,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a20_f20_s6.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
+   "a20_f20_s6.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:07Z",
+  "at_utc": "2026-12-21T08:57:33Z",
   "gif": "evidence/gif/TC-R4-6.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 377050
+  "bytes": 361133
  },
  "TC-PRI-1": {
   "id": "TC-PRI-1",
@@ -260,14 +260,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a0_f0_s0_pri.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
+   "a0_f0_s0_pri.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.1,
-  "at_utc": "2026-12-21T08:08:10Z",
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T08:57:36Z",
   "gif": "evidence/gif/TC-PRI-1.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 373024
+  "bytes": 313147
  },
  "TC-PRI-2": {
   "id": "TC-PRI-2",
@@ -275,14 +275,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a30_f15_s1.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
+   "a30_f15_s1.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:13Z",
+  "at_utc": "2026-12-21T08:57:39Z",
   "gif": "evidence/gif/TC-PRI-2.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 363243
+  "bytes": 363501
  },
  "TC-PRI-3": {
   "id": "TC-PRI-3",
@@ -290,14 +290,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a3_f3_s3_pri.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
+   "a3_f3_s3_pri.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:15Z",
+  "at_utc": "2026-12-21T08:57:42Z",
   "gif": "evidence/gif/TC-PRI-3.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 361790
+  "bytes": 379183
  },
  "TC-PRI-4": {
   "id": "TC-PRI-4",
@@ -305,14 +305,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a3_f3_s2.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+   "a3_f3_s2.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:18Z",
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T08:57:45Z",
   "gif": "evidence/gif/TC-PRI-4.gif",
-  "video_s": 3.5,
+  "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 349635
+  "bytes": 401776
  },
  "TC-MOCK-1": {
   "id": "TC-MOCK-1",
@@ -320,14 +320,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "cooler.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+   "cooler.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:21Z",
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T08:57:48Z",
   "gif": "evidence/gif/TC-MOCK-1.gif",
   "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 368819
+  "bytes": 382859
  },
  "TC-MOCK-2": {
   "id": "TC-MOCK-2",
@@ -335,14 +335,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a9_f7_s5_a.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+   "a9_f7_s5_a.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:24Z",
+  "at_utc": "2026-12-21T08:57:51Z",
   "gif": "evidence/gif/TC-MOCK-2.gif",
-  "video_s": 3.5,
+  "video_s": 3.6,
   "speed": 1.0,
-  "bytes": 353056
+  "bytes": 376629
  },
  "TC-MOCK-3": {
   "id": "TC-MOCK-3",
@@ -350,14 +350,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "a9_f7_s5.png -> OK (attempts 1, upstream 172.18.0.3:8000)"
+   "a9_f7_s5.png -> OK (attempts 1, upstream 172.18.0.4:8000)"
   ],
-  "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:27Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:57:55Z",
   "gif": "evidence/gif/TC-MOCK-3.gif",
-  "video_s": 3.6,
+  "video_s": 4.5,
   "speed": 1.0,
-  "bytes": 388241
+  "bytes": 386860
  },
  "TC-G1-1": {
   "id": "TC-G1-1",
@@ -366,11 +366,11 @@
   "detail": "",
   "notes": [],
   "seconds": 1.1,
-  "at_utc": "2026-12-21T08:08:29Z",
+  "at_utc": "2026-12-21T08:57:56Z",
   "gif": "evidence/gif/TC-G1-1.gif",
-  "video_s": 2.0,
+  "video_s": 1.9,
   "speed": 1.0,
-  "bytes": 596899
+  "bytes": 500373
  },
  "TC-G1-2": {
   "id": "TC-G1-2",
@@ -381,11 +381,11 @@
    "30 final in 1.6s"
   ],
   "seconds": 2.2,
-  "at_utc": "2026-12-21T08:08:31Z",
+  "at_utc": "2026-12-21T08:57:59Z",
   "gif": "evidence/gif/TC-G1-2.gif",
   "video_s": 3.7,
   "speed": 1.0,
-  "bytes": 1011417
+  "bytes": 1101339
  },
  "TC-G1-3": {
   "id": "TC-G1-3",
@@ -396,11 +396,11 @@
    "error: ส่งได้ครั้งละไม่เกิน 30 ภาพ (เลือกมา 31 ภาพ)"
   ],
   "seconds": 3.3,
-  "at_utc": "2026-12-21T08:08:36Z",
+  "at_utc": "2026-12-21T08:58:03Z",
   "gif": "evidence/gif/TC-G1-3.gif",
   "video_s": 4.5,
   "speed": 1.0,
-  "bytes": 618597
+  "bytes": 552289
  },
  "TC-G1-4": {
   "id": "TC-G1-4",
@@ -411,11 +411,11 @@
    "submit-error 1 · submit-success 0 · browser validation blocks False"
   ],
   "seconds": 2.1,
-  "at_utc": "2026-12-21T08:08:39Z",
+  "at_utc": "2026-12-21T08:58:06Z",
   "gif": "evidence/gif/TC-G1-4.gif",
-  "video_s": 2.4,
+  "video_s": 2.3,
   "speed": 1.0,
-  "bytes": 247520
+  "bytes": 241123
  },
  "TC-G1-5": {
   "id": "TC-G1-5",
@@ -424,11 +424,11 @@
   "detail": "",
   "notes": [],
   "seconds": 1.0,
-  "at_utc": "2026-12-21T08:08:40Z",
+  "at_utc": "2026-12-21T08:58:08Z",
   "gif": "evidence/gif/TC-G1-5.gif",
   "video_s": 1.9,
   "speed": 1.0,
-  "bytes": 252367
+  "bytes": 266506
  },
  "TC-G2-1": {
   "id": "TC-G2-1",
@@ -437,11 +437,11 @@
   "detail": "",
   "notes": [],
   "seconds": 1.8,
-  "at_utc": "2026-12-21T08:08:42Z",
+  "at_utc": "2026-12-21T08:58:10Z",
   "gif": "evidence/gif/TC-G2-1.gif",
-  "video_s": 2.8,
+  "video_s": 2.7,
   "speed": 1.0,
-  "bytes": 314762
+  "bytes": 394853
  },
  "TC-G2-2": {
   "id": "TC-G2-2",
@@ -449,12 +449,12 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [],
-  "seconds": 1.8,
-  "at_utc": "2026-12-21T08:08:45Z",
+  "seconds": 1.9,
+  "at_utc": "2026-12-21T08:58:12Z",
   "gif": "evidence/gif/TC-G2-2.gif",
   "video_s": 2.8,
   "speed": 1.0,
-  "bytes": 326867
+  "bytes": 346786
  },
  "TC-G2-3": {
   "id": "TC-G2-3",
@@ -465,11 +465,11 @@
    "error: ไฟล์ size_5242881_a8_f6_s6.jpg มีขนาด 5242881 ไบต์ เกิน 5242880 ไบต์ (5 MB)"
   ],
   "seconds": 4.0,
-  "at_utc": "2026-12-21T08:08:49Z",
+  "at_utc": "2026-12-21T08:58:17Z",
   "gif": "evidence/gif/TC-G2-3.gif",
-  "video_s": 5.2,
+  "video_s": 5.1,
   "speed": 1.0,
-  "bytes": 358144
+  "bytes": 393347
  },
  "TC-G2-4": {
   "id": "TC-G2-4",
@@ -479,12 +479,12 @@
   "notes": [
    "error: ไฟล์ a8_f6_s6.gif ไม่ใช่ภาพ JPG หรือ PNG"
   ],
-  "seconds": 3.3,
-  "at_utc": "2026-12-21T08:08:54Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:58:21Z",
   "gif": "evidence/gif/TC-G2-4.gif",
-  "video_s": 4.5,
+  "video_s": 4.4,
   "speed": 1.0,
-  "bytes": 357211
+  "bytes": 360441
  },
  "TC-G2-5": {
   "id": "TC-G2-5",
@@ -494,12 +494,12 @@
   "notes": [
    "error: ไฟล์ fake_a8_f6_s6.jpg ไม่ใช่ภาพ JPG หรือ PNG"
   ],
-  "seconds": 3.3,
-  "at_utc": "2026-12-21T08:08:58Z",
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T08:58:25Z",
   "gif": "evidence/gif/TC-G2-5.gif",
   "video_s": 4.4,
   "speed": 1.0,
-  "bytes": 318641
+  "bytes": 365356
  },
  "TC-G3-1": {
   "id": "TC-G3-1",
@@ -507,12 +507,12 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [],
-  "seconds": 1.0,
-  "at_utc": "2026-12-21T08:08:59Z",
+  "seconds": 1.1,
+  "at_utc": "2026-12-21T08:58:27Z",
   "gif": "evidence/gif/TC-G3-1.gif",
   "video_s": 2.0,
   "speed": 1.0,
-  "bytes": 381181
+  "bytes": 326709
  },
  "TC-G3-2": {
   "id": "TC-G3-2",
@@ -520,12 +520,12 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [],
-  "seconds": 1.0,
-  "at_utc": "2026-12-21T08:09:01Z",
+  "seconds": 1.1,
+  "at_utc": "2026-12-21T08:58:28Z",
   "gif": "evidence/gif/TC-G3-2.gif",
   "video_s": 2.0,
   "speed": 1.0,
-  "bytes": 516596
+  "bytes": 430929
  },
  "TC-G3-3": {
   "id": "TC-G3-3",
@@ -536,11 +536,11 @@
    "error: ชุดด่วนมีได้ไม่เกิน 5 ภาพ (เลือกมา 6 ภาพ)"
   ],
   "seconds": 3.3,
-  "at_utc": "2026-12-21T08:09:05Z",
+  "at_utc": "2026-12-21T08:58:32Z",
   "gif": "evidence/gif/TC-G3-3.gif",
   "video_s": 4.5,
   "speed": 1.0,
-  "bytes": 405658
+  "bytes": 441716
  },
  "TC-G4-1": {
   "id": "TC-G4-1",
@@ -550,12 +550,12 @@
   "notes": [
    "seq order UUUUNUUUUNUUNNNNNNNN (expected UUUUNUUUUNUUNNNNNNNN)"
   ],
-  "seconds": 3.4,
-  "at_utc": "2026-12-21T08:09:09Z",
+  "seconds": 4.5,
+  "at_utc": "2026-12-21T08:58:37Z",
   "gif": "evidence/gif/TC-G4-1.gif",
-  "video_s": 4.6,
+  "video_s": 5.7,
   "speed": 1.0,
-  "bytes": 1359166
+  "bytes": 1566487
  },
  "TC-G4-2": {
   "id": "TC-G4-2",
@@ -565,12 +565,12 @@
   "notes": [
    "seq order UUUUUUUUUU (expected UUUUUUUUUU)"
   ],
-  "seconds": 3.3,
-  "at_utc": "2026-12-21T08:09:13Z",
+  "seconds": 3.4,
+  "at_utc": "2026-12-21T08:58:42Z",
   "gif": "evidence/gif/TC-G4-2.gif",
-  "video_s": 4.5,
+  "video_s": 4.6,
   "speed": 1.0,
-  "bytes": 1474147
+  "bytes": 1436976
  },
  "TC-G4-3": {
   "id": "TC-G4-3",
@@ -581,11 +581,11 @@
    "seq order UUUNNN (expected UUUNNN)"
   ],
   "seconds": 3.3,
-  "at_utc": "2026-12-21T08:09:18Z",
+  "at_utc": "2026-12-21T08:58:47Z",
   "gif": "evidence/gif/TC-G4-3.gif",
-  "video_s": 4.5,
+  "video_s": 4.6,
   "speed": 1.0,
-  "bytes": 1089121
+  "bytes": 1060001
  },
  "TC-G4-4": {
   "id": "TC-G4-4",
@@ -596,11 +596,11 @@
    "seq order UUUUNUUUUNUU (expected UUUUNUUUUNUU)"
   ],
   "seconds": 3.4,
-  "at_utc": "2026-12-21T08:09:22Z",
+  "at_utc": "2026-12-21T08:58:51Z",
   "gif": "evidence/gif/TC-G4-4.gif",
   "video_s": 4.6,
   "speed": 1.0,
-  "bytes": 1545424
+  "bytes": 1257465
  },
  "TC-G5-1": {
   "id": "TC-G5-1",
@@ -611,11 +611,11 @@
    "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
   ],
   "seconds": 4.4,
-  "at_utc": "2026-12-21T08:09:28Z",
+  "at_utc": "2026-12-21T08:58:56Z",
   "gif": "evidence/gif/TC-G5-1.gif",
   "video_s": 5.8,
   "speed": 1.0,
-  "bytes": 897966
+  "bytes": 892764
  },
  "TC-G5-2": {
   "id": "TC-G5-2",
@@ -625,12 +625,12 @@
   "notes": [
    "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
   ],
-  "seconds": 4.3,
-  "at_utc": "2026-12-21T08:09:33Z",
+  "seconds": 4.4,
+  "at_utc": "2026-12-21T08:59:02Z",
   "gif": "evidence/gif/TC-G5-2.gif",
-  "video_s": 5.7,
+  "video_s": 5.8,
   "speed": 1.0,
-  "bytes": 891107
+  "bytes": 777684
  },
  "TC-G5-3": {
   "id": "TC-G5-3",
@@ -641,11 +641,11 @@
    "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
   ],
   "seconds": 4.3,
-  "at_utc": "2026-12-21T08:09:38Z",
+  "at_utc": "2026-12-21T08:59:07Z",
   "gif": "evidence/gif/TC-G5-3.gif",
   "video_s": 5.6,
   "speed": 1.0,
-  "bytes": 771734
+  "bytes": 724571
  },
  "TC-G5-4": {
   "id": "TC-G5-4",
@@ -655,12 +655,12 @@
   "notes": [
    "old ERROR/3 · new ERROR/3"
   ],
-  "seconds": 6.8,
-  "at_utc": "2026-12-21T08:09:46Z",
+  "seconds": 6.9,
+  "at_utc": "2026-12-21T08:59:15Z",
   "gif": "evidence/gif/TC-G5-4.gif",
-  "video_s": 8.3,
+  "video_s": 8.2,
   "speed": 1.0,
-  "bytes": 883166
+  "bytes": 893959
  },
  "TC-G6-1": {
   "id": "TC-G6-1",
@@ -671,11 +671,11 @@
    "pending 199"
   ],
   "seconds": 3.1,
-  "at_utc": "2026-12-21T08:09:51Z",
+  "at_utc": "2026-12-21T08:59:19Z",
   "gif": "evidence/gif/TC-G6-1.gif",
   "video_s": 4.2,
   "speed": 1.0,
-  "bytes": 301172
+  "bytes": 288428
  },
  "TC-G6-2": {
   "id": "TC-G6-2",
@@ -685,12 +685,12 @@
   "notes": [
    "success HTTP 201"
   ],
-  "seconds": 3.8,
-  "at_utc": "2026-12-21T08:09:55Z",
+  "seconds": 3.7,
+  "at_utc": "2026-12-21T08:59:24Z",
   "gif": "evidence/gif/TC-G6-2.gif",
-  "video_s": 4.9,
+  "video_s": 4.8,
   "speed": 1.0,
-  "bytes": 684245
+  "bytes": 604197
  },
  "TC-G6-3": {
   "id": "TC-G6-3",
@@ -700,12 +700,12 @@
   "notes": [
    "error HTTP 429 Retry-After 60: งานปกติที่ค้างอยู่ 200 ภาพ รวมกับชุดนี้ 1 ภาพ เกิน 200 ภาพ · โปรดลองใหม่ใน 60 วินาที"
   ],
-  "seconds": 1.3,
-  "at_utc": "2026-12-21T08:09:57Z",
+  "seconds": 1.2,
+  "at_utc": "2026-12-21T08:59:26Z",
   "gif": "evidence/gif/TC-G6-3.gif",
-  "video_s": 1.7,
+  "video_s": 1.6,
   "speed": 1.0,
-  "bytes": 598670
+  "bytes": 529947
  },
  "TC-G6-4": {
   "id": "TC-G6-4",
@@ -716,11 +716,11 @@
    "success HTTP 201"
   ],
   "seconds": 1.3,
-  "at_utc": "2026-12-21T08:09:59Z",
+  "at_utc": "2026-12-21T08:59:27Z",
   "gif": "evidence/gif/TC-G6-4.gif",
   "video_s": 1.7,
   "speed": 1.0,
-  "bytes": 642422
+  "bytes": 557868
  },
  "TC-G6-5": {
   "id": "TC-G6-5",
@@ -729,11 +729,11 @@
   "detail": "",
   "notes": [],
   "seconds": 3.3,
-  "at_utc": "2026-12-21T08:10:03Z",
+  "at_utc": "2026-12-21T08:59:31Z",
   "gif": "evidence/gif/TC-G6-5.gif",
-  "video_s": 3.3,
+  "video_s": 3.2,
   "speed": 1.0,
-  "bytes": 447208
+  "bytes": 379399
  },
  "TC-G8-1": {
   "id": "TC-G8-1",
@@ -744,11 +744,11 @@
    "reason 9 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (ตอนนี้ 9 ตัวอักษร) · status OK original OK"
   ],
   "seconds": 5.7,
-  "at_utc": "2026-12-21T08:10:09Z",
+  "at_utc": "2026-12-21T08:59:37Z",
   "gif": "evidence/gif/TC-G8-1.gif",
   "video_s": 6.8,
   "speed": 1.0,
-  "bytes": 674384
+  "bytes": 802005
  },
  "TC-G8-2": {
   "id": "TC-G8-2",
@@ -757,14 +757,14 @@
   "detail": "",
   "notes": [
    "reason 10 code points · accepted True  · status WARN original OK",
-   "history HTTP 200: by reviewer1 · at 2026-12-21T08:10:12.135Z · old OK → new WARN"
+   "history HTTP 200: by reviewer1 · at 2026-12-21T08:59:40.472Z · old OK → new WARN"
   ],
   "seconds": 8.2,
-  "at_utc": "2026-12-21T08:10:18Z",
+  "at_utc": "2026-12-21T08:59:47Z",
   "gif": "evidence/gif/TC-G8-2.gif",
-  "video_s": 8.6,
+  "video_s": 8.5,
   "speed": 1.0,
-  "bytes": 863773
+  "bytes": 737826
  },
  "TC-G8-3": {
   "id": "TC-G8-3",
@@ -774,12 +774,12 @@
   "notes": [
    "reason 11 code points · accepted True  · status WARN original OK"
   ],
-  "seconds": 5.6,
-  "at_utc": "2026-12-21T08:10:25Z",
+  "seconds": 5.5,
+  "at_utc": "2026-12-21T08:59:53Z",
   "gif": "evidence/gif/TC-G8-3.gif",
-  "video_s": 6.7,
+  "video_s": 6.5,
   "speed": 1.0,
-  "bytes": 607661
+  "bytes": 606494
  },
  "TC-G8-4": {
   "id": "TC-G8-4",
@@ -790,11 +790,11 @@
    "reason 6 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (ตอนนี้ 6 ตัวอักษร) · status OK original OK"
   ],
   "seconds": 5.6,
-  "at_utc": "2026-12-21T08:10:32Z",
+  "at_utc": "2026-12-21T09:00:00Z",
   "gif": "evidence/gif/TC-G8-4.gif",
-  "video_s": 6.7,
+  "video_s": 6.6,
   "speed": 1.0,
-  "bytes": 631134
+  "bytes": 729830
  },
  "TC-G8-5": {
   "id": "TC-G8-5",
@@ -805,11 +805,11 @@
    "override-open buttons 0 · API HTTP 403"
   ],
   "seconds": 3.6,
-  "at_utc": "2026-12-21T08:10:36Z",
+  "at_utc": "2026-12-21T09:00:05Z",
   "gif": "evidence/gif/TC-G8-5.gif",
   "video_s": 3.3,
   "speed": 1.0,
-  "bytes": 421663
+  "bytes": 382189
  },
  "TC-G8-6": {
   "id": "TC-G8-6",
@@ -818,11 +818,11 @@
   "detail": "",
   "notes": [],
   "seconds": 3.6,
-  "at_utc": "2026-12-21T08:10:41Z",
+  "at_utc": "2026-12-21T09:00:09Z",
   "gif": "evidence/gif/TC-G8-6.gif",
-  "video_s": 3.2,
+  "video_s": 3.3,
   "speed": 1.0,
-  "bytes": 336745
+  "bytes": 328724
  },
  "TC-G9-1": {
   "id": "TC-G9-1",
@@ -833,11 +833,11 @@
    "U1 ok_rate 60.0 · alert none · total 5"
   ],
   "seconds": 3.7,
-  "at_utc": "2026-12-21T08:10:45Z",
+  "at_utc": "2026-12-21T09:00:13Z",
   "gif": "evidence/gif/TC-G9-1.gif",
-  "video_s": 5.4,
+  "video_s": 5.2,
   "speed": 1.0,
-  "bytes": 588392
+  "bytes": 412567
  },
  "TC-G9-2": {
   "id": "TC-G9-2",
@@ -848,11 +848,11 @@
    "U1 ok_rate 59.9 · alert red · total 137"
   ],
   "seconds": 7.2,
-  "at_utc": "2026-12-21T08:10:53Z",
+  "at_utc": "2026-12-21T09:00:21Z",
   "gif": "evidence/gif/TC-G9-2.gif",
   "video_s": 8.9,
   "speed": 1.0,
-  "bytes": 1613722
+  "bytes": 1382278
  },
  "TC-G9-3": {
   "id": "TC-G9-3",
@@ -862,12 +862,12 @@
   "notes": [
    "U1 ok_rate 60.1 · alert none · total 138"
   ],
-  "seconds": 7.2,
-  "at_utc": "2026-12-21T08:11:01Z",
+  "seconds": 7.3,
+  "at_utc": "2026-12-21T09:00:30Z",
   "gif": "evidence/gif/TC-G9-3.gif",
-  "video_s": 8.8,
+  "video_s": 9.0,
   "speed": 1.0,
-  "bytes": 1779896
+  "bytes": 1622218
  },
  "TC-G9-4": {
   "id": "TC-G9-4",
@@ -877,12 +877,12 @@
   "notes": [
    "U1 ok_rate 6.3 · alert red · total 16"
   ],
-  "seconds": 3.9,
-  "at_utc": "2026-12-21T08:11:07Z",
+  "seconds": 4.0,
+  "at_utc": "2026-12-21T09:00:35Z",
   "gif": "evidence/gif/TC-G9-4.gif",
-  "video_s": 5.6,
+  "video_s": 5.5,
   "speed": 1.0,
-  "bytes": 1118367
+  "bytes": 848971
  },
  "TC-G9-5": {
   "id": "TC-G9-5",
@@ -892,12 +892,12 @@
   "notes": [
    "U1 ok_rate NA · alert none · total 3"
   ],
-  "seconds": 4.8,
-  "at_utc": "2026-12-21T08:11:13Z",
+  "seconds": 4.7,
+  "at_utc": "2026-12-21T09:00:41Z",
   "gif": "evidence/gif/TC-G9-5.gif",
   "video_s": 6.4,
   "speed": 1.0,
-  "bytes": 841261
+  "bytes": 844463
  },
  "TC-G9-6": {
   "id": "TC-G9-6",
@@ -907,12 +907,12 @@
   "notes": [
    "U1 ok_rate 60.0 · alert none · total 10"
   ],
-  "seconds": 4.8,
-  "at_utc": "2026-12-21T08:11:18Z",
+  "seconds": 4.7,
+  "at_utc": "2026-12-21T09:00:46Z",
   "gif": "evidence/gif/TC-G9-6.gif",
   "video_s": 6.4,
   "speed": 1.0,
-  "bytes": 1167009
+  "bytes": 944082
  },
  "TC-G9-7": {
   "id": "TC-G9-7",
@@ -923,11 +923,11 @@
    "after override U1 ok_rate 40.0 · alert red"
   ],
   "seconds": 5.8,
-  "at_utc": "2026-12-21T08:11:25Z",
+  "at_utc": "2026-12-21T09:00:53Z",
   "gif": "evidence/gif/TC-G9-7.gif",
   "video_s": 7.4,
   "speed": 1.0,
-  "bytes": 1100367
+  "bytes": 939206
  },
  "TC-G9-8": {
   "id": "TC-G9-8",
@@ -938,11 +938,11 @@
    "U2 {'rate': 'NA', 'alert': 'none', 'total': '0', 'date': '2026-12-21'}"
   ],
   "seconds": 2.6,
-  "at_utc": "2026-12-21T08:11:29Z",
+  "at_utc": "2026-12-21T09:00:57Z",
   "gif": "evidence/gif/TC-G9-8.gif",
-  "video_s": 4.2,
+  "video_s": 4.1,
   "speed": 1.0,
-  "bytes": 359947
+  "bytes": 278392
  },
  "TC-G11-1": {
   "id": "TC-G11-1",
@@ -952,12 +952,12 @@
   "notes": [
    "csv header date,unit,total,ok,warn,alert,invalid,error,ok_rate · U1 row ['2026-12-21,U1,10,3,2,0,4,1,60.0']"
   ],
-  "seconds": 8.7,
-  "at_utc": "2026-12-21T08:11:39Z",
+  "seconds": 7.6,
+  "at_utc": "2026-12-21T09:01:05Z",
   "gif": "evidence/gif/TC-G11-1.gif",
-  "video_s": 9.3,
+  "video_s": 8.1,
   "speed": 1.0,
-  "bytes": 1409847
+  "bytes": 1019596
  },
  "TC-G12-1": {
   "id": "TC-G12-1",
@@ -968,11 +968,11 @@
    "staff2 sees 0 rows, U1 rows 0"
   ],
   "seconds": 2.6,
-  "at_utc": "2026-12-21T08:11:42Z",
+  "at_utc": "2026-12-21T09:01:09Z",
   "gif": "evidence/gif/TC-G12-1.gif",
   "video_s": 3.8,
   "speed": 1.0,
-  "bytes": 436919
+  "bytes": 469849
  },
  "TC-G12-2": {
   "id": "TC-G12-2",
@@ -981,11 +981,11 @@
   "detail": "",
   "notes": [],
   "seconds": 3.9,
-  "at_utc": "2026-12-21T08:11:47Z",
+  "at_utc": "2026-12-21T09:01:14Z",
   "gif": "evidence/gif/TC-G12-2.gif",
   "video_s": 4.4,
   "speed": 1.0,
-  "bytes": 335887
+  "bytes": 306410
  },
  "TC-G12-3": {
   "id": "TC-G12-3",
@@ -994,11 +994,11 @@
   "detail": "",
   "notes": [],
   "seconds": 4.8,
-  "at_utc": "2026-12-21T08:11:52Z",
+  "at_utc": "2026-12-21T09:01:19Z",
   "gif": "evidence/gif/TC-G12-3.gif",
-  "video_s": 5.2,
+  "video_s": 5.3,
   "speed": 1.0,
-  "bytes": 343091
+  "bytes": 343172
  },
  "TC-G12-4": {
   "id": "TC-G12-4",
@@ -1009,11 +1009,11 @@
    "reviewer1 units ['U1', 'U2']"
   ],
   "seconds": 1.6,
-  "at_utc": "2026-12-21T08:11:55Z",
+  "at_utc": "2026-12-21T09:01:22Z",
   "gif": "evidence/gif/TC-G12-4.gif",
-  "video_s": 2.3,
+  "video_s": 2.4,
   "speed": 1.0,
-  "bytes": 438141
+  "bytes": 465499
  },
  "TC-G12-5": {
   "id": "TC-G12-5",
@@ -1024,11 +1024,11 @@
    "url http://127.0.0.1:3430/login"
   ],
   "seconds": 1.9,
-  "at_utc": "2026-12-21T08:11:57Z",
+  "at_utc": "2026-12-21T09:01:24Z",
   "gif": "evidence/gif/TC-G12-5.gif",
   "video_s": 3.1,
   "speed": 1.0,
-  "bytes": 196683
+  "bytes": 172560
  },
  "TC-AUTH-1": {
   "id": "TC-AUTH-1",
@@ -1038,12 +1038,12 @@
   "notes": [
    "staff1 → /submit (staff1 · staff · U1) · staff2 → /submit (staff2 · staff · U2) · reviewer1 → /results (reviewer1 · reviewer) · admin1 → /telemetry (admin1 · admin)"
   ],
-  "seconds": 1.3,
-  "at_utc": "2026-12-21T08:11:59Z",
+  "seconds": 1.6,
+  "at_utc": "2026-12-21T09:01:26Z",
   "gif": "evidence/gif/TC-AUTH-1.gif",
-  "video_s": 2.0,
+  "video_s": 2.1,
   "speed": 1.0,
-  "bytes": 327382
+  "bytes": 343463
  },
  "TC-AUTH-2": {
   "id": "TC-AUTH-2",
@@ -1053,12 +1053,12 @@
   "notes": [
    "url http://127.0.0.1:3430/login · ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง · session cookie False · /api/auth/me 200 user=None"
   ],
-  "seconds": 1.2,
-  "at_utc": "2026-12-21T08:12:01Z",
+  "seconds": 1.3,
+  "at_utc": "2026-12-21T09:01:28Z",
   "gif": "evidence/gif/TC-AUTH-2.gif",
-  "video_s": 1.1,
+  "video_s": 1.3,
   "speed": 1.0,
-  "bytes": 89604
+  "bytes": 133850
  },
  "TC-UP-1": {
   "id": "TC-UP-1",
@@ -1068,12 +1068,12 @@
   "notes": [
    "upstream rows [{'up': '172.18.0.3:8000', 'state': 'up', 'count': 15}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 15}] · nginx upstream addrs (last 200 lines) ['172.18.0.3:8000', '172.18.0.4:8000']"
   ],
-  "seconds": 5.9,
-  "at_utc": "2026-12-21T08:12:07Z",
+  "seconds": 6.0,
+  "at_utc": "2026-12-21T09:01:34Z",
   "gif": "evidence/gif/TC-UP-1.gif",
-  "video_s": 6.4,
+  "video_s": 6.5,
   "speed": 1.0,
-  "bytes": 780047
+  "bytes": 872147
  },
  "TC-UP-2": {
   "id": "TC-UP-2",
@@ -1081,14 +1081,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "ERROR 0 / 20 · upstreams [{'up': '172.18.0.3:8000', 'state': 'down', 'count': 5}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 20}]"
+   "ERROR 0 / 20 · upstreams [{'up': '172.18.0.3:8000', 'state': 'down', 'count': 4}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 20}]"
   ],
-  "seconds": 19.5,
-  "at_utc": "2026-12-21T08:12:27Z",
+  "seconds": 18.7,
+  "at_utc": "2026-12-21T09:01:54Z",
   "gif": "evidence/gif/TC-UP-2.gif",
-  "video_s": 20.6,
-  "speed": 1.03,
-  "bytes": 2225925
+  "video_s": 19.7,
+  "speed": 1.0,
+  "bytes": 1509836
  },
  "TC-KEY-1": {
   "id": "TC-KEY-1",
@@ -1097,11 +1097,11 @@
   "detail": "",
   "notes": [],
   "seconds": 2.8,
-  "at_utc": "2026-12-21T08:12:36Z",
+  "at_utc": "2026-12-21T09:02:09Z",
   "gif": "evidence/gif/TC-KEY-1.gif",
   "video_s": 2.5,
   "speed": 1.0,
-  "bytes": 181921
+  "bytes": 184645
  },
  "TC-STAMP-1": {
   "id": "TC-STAMP-1",
@@ -1109,14 +1109,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "staff1/submit: hw-1a-cy85i0\nAI_MODE=mock\ncommit 76cfcea\n2026-12-21 08:12:37 UTC | staff1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 76cfcea\n2026-12-21 08:12:39 UTC | reviewer1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 76cfcea\n2026-12-21 08:12:40 UTC | reviewer1/report: hw-1a-cy85i0\nAI_MODE=mock\ncommit 76cfcea\n2026-12-21 08:12:42 UTC | admin1/telemetry: hw-1a-cy85i0\nAI_MODE=mock\ncommit 76cfcea\n2026-12-21 08:12:43 UTC"
+   "staff1/submit: hw-1a-cy85i0\nAI_MODE=mock\ncommit 3280585\n2026-12-21 09:02:10 UTC | staff1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 3280585\n2026-12-21 09:02:12 UTC | reviewer1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 3280585\n2026-12-21 09:02:13 UTC | reviewer1/report: hw-1a-cy85i0\nAI_MODE=mock\ncommit 3280585\n2026-12-21 09:02:14 UTC | admin1/telemetry: hw-1a-cy85i0\nAI_MODE=mock\ncommit 3280585\n2026-12-21 09:02:16 UTC"
   ],
   "seconds": 7.0,
-  "at_utc": "2026-12-21T08:12:43Z",
+  "at_utc": "2026-12-21T09:02:16Z",
   "gif": "evidence/gif/TC-STAMP-1.gif",
-  "video_s": 8.4,
+  "video_s": 8.5,
   "speed": 1.0,
-  "bytes": 1369071
+  "bytes": 1073904
  },
  "TC-TEL-1": {
   "id": "TC-TEL-1",
@@ -1127,11 +1127,11 @@
    "pending 7 · paused true"
   ],
   "seconds": 3.0,
-  "at_utc": "2026-12-21T08:12:48Z",
+  "at_utc": "2026-12-21T09:02:20Z",
   "gif": "evidence/gif/TC-TEL-1.gif",
-  "video_s": 4.0,
+  "video_s": 4.1,
   "speed": 1.0,
-  "bytes": 551648
+  "bytes": 523688
  },
  "TC-API-1": {
   "id": "TC-API-1",
@@ -1140,11 +1140,11 @@
   "detail": "",
   "notes": [],
   "seconds": 4.7,
-  "at_utc": "2026-12-21T08:12:53Z",
+  "at_utc": "2026-12-21T09:02:26Z",
   "gif": "evidence/gif/TC-API-1.gif",
-  "video_s": 5.3,
+  "video_s": 4.3,
   "speed": 1.0,
-  "bytes": 640499
+  "bytes": 570368
  },
  "TC-HEALTH-1": {
   "id": "TC-HEALTH-1",
@@ -1153,11 +1153,11 @@
   "detail": "",
   "notes": [],
   "seconds": 2.8,
-  "at_utc": "2026-12-21T08:12:57Z",
+  "at_utc": "2026-12-21T09:02:29Z",
   "gif": "evidence/gif/TC-HEALTH-1.gif",
   "video_s": 2.5,
   "speed": 1.0,
-  "bytes": 220821
+  "bytes": 211752
  },
  "TC-RES-1": {
   "id": "TC-RES-1",
@@ -1168,11 +1168,11 @@
    "summary count 4 pending 0 · statuses {'ALERT': 1, 'WARN': 1, 'OK': 2}"
   ],
   "seconds": 3.8,
-  "at_utc": "2026-12-21T08:13:01Z",
+  "at_utc": "2026-12-21T09:02:34Z",
   "gif": "evidence/gif/TC-RES-1.gif",
-  "video_s": 4.3,
+  "video_s": 4.2,
   "speed": 1.0,
-  "bytes": 596952
+  "bytes": 542195
  },
  "TC-G1-6": {
   "id": "TC-G1-6",
@@ -1181,11 +1181,11 @@
   "detail": "",
   "notes": [],
   "seconds": 1.0,
-  "at_utc": "2026-12-21T08:13:03Z",
+  "at_utc": "2026-12-21T09:02:36Z",
   "gif": "evidence/gif/TC-G1-6.gif",
-  "video_s": 2.0,
+  "video_s": 1.9,
   "speed": 1.0,
-  "bytes": 378425
+  "bytes": 394292
  },
  "TC-G5-5": {
   "id": "TC-G5-5",
@@ -1193,14 +1193,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "mock delay 59s → OK attempts 1 after 61s"
+   "mock delay 59s → OK attempts 1 after 62s"
   ],
-  "seconds": 76.9,
-  "at_utc": "2026-12-21T08:14:20Z",
+  "seconds": 78.2,
+  "at_utc": "2026-12-21T09:03:54Z",
   "gif": "evidence/gif/TC-G5-5.gif",
-  "video_s": 77.8,
-  "speed": 3.89,
-  "bytes": 2056409
+  "video_s": 78.9,
+  "speed": 3.94,
+  "bytes": 2236033
  },
  "TC-G5-6": {
   "id": "TC-G5-6",
@@ -1208,14 +1208,14 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "mock delay 60s → OK attempts 1 after 63s"
+   "mock delay 60s → OK attempts 1 after 62s"
   ],
-  "seconds": 78.7,
-  "at_utc": "2026-12-21T08:15:44Z",
+  "seconds": 77.7,
+  "at_utc": "2026-12-21T09:05:15Z",
   "gif": "evidence/gif/TC-G5-6.gif",
-  "video_s": 79.7,
-  "speed": 3.98,
-  "bytes": 2184916
+  "video_s": 78.7,
+  "speed": 3.93,
+  "bytes": 2195327
  },
  "TC-G5-7": {
   "id": "TC-G5-7",
@@ -1225,12 +1225,12 @@
   "notes": [
    "mock delay 61s → ERROR attempts 3 after 185s"
   ],
-  "seconds": 203.0,
-  "at_utc": "2026-12-21T08:19:13Z",
+  "seconds": 203.1,
+  "at_utc": "2026-12-21T09:08:41Z",
   "gif": "evidence/gif/TC-G5-7.gif",
-  "video_s": 204.3,
+  "video_s": 204.1,
   "speed": 10.21,
-  "bytes": 2420144
+  "bytes": 2238642
  },
  "TC-G6-6": {
   "id": "TC-G6-6",
@@ -1239,11 +1239,11 @@
   "detail": "",
   "notes": [],
   "seconds": 3.2,
-  "at_utc": "2026-12-21T08:19:25Z",
+  "at_utc": "2026-12-21T09:08:53Z",
   "gif": "evidence/gif/TC-G6-6.gif",
   "video_s": 3.2,
   "speed": 1.0,
-  "bytes": 320212
+  "bytes": 286861
  },
  "TC-G9-9": {
   "id": "TC-G9-9",
@@ -1253,12 +1253,12 @@
   "notes": [
    "U1 ok_rate 60.0 · alert none · total 5"
   ],
-  "seconds": 3.8,
-  "at_utc": "2026-12-21T08:19:29Z",
+  "seconds": 3.9,
+  "at_utc": "2026-12-21T09:08:58Z",
   "gif": "evidence/gif/TC-G9-9.gif",
   "video_s": 5.5,
   "speed": 1.0,
-  "bytes": 564934
+  "bytes": 513271
  },
  "TC-G12-6": {
   "id": "TC-G12-6",
@@ -1266,12 +1266,12 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [],
-  "seconds": 4.8,
-  "at_utc": "2026-12-21T08:19:35Z",
+  "seconds": 4.9,
+  "at_utc": "2026-12-21T09:09:04Z",
   "gif": "evidence/gif/TC-G12-6.gif",
-  "video_s": 5.2,
+  "video_s": 5.3,
   "speed": 1.0,
-  "bytes": 475067
+  "bytes": 414408
  },
  "TC-RES-2": {
   "id": "TC-RES-2",
@@ -1281,12 +1281,12 @@
   "notes": [
    "rows on one page 300 · pager links 0"
   ],
-  "seconds": 18.1,
-  "at_utc": "2026-12-21T08:19:54Z",
+  "seconds": 19.3,
+  "at_utc": "2026-12-21T09:09:24Z",
   "gif": "evidence/gif/TC-RES-2.gif",
-  "video_s": 18.2,
-  "speed": 1.0,
-  "bytes": 2683289
+  "video_s": 20.7,
+  "speed": 1.04,
+  "bytes": 2946363
  },
  "TC-SEC-1": {
   "id": "TC-SEC-1",
@@ -1294,13 +1294,44 @@
   "verdict": "PASS",
   "detail": "",
   "notes": [
-   "4 secrets · 33 commits · refs ['evidence-live', 'main', 'origin/evidence-live', 'origin/main'] · hits {'AI_API_KEY': 0, 'VAST_API_KEY': 0, 'ROBOFLOW_API_KEY': 0, 'HF_TOKEN': 0}"
+   "4 secrets · 35 commits · refs ['evidence-live', 'main', 'origin/evidence-live', 'origin/main'] · hits {'AI_API_KEY': 0, 'VAST_API_KEY': 0, 'ROBOFLOW_API_KEY': 0, 'HF_TOKEN': 0}"
   ],
-  "seconds": 5.9,
-  "at_utc": "2026-12-21T08:20:11Z",
+  "seconds": 8.5,
+  "at_utc": "2026-12-21T09:09:48Z",
   "gif": "evidence/gif/TC-SEC-1.gif",
-  "video_s": 7.9,
+  "video_s": 10.4,
   "speed": 1.0,
-  "bytes": 401294
+  "bytes": 371692
+ },
+ "TC-DUP-1": {
+  "id": "TC-DUP-1",
+  "title": "กดส่งงาน 3 ครั้งติดกัน → ได้ 1 ชุด (F1)",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "batches 1 · rows 2"
+  ],
+  "seconds": 4.8,
+  "at_utc": "2026-12-21T09:09:54Z",
+  "gif": "evidence/gif/TC-DUP-1.gif",
+  "video_s": 6.3,
+  "speed": 1.0,
+  "bytes": 709885
+ },
+ "TC-UP-3": {
+  "id": "TC-UP-3",
+  "title": "upstream ล่มทั้งหมดแล้วกลับมา → /telemetry มี 2 แถว ไม่มีแถวชื่อกลุ่ม (F4)",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "all down: ERROR attempts 3",
+   "upstream rows [{'up': '172.18.0.3:8000', 'state': 'up', 'count': 3}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 5}]"
+  ],
+  "seconds": 27.5,
+  "at_utc": "2026-12-21T09:10:23Z",
+  "gif": "evidence/gif/TC-UP-3.gif",
+  "video_s": 28.0,
+  "speed": 1.4,
+  "bytes": 1426905
  }
 }
