@@ -1,9 +1,14 @@
 """All 84 test cases of test/TEST-PLAN.md. Each function takes a Ctx (lib.py) and raises Fail on a mismatch."""
 from __future__ import annotations
 
+import calendar
+import os
 import re
+import subprocess
 import time
 from collections import Counter
+
+from pathlib import Path
 
 from lib import APP_DIR, BASE, NGINX, TEST_KEY, Ctx, Fail, compose, expect, file_for
 
@@ -38,6 +43,7 @@ STATUS = [
     ("TC-R4-5", "a20_f19_s6.jpg", "OK", "T 45"), ("TC-R4-6", "a20_f20_s6.jpg", "INVALID", "T 46"),
     ("TC-PRI-1", "a0_f0_s0_pri.jpg", "INVALID", "R4 > R2"), ("TC-PRI-2", "a30_f15_s1.jpg", "INVALID", "R4 > R3"),
     ("TC-PRI-3", "a3_f3_s3_pri.jpg", "ALERT", "R1 ALERT"),
+    ("TC-PRI-4", "a3_f3_s2.jpg", "ALERT", "R1 ALERT > R3 WARN"),
     ("TC-MOCK-1", "cooler.jpg", "OK", "default 8·8·8"), ("TC-MOCK-2", "a9_f7_s5_a.jpg", "OK", "suffix"),
     ("TC-MOCK-3", "a9_f7_s5.png", "OK", "PNG"),
 ]
@@ -193,6 +199,9 @@ def _g4(c: Ctx, plan: list[tuple[str, int]], want: str) -> None:
     c.page.goto(f"{BASE}/results")
     c.page.wait_for_timeout(1500)
     expect(got == want, f"order {got}, expected {want}")
+    for kind in ("u", "n"):  # BR-G4: inside a group, first received first served
+        files = [r["item"] for r in rows if r["item"].startswith(kind)]
+        expect(files == sorted(files), f"group {kind} not FIFO: {files}")
 
 
 @case("TC-G4-1", "ปกติ 10 → ด่วน 5 → ด่วน 5 → ด่วน 4 : ปกติ 1")
@@ -384,9 +393,21 @@ def g8_1(c):
     _g8(c, "นับผิดไปบ", False)
 
 
-@case("TC-G8-2", "เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม")
+@case("TC-G8-2", "เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม ผู้แก้ และเวลา")
 def g8_2(c):
     _g8(c, "นับผิดไปบ้", True)
+    it = c.rows()[0]
+    st, body, _ = c.api("GET", f"/api/items/{it['id']}/override")
+    hist = body.get("overrides") or body.get("history") or body.get("items") or [] if isinstance(body, dict) else []
+    h = hist[0] if hist else {}
+    who = h.get("reviewer") or h.get("by") or h.get("username")
+    at = h.get("at") or ""
+    age = time.time() - calendar.timegm(time.strptime(at[:19], "%Y-%m-%dT%H:%M:%S")) if at else 1e9
+    c.note(f"history HTTP {st}: by {who} · at {at} · old {h.get('oldStatus')} → new {h.get('newStatus')}")
+    c.show_check("TC-G8-2", "ประวัติการแก้ผล", [(f"GET /api/items/{it['id']}/override · ผู้แก้", str(who), who == "reviewer1"),
+                                               ("เวลาที่แก้ (UTC)", at, 0 <= age < 300),
+                                               ("สถานะเดิม → ใหม่", f"{h.get('oldStatus')} → {h.get('newStatus')}", h.get("oldStatus") == "OK" and h.get("newStatus") == "WARN")])
+    expect(st == 200 and who == "reviewer1" and 0 <= age < 300, f"history: HTTP {st} {h}")
 
 
 @case("TC-G8-3", "เหตุผล 11 ตัวอักษร → รับ")
@@ -608,8 +629,12 @@ def auth_2(c):
     c.page.click("[data-testid=login-submit]")
     c.page.wait_for_selector("[data-testid=login-error]", timeout=10000)
     c.page.wait_for_timeout(800)
-    c.note(f"url {c.page.url} · {c.page.inner_text('[data-testid=login-error]')}")
+    has = [k["name"] for k in c.context.cookies() if k["name"] == "cc_session"]
+    st, me, _ = c.api("GET", "/api/auth/me")
+    user = me.get("user") if isinstance(me, dict) else "?"
+    c.note(f"url {c.page.url} · {c.page.inner_text('[data-testid=login-error]')} · session cookie {bool(has)} · /api/auth/me {st} user={user}")
     expect("/login" in c.page.url, "left /login")
+    expect(not has and st == 200 and user is None, f"session after a bad login: cookie {bool(has)}, /api/auth/me {st} user={user}")
 
 
 # ---------------------------------------------------------------- 3.9 system
@@ -632,6 +657,7 @@ def up_1(c):
     c.note(f"upstream rows {ups} · nginx upstream addrs (last 200 lines) {sorted(addrs)}")
     expect(len(ups) == 2 and all(u["count"] > 0 for u in ups), f"upstream rows {ups}")
     expect(len(addrs) >= 2, f"nginx log upstreams {addrs}")
+    expect(sum(u["count"] for u in ups) == 30, f"upstream requests {sum(u['count'] for u in ups)} for 30 images")
 
 
 @case("TC-UP-2", "หยุด mock-ai-1 → งานไม่ ERROR · mock-ai-1 down")
@@ -696,21 +722,28 @@ def api_1(c):
     _accept(c, [file_for("a8_f6_s6.jpg")])
     s1, _, _ = c.api("POST", "/api/test/reset")
     s2, _, _ = c.api("POST", "/api/test/reset", headers={"X-Test-Key": "wrong-key"})
+    s3, _, _ = c.api("POST", "/api/test/dispatcher", data={"paused": True})
+    s4, _, _ = c.api("POST", "/api/test/dispatcher", data={"paused": True}, headers={"X-Test-Key": "wrong-key"})
+    _, d, _ = c.api("GET", "/api/test/dispatcher", headers={"X-Test-Key": TEST_KEY})
     c.page.goto(f"{BASE}/results"); c.page.wait_for_timeout(1000)
     n = len(c.rows())
     c.show_check("TC-API-1", "POST /api/test/reset", [("ไม่มี X-Test-Key", f"HTTP {s1}", s1 in (401, 403)),
                                                       ("X-Test-Key ผิด", f"HTTP {s2}", s2 in (401, 403)),
-                                                      ("รายการยังอยู่", f"{n} แถว", n == 1)])
-    expect(s1 in (401, 403) and s2 in (401, 403) and n == 1, f"no key {s1} · wrong key {s2} · rows {n}")
+                                                      ("รายการยังอยู่", f"{n} แถว", n == 1),
+                                                      ("POST /api/test/dispatcher ไม่มี key", f"HTTP {s3}", s3 in (401, 403)),
+                                                      ("POST /api/test/dispatcher key ผิด", f"HTTP {s4}", s4 in (401, 403)),
+                                                      ("Dispatcher ยังไม่ถูกพัก", f"paused={d.get('paused')}", d.get("paused") is False)])
+    expect(s1 in (401, 403) and s2 in (401, 403) and n == 1 and s3 in (401, 403) and s4 in (401, 403) and d.get("paused") is False,
+           f"reset {s1}/{s2} · rows {n} · dispatcher {s3}/{s4} paused={d.get('paused')}")
 
 
 @case("TC-HEALTH-1", "GET /api/health → 200")
 def health_1(c):
     t0 = time.time()
     st, body, _ = c.api("GET", "/api/health")
-    c.show_check("TC-HEALTH-1", "/api/health", [("GET /api/health", f"HTTP {st} · {str(body)[:120]} · {time.time() - t0:.2f}s",
-                                                 st == 200)])
-    expect(st == 200, f"HTTP {st}")
+    c.show_check("TC-HEALTH-1", "/api/health", [("GET /api/health", f"HTTP {st} · {time.time() - t0:.2f}s", st == 200),
+                                                 ('body = {"status":"ok"}', str(body)[:120], body == {"status": "ok"})])
+    expect(st == 200 and body == {"status": "ok"}, f"HTTP {st} {body}")
 
 
 @case("TC-RES-1", "results-summary และข้อมูลทุกแถว")
@@ -728,3 +761,127 @@ def res_1(c):
     expect(cnt == "4" and pend == "0", f"summary {cnt}/{pend}")
     expect(st == Counter({"OK": 2, "WARN": 1, "ALERT": 1}), f"statuses {dict(st)}")
     expect(all(r["requestId"] for r in rows), "row without request_id")
+
+
+# ---------------------------------------------------------------- added after the cross-review (PLAN-REVIEW.md)
+def _run(args: list[str], cwd: Path, env: dict | None = None, text: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(args, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=text)
+
+
+@case("TC-G1-6", "ชุดปกติ 2 ไฟล์ → รับ 2 แถว (R-01)")
+def g1_6(c):
+    start(c); _accept(c, [file_for("a8_f6_s6.jpg"), file_for("a9_f6_s6.jpg")])
+
+
+def _mock_delay(ms: int) -> None:
+    r = _run(["docker", "compose", "up", "-d", "mock-ai-0", "mock-ai-1"], APP_DIR, dict(os.environ, MOCK_DELAY_MS=str(ms)))
+    if r.returncode:
+        raise Fail(f"compose up MOCK_DELAY_MS={ms}: {r.stderr[-200:]}")
+    time.sleep(6)
+
+
+def _g5_time(c: Ctx, seconds: int, want: str, attempts: str, timeout: float) -> None:
+    start(c)
+    _mock_delay(seconds * 1000)
+    try:
+        t0 = time.time()
+        _accept(c, [file_for(f"t{seconds}_a9_f6_s6.jpg")])
+        r = c.wait_results(1, timeout=timeout)[0]
+        c.highlight("[data-testid=result-row]")
+        c.note(f"mock delay {seconds}s → {r['status']} attempts {r['attempts']} after {time.time() - t0:.0f}s")
+        expect(r["status"] == want and r["attempts"] == attempts, f"{seconds}s: {r['status']} attempts {r['attempts']}")
+    finally:
+        _mock_delay(200)
+
+
+@case("TC-G5-5", "ตอบใน 59 วินาที → สำเร็จครั้งแรก (R-03)")
+def g5_5(c):
+    _g5_time(c, 59, "OK", "1", 120)
+
+
+@case("TC-G5-6", "ตอบใน 60 วินาที → สำเร็จครั้งแรก (R-03)")
+def g5_6(c):
+    _g5_time(c, 60, "OK", "1", 120)
+
+
+@case("TC-G5-7", "ตอบใน 61 วินาที → timeout ทุกครั้ง → ERROR · attempts 3 (R-03)")
+def g5_7(c):
+    _g5_time(c, 61, "ERROR", "3", 260)
+
+
+@case("TC-G6-6", "P = 192 ส่งปกติ 16 (P + n = 208) → 429 · Retry-After 60 (R-04)")
+def g6_6(c):
+    start(c, paused=True); _fill(c, 192)
+    r = c.submit_api([f"q{j:02d}_a8_f6_s6.jpg" for j in range(16)])
+    c.show_check("TC-G6-6", "P = 192 · n = 16 · P + n = 208", [
+        ("POST /api/batches 16 ไฟล์ (ปกติ)", f"HTTP {r['status']}", r["status"] == 429),
+        ("Retry-After = max(60, ⌈8 ÷ 8⌉ × 60) = 60", f"{r['retryAfter']}", r["retryAfter"] == "60")])
+    expect(r["status"] == 429 and r["retryAfter"] == "60", f"HTTP {r['status']} Retry-After {r['retryAfter']}")
+
+
+@case("TC-G9-9", "OK 3 · WARN 1 · ALERT 1 → 60.0 (ตัวหารรวม ALERT) (R-08)")
+def g9_9(c):
+    _g9(c, {"OK": 3, "WARN": 1, "ALERT": 1}, "60.0", "none", 5)
+
+
+@case("TC-G12-6", "admin1 เปิด /results และ /report → ถูกกัน (R-10)")
+def g12_6(c):
+    start(c, "admin1")
+    b1, i1 = _blocked(c, "/results")
+    b2, i2 = _blocked(c, "/report")
+    s1, _, _ = c.api("GET", "/api/results")
+    s2, _, _ = c.api("GET", "/api/report")
+    c.show_check("TC-G12-6", "admin1 เปิดหน้าของผู้ส่งงานและผู้ตรวจทาน", [
+        ("เปิด /results", i1, b1), ("เปิด /report", i2, b2),
+        ("GET /api/results", f"HTTP {s1}", s1 in (401, 403)), ("GET /api/report", f"HTTP {s2}", s2 in (401, 403))])
+    expect(b1 and b2 and s1 in (401, 403) and s2 in (401, 403), f"{i1} · {i2} · api {s1}/{s2}")
+
+
+@case("TC-RES-2", "300 รายการแสดงครบในหน้าเดียว (R-12)")
+def res_2(c):
+    start(c)
+    for b in range(10):
+        r = c.submit_api([f"r{b:02d}{j:02d}_a9_f6_s6.jpg" for j in range(30)])
+        expect(r["status"] in (200, 201), f"batch {b}: HTTP {r['status']}")
+        c.wait_results(30 * (b + 1), timeout=60)  # stay under the G6 cap of 200 queued normal items
+    c.wait_results(300, timeout=60)
+    c.page.goto(f"{BASE}/results"); c.page.wait_for_timeout(2500)
+    n = len(c.rows())
+    pager = c.page.locator("text=/หน้าถัดไป|next page/i").count()
+    c.page.evaluate("window.scrollTo(0, document.body.scrollHeight)"); c.page.wait_for_timeout(1500)
+    c.note(f"rows on one page {n} · pager links {pager}")
+    expect(n >= 300 and pager == 0, f"rows {n}, pager {pager}")
+
+
+def _secret_values() -> dict[str, str]:
+    """Secret values that must never be in git: read locally, never printed."""
+    out = {}
+    files = [Path(r"D:/AI Coding/cwn-id1-kit/track-a/ai_api_key.env"),
+             Path(r"D:/AI Coding/Teaching_CWN2026/03_week03/01_VastAi_Skill/.env")]
+    for f in files:
+        if not f.exists():
+            continue
+        for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                v = v.strip().strip('"').strip("'")
+                if len(v) >= 16:
+                    out[k.strip()] = v
+    return out
+
+
+@case("TC-SEC-1", "ไม่มี API key / token ใน git ทุก branch ทุก commit (R-18 · NFR-06)")
+def sec_1(c):
+    repo = APP_DIR.parents[1]
+    _run(["git", "fetch", "-q", "origin"], repo)
+    refs = _run(["git", "for-each-ref", "--format=%(refname:short)", "refs/heads", "refs/remotes"], repo).stdout.split()
+    log = _run(["git", "log", "--all", "-p", "--no-color", "--no-ext-diff", "--text"], repo, text=False).stdout
+    secrets = _secret_values()
+    hits = {k: log.count(v.encode()) for k, v in secrets.items()}
+    commits = _run(["git", "rev-list", "--all", "--count"], repo).stdout.strip()
+    lines = [(f"ค้น {len(secrets)} ค่า ({', '.join(sorted(secrets))}) ใน {commits} commit · {len(refs)} ref",
+              ", ".join(refs)[:160], bool(secrets))]
+    lines += [(k, f"พบ {n} ครั้ง", n == 0) for k, n in sorted(hits.items())]
+    c.show_check("TC-SEC-1", "git log --all -p (ไม่แสดงค่า key)", lines)
+    c.note(f"{len(secrets)} secrets · {commits} commits · refs {refs} · hits {hits}")
+    expect(bool(secrets) and all(n == 0 for n in hits.values()), f"hits {hits}")

@@ -20,6 +20,12 @@ FOUND = [
      "ตรวจแค่ว่ามีคำว่า commit", "ตรวจ `data-commit` เป็นเลขฐาน 16 ยาว 7 หลักและตรงกับข้อความ"),
     ("แผนผิด", "แผนรุ่นแรกนับรวม 84 Test Case แต่รายการจริงมี 79", "นับผิดตอนสรุป", "แก้ตัวเลขในแผนและเกณฑ์ออกเป็น 79"),
     ("สคริปต์ผิด", "run.py ล้มเมื่อเก็บ GIF นอกโฟลเดอร์ `hw/`", "`relative_to` กับ path นอกโปรเจกต์", "ใช้ path เต็มเมื่ออยู่นอก `hw/`"),
+    ("แผนผิด + สคริปต์ผิด", "TC-AUTH-2 (เพิ่มตาม R-15) คาด `/api/auth/me` 401 หลังล็อกอินผิด แต่ได้ 200",
+     "ออกแบบให้ endpoint นี้เป็นสาธารณะและตอบ `{\"user\":null}` เมื่อไม่มี session", "แก้ผลที่คาดในแผนและสคริปต์เป็น `{\"user\":null}`"),
+    ("สคริปต์ผิด", "TC-RES-2 (เพิ่มตาม R-12) ได้ 429 ที่ชุดที่ 7", "ส่ง 300 ภาพรวดเดียวทำให้งานปกติค้างเกินเพดาน G6 (200) · 429 ถูกต้องตามกติกา",
+     "รอให้แต่ละชุดเสร็จก่อนส่งชุดถัดไป"),
+    ("สคริปต์ผิด", "run.py ล้มตอนพิมพ์รายละเอียดภาษาไทยเมื่อส่งผลออกไฟล์ (cp1252)", "console ของ Windows ไม่ใช่ UTF-8",
+     "ตั้ง stdout/stderr เป็น UTF-8"),
 ]
 
 
@@ -40,13 +46,13 @@ def main() -> None:
     with_gif = sum(1 for r in rows if r.get("gif") and (HW / r["gif"]).exists())
 
     out = [f"# Test Report · CoolerCheck (`hw-1a-cy85i0`)", "",
-           f"แผน: [TEST-PLAN.md](TEST-PLAN.md) · ชุดทดสอบ: [`e2e/`](e2e/) (`python test/e2e/run.py`) · ผลดิบ: [`e2e/results.json`](e2e/results.json)", "",
+           f"แผน: [TEST-PLAN.md](TEST-PLAN.md) (แก้ตามผลตรวจไขว้ [PLAN-REVIEW.md](PLAN-REVIEW.md)) · ชุดทดสอบ: [`e2e/`](e2e/) (`python test/e2e/run.py`) · ผลดิบ: [`e2e/results.json`](e2e/results.json)", "",
            "| รายการ | ค่า |", "|---|---|",
            f"| รอบที่บันทึก | {first} → {last} (UTC) |",
            f"| เว็บ | `AI_MODE=mock` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · commit `{commit}` (เห็นใน `build-stamp` ทุก GIF) |",
            f"| เบราว์เซอร์ | Chromium headless (Python Playwright) · viewport 1280×720 |",
            f"| ผล | **ผ่าน {passed} / {n}** · ไม่ผ่าน {sum(r['verdict'] == 'FAIL' for r in rows)} · สคริปต์ล้ม {sum(r['verdict'] == 'ERROR' for r in rows)} |",
-           f"| GIF | {with_gif} / {n} ไฟล์ใน `evidence/gif/TC-*.gif` · ใหญ่สุด {big / 1048576:.2f} MB · วิดีโอยาวสุด {longest:.1f} วินาที · 10 fps · กว้าง 960 px |",
+           f"| GIF | {with_gif} / {n} ไฟล์ใน `evidence/gif/TC-*.gif` · ใหญ่สุด {big / 1e6:.2f} MB · รวมทุก GIF ใน `evidence/gif/` + `test/evidence/bughunt/gif/` {sum(f.stat().st_size for d in ("evidence/gif", "test/evidence/bughunt/gif") for f in (HW / d).glob("*.gif")) / 1e6:.1f} MB (เพดาน 90 MB) · วิดีโอยาวสุด {longest:.1f} วินาที · 10 fps · กว้าง 960 px |",
            "", "## Exit Criteria", "",
            "| เกณฑ์ | ผล | ผ่าน |", "|---|---|---|",
            f"| รันครบ 100% และมี GIF ทุกข้อ | {n} / {n} รัน · GIF {with_gif} / {n} | {'✅' if with_gif == n else '❌'} |",
@@ -76,7 +82,8 @@ def main() -> None:
     out += ["", "## ข้อจำกัด", "",
             "- ไม่มี Test Case ของ `dayOf()` ที่เส้น 17:00 UTC (ต้องเปลี่ยนเวลาระบบ) · ตรวจได้เฉพาะระดับฟังก์ชัน",
             "- mock ตอบ `conf` 0.9 ทุกกรอบ จึงไม่ได้ทดสอบการกรอง `conf_threshold` (FR-08) ในระยะนี้ · ครอบคลุมด้วย C2 บน GPU",
-            "- ข้อที่ตรวจผ่าน HTTP (TC-G6-5 · TC-G8-5 · TC-G8-6 · TC-G11-1 · TC-G12-2 · TC-G12-3 · TC-KEY-1 · TC-API-1 · TC-HEALTH-1) แสดงคำขอและผลบนหน้าผลตรวจของชุดทดสอบใน GIF",
+            "- TC-G5-5…7 รอคำตอบ 59–61 วินาทีต่อครั้ง GIF จึงถูกเร่งให้ยาวไม่เกิน 20 วินาที (ดูคอลัมน์ speed ใน results.json)",
+            "- ข้อที่ตรวจผ่าน HTTP (TC-G6-5 · TC-G6-6 · TC-G8-2 (ประวัติ) · TC-G12-6 · TC-SEC-1 · TC-G8-5 · TC-G8-6 · TC-G11-1 · TC-G12-2 · TC-G12-3 · TC-KEY-1 · TC-API-1 · TC-HEALTH-1) แสดงคำขอและผลบนหน้าผลตรวจของชุดทดสอบใน GIF",
             ""]
     (HW / "test" / "TEST-REPORT.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"TEST-REPORT.md: {passed}/{n} pass, gifs {with_gif}")

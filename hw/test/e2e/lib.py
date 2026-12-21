@@ -207,14 +207,14 @@ def expect(cond: bool, msg: str) -> None:
         raise Fail(msg)
 
 
-def video_to_gif(video: Path, out: Path, max_s: float = 20.0, limit: int = 3 * 1024 * 1024) -> dict:
+def video_to_gif(video: Path, out: Path, max_s: float = 20.0, limit: int = 2_500_000) -> dict:
     """10 fps, 960 px. Longer videos are sped up to fit max_s (noted in the report)."""
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
                                capture_output=True, text=True).stdout.strip() or 0)
     speed = max(1.0, dur / max_s) if dur else 1.0
     out.parent.mkdir(parents=True, exist_ok=True)
     pal = out.with_suffix(".pal.png")
-    for colors, width in ((128, 960), (64, 960), (32, 960), (32, 800)):
+    for colors, width in ((64, 960), (48, 960), (32, 960), (32, 800)):
         vf = f"setpts=PTS/{speed:.4f},fps=10,scale={width}:-1:flags=lanczos"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vf", f"{vf},palettegen=max_colors={colors}",
                         str(pal)], check=True)
