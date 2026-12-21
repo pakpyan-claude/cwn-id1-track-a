@@ -1,0 +1,42 @@
+{
+  "tag": "hw-1a-cy85i0",
+  "base_model": "yolo11s.pt",
+  "method": "finetune",
+  "seed": 2232005753,
+  "epochs": 50,
+  "batch_size": 16,
+  "learning_rate": 0.001429,
+  "image_size": 960,
+  "gpus": 1,
+  "conf_threshold": 0.4,
+  "selected_checkpoint": "last.pt",
+  "smoke": false,
+  "baseline_epoch": 3,
+  "epochs_completed": 50,
+  "optimizer": "AdamW",
+  "nbs": 64,
+  "warmup_epochs": 3,
+  "close_mosaic": 10,
+  "cache": "ram",
+  "fraction": 1.0,
+  "inference": {
+    "imgsz": 960,
+    "min_box_conf": 0.1,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false
+  },
+  "selection": "Validation Set only: sweep conf 0.10-0.90 step 0.01, argmax of +-0.02 smoothed status_agreement (tie: lower wape_total, then lower t); last.pt only if it beats best.pt by >= 1.0 point",
+  "data": {
+    "train_images": 1547,
+    "val_images": 486,
+    "split_sha256": "e7716a6d3a50e1660568a47d1585d90da48136a19b1580c53ea7b4c41fb75c4e",
+    "test_used": false
+  },
+  "batch_size_requested": 16,
+  "stopped_by_time_guard": false,
+  "release_weights": {
+    "best.pt": "last.pt of the run",
+    "baseline.pt": "end of epoch 3"
+  }
+}

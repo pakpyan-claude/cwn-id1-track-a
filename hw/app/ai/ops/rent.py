@@ -119,7 +119,9 @@ def main() -> int:
         else:
             print(text)
     elif a.cmd == "list":
-        for inst in call("GET", "https://console.vast.ai/api/v1/instances/", key).get("instances", []):
+        insts = call("GET", "https://console.vast.ai/api/v1/instances/", key).get("instances", [])
+        print(f"instances: {len(insts)}")
+        for inst in insts:
             print(inst.get("id"), inst.get("label"), inst.get("actual_status"), inst.get("gpu_name"), inst.get("num_gpus"))
     elif a.cmd == "destroy":
         print(json.dumps(call("DELETE", f"/instances/{a.iid}/", key)))

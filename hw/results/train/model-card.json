@@ -1,0 +1,83 @@
+{
+  "tag": "hw-1a-cy85i0",
+  "base_model": "yolo11s.pt",
+  "train_seconds": 1123.2,
+  "best_epoch": 50,
+  "files": [
+    {
+      "name": "best.pt",
+      "sha256": "9bdd1e752fa1398beaa3c0330d74349f5d2db3b18b94ac724ea037a6ca4b1b8a",
+      "bytes": 19193690
+    },
+    {
+      "name": "baseline.pt",
+      "sha256": "38bf71120bb4daa3354c5a7a19ab74812a1caadee220fc7d12a4ce1293814de7",
+      "bytes": 19215950
+    }
+  ],
+  "selected_checkpoint": "last.pt",
+  "fitness_best_epoch": 25,
+  "baseline_epoch": 3,
+  "baseline_train_results_epochs": [
+    1,
+    2,
+    3
+  ],
+  "run_checkpoints_sha256": {
+    "best.pt": "5f7921b3cf3b6f827411eeb9ede55a6a00b322764cdac93bfb1a7a0250f726ef",
+    "last.pt": "9bdd1e752fa1398beaa3c0330d74349f5d2db3b18b94ac724ea037a6ca4b1b8a"
+  },
+  "epochs": 50,
+  "smoke": false,
+  "epochs_completed": 50,
+  "optimizer_steps": 1281,
+  "imgsz": 960,
+  "conf_threshold": 0.4,
+  "seed": 2232005753,
+  "classes": {
+    "cola": "coca-cola",
+    "fanta": "fanta",
+    "sprite": "sprite"
+  },
+  "validation_inprocess": {
+    "note": "in-process predictions during phase train, same settings as ai/serve; official numbers come from val_predictions.jsonl (phase eval)",
+    "trained": {
+      "n": 486,
+      "matches": 471,
+      "status_agreement": 96.9,
+      "wape_cola": 4.8,
+      "wape_fanta": 3.3,
+      "wape_sprite": 4.5,
+      "wape_total": 3.3,
+      "n_invalid": 0,
+      "truth_T_lt_20": {
+        "n": 259,
+        "status_agreement": 97.3
+      },
+      "truth_T_ge_20": {
+        "n": 227,
+        "status_agreement": 96.5
+      }
+    },
+    "baseline": {
+      "n": 486,
+      "matches": 445,
+      "status_agreement": 91.6,
+      "wape_cola": 12.9,
+      "wape_fanta": 11.2,
+      "wape_sprite": 10.2,
+      "wape_total": 9.4,
+      "n_invalid": 0,
+      "truth_T_lt_20": {
+        "n": 259,
+        "status_agreement": 90.7
+      },
+      "truth_T_ge_20": {
+        "n": 227,
+        "status_agreement": 92.5
+      }
+    },
+    "gap_points": 5.35
+  },
+  "total_seconds": 1191.7
+}

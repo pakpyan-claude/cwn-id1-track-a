@@ -7,3 +7,6 @@
 *.pt binary
 *.gz binary
 *.zip binary
+
+# results are evidence: store byte-for-byte (the recorder hashed these exact bytes)
+hw/results/** -text

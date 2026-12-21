@@ -1,0 +1,31 @@
+{
+  "tag": "hw-1a-cy85i0",
+  "source": "/root/hw/results/train/val_predictions.jsonl",
+  "conf_threshold": 0.4,
+  "imgsz": 960,
+  "mode": "http://127.0.0.1:8080",
+  "smoke": false,
+  "baseline": {
+    "n": 486,
+    "matches": 447,
+    "status_agreement": 92.0,
+    "wape_cola": 12.9,
+    "wape_fanta": 10.9,
+    "wape_sprite": 9.9,
+    "wape_total": 9.9,
+    "n_invalid": 0,
+    "errors": 0
+  },
+  "trained": {
+    "n": 486,
+    "matches": 474,
+    "status_agreement": 97.5,
+    "wape_cola": 4.5,
+    "wape_fanta": 2.8,
+    "wape_sprite": 4.0,
+    "wape_total": 3.3,
+    "n_invalid": 0,
+    "errors": 0
+  },
+  "gap_points": 5.5
+}
