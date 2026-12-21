@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 
 interface BatchSummary {
   id: number;
@@ -16,6 +16,9 @@ export default function SubmitForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // `busy` only disables the button after React re-renders; a second click in the same frame
+  // still got through and created a duplicate batch. The ref blocks it synchronously.
+  const inFlight = useRef(false);
   const [batches, setBatches] = useState<BatchSummary[]>([]);
 
   const loadBatches = useCallback(async () => {
@@ -40,6 +43,8 @@ export default function SubmitForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (inFlight.current) return;
+    inFlight.current = true;
     const form = e.currentTarget;
     const input = form.elements.namedItem("files") as HTMLInputElement;
     const urgent = (form.elements.namedItem("urgent") as HTMLInputElement).checked;
@@ -72,6 +77,7 @@ export default function SubmitForm() {
     } catch {
       setError("ติดต่อเซิร์ฟเวอร์ไม่ได้ โปรดลองใหม่");
     }
+    inFlight.current = false;
     setBusy(false);
   }
 

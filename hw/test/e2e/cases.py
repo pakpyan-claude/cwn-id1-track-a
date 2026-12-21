@@ -885,3 +885,45 @@ def sec_1(c):
     c.show_check("TC-SEC-1", "git log --all -p (ไม่แสดงค่า key)", lines)
     c.note(f"{len(secrets)} secrets · {commits} commits · refs {refs} · hits {hits}")
     expect(bool(secrets) and all(n == 0 for n in hits.values()), f"hits {hits}")
+
+
+# ---------------------------------------------------------------- added after exploration findings F1 · F4 (EXPLORATION.md)
+@case("TC-DUP-1", "กดส่งงาน 3 ครั้งติดกัน → ได้ 1 ชุด (F1)")
+def dup_1(c):
+    start(c)
+    p = c.page
+    p.goto(f"{BASE}/submit")
+    p.set_input_files("[data-testid=submit-files]", [file_for("a8_f6_s6.jpg"), file_for("a9_f6_s6.jpg")])
+    p.evaluate("() => { const b = document.querySelector('[data-testid=submit-send]'); b.click(); b.click(); b.click(); }")
+    p.wait_for_selector("[data-testid=submit-success], [data-testid=submit-error]", timeout=30000)
+    p.wait_for_timeout(2500)
+    st, body, _ = c.api("GET", "/api/batches")
+    n = len(body.get("batches", [])) if isinstance(body, dict) else -1
+    c.highlight("[data-testid=batch-row]")
+    rows = c.wait_results(2)
+    c.note(f"batches {n} · rows {len(rows)}")
+    expect(n == 1 and len(rows) == 2, f"batches {n}, rows {len(rows)} after 3 quick clicks")
+
+
+@case("TC-UP-3", "upstream ล่มทั้งหมดแล้วกลับมา → /telemetry มี 2 แถว ไม่มีแถวชื่อกลุ่ม (F4)")
+def up_3(c):
+    start(c)
+    stop = compose("stop", "mock-ai-0", "mock-ai-1")
+    try:
+        expect(stop.returncode == 0, f"compose stop: {stop.stderr[-200:]}")
+        _accept(c, [file_for("down_a9_f6_s6.jpg")])
+        r = c.wait_results(1, timeout=90)[0]
+        c.note(f"all down: {r['status']} attempts {r['attempts']}")
+        expect(r["status"] == "ERROR", f"all down: {r['status']}")
+    finally:
+        compose("start", "mock-ai-0", "mock-ai-1")
+    time.sleep(15)  # NGINX keeps a failed peer out for fail_timeout=10s (finding F6)
+    c.login("staff1")
+    kind, msg = c.submit_ui([file_for(n) for n in names("back", 6)])
+    expect(kind == "success", f"submit after restart: {kind} {msg}")
+    rows = c.wait_results(7, timeout=60)  # the ERROR item from the outage + 6 new
+    expect(sum(r["status"] == "OK" for r in rows) == 6, f"after restart: {[r['status'] for r in rows]}")
+    ups = _upstreams(c)
+    c.note(f"upstream rows {ups}")
+    bad = [u for u in ups if not re.fullmatch(r"[^\s:]+:\d+", u["up"])]
+    expect(len(ups) == 2 and not bad and all(u["state"] == "up" for u in ups), f"upstream rows {ups}")

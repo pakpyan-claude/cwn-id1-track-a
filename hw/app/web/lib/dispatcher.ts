@@ -460,13 +460,16 @@ export async function callAi(filename: string, image: Uint8Array): Promise<AiOut
 /**
  * X-Upstream may list several peers when NGINX retried ("a:1, b:2", or " : " after an
  * internal redirect). Every peer before the last one failed; the last one gave `result`.
+ * Only real peers (`host:port`) count. When no peer is up NGINX reports the upstream group's
+ * name (e.g. `mock_ai`) instead; that is not a server, so it would show as a stray third
+ * `upstream-row` that never recovers. Such values, and a missing header, record nothing.
  */
 export function upstreamEntries(header: string | null, result: "ok" | "fail"): { upstream: string; result: "ok" | "fail" }[] {
   const names = (header ?? "")
     .split(/\s*,\s*|\s+:\s+/)
     .map((s) => s.trim())
-    .filter((s) => s !== "");
-  if (names.length === 0) return [{ upstream: UNKNOWN_UPSTREAM, result }];
+    .filter((s) => /^[^\s:]+:\d+$/.test(s));
+  if (names.length === 0) return [];
   return names.map((upstream, i) => ({ upstream, result: i === names.length - 1 ? result : "fail" }));
 }
 
