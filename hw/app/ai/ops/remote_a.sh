@@ -52,7 +52,7 @@ serve)
   printf '"Bearer %s" 1;\n' "$AI_API_KEY" > /etc/nginx/api_key.conf && chmod 600 /etc/nginx/api_key.conf
   mkdir -p ~/hw/results/serving
   pkill -f "uvicorn server:app" || true; nginx -s quit 2>/dev/null || true; sleep 3
-  set -a; . ~/hw/results/train/serve.env; set +a
+  set -a; . "$APP/ai/train/serve.env"; set +a
   cd "$APP/ai/serve"
   case "$CFG" in
     c1) CUDA_VISIBLE_DEVICES=0 GPU_ID=0 YOLO_DEVICE=0 MAX_BATCH=1 setsid nohup uvicorn server:app --host 127.0.0.1 --port 8101 --workers 1 < /dev/null > /tmp/serve_8101.log 2>&1 & ;;
