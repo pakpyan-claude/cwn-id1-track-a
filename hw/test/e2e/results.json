@@ -1,0 +1,1161 @@
+{
+ "TC-R1-1": {
+  "id": "TC-R1-1",
+  "title": "a3_f3_s3.jpg (T 9) → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a3_f3_s3.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.4,
+  "at_utc": "2026-12-21T06:44:30Z",
+  "gif": "evidence/gif/TC-R1-1.gif",
+  "video_s": 3.4,
+  "speed": 1.0,
+  "bytes": 453817
+ },
+ "TC-R1-2": {
+  "id": "TC-R1-2",
+  "title": "a4_f3_s3.jpg (T 10) → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a4_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T06:44:33Z",
+  "gif": "evidence/gif/TC-R1-2.gif",
+  "video_s": 3.7,
+  "speed": 1.0,
+  "bytes": 477973
+ },
+ "TC-R1-3": {
+  "id": "TC-R1-3",
+  "title": "a5_f3_s3.jpg (T 11) → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a5_f3_s3.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T06:44:37Z",
+  "gif": "evidence/gif/TC-R1-3.gif",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 622430
+ },
+ "TC-R1-4": {
+  "id": "TC-R1-4",
+  "title": "a7_f6_s6.jpg (T 19) → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a7_f6_s6.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:40Z",
+  "gif": "evidence/gif/TC-R1-4.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 506203
+ },
+ "TC-R1-5": {
+  "id": "TC-R1-5",
+  "title": "a8_f6_s6.jpg (T 20) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a8_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:43Z",
+  "gif": "evidence/gif/TC-R1-5.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 530903
+ },
+ "TC-R1-6": {
+  "id": "TC-R1-6",
+  "title": "a9_f6_s6.jpg (T 21) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a9_f6_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:46Z",
+  "gif": "evidence/gif/TC-R1-6.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 472935
+ },
+ "TC-R2-1": {
+  "id": "TC-R2-1",
+  "title": "a12_f12_s0.jpg (N 0) → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a12_f12_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:48Z",
+  "gif": "evidence/gif/TC-R2-1.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 508838
+ },
+ "TC-R3-1": {
+  "id": "TC-R3-1",
+  "title": "a12_f12_s1.jpg (N 1) → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a12_f12_s1.jpg -> WARN (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:51Z",
+  "gif": "evidence/gif/TC-R3-1.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 489438
+ },
+ "TC-R3-2": {
+  "id": "TC-R3-2",
+  "title": "a12_f12_s2.jpg (N 2) → WARN",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a12_f12_s2.jpg -> WARN (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:54Z",
+  "gif": "evidence/gif/TC-R3-2.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 510121
+ },
+ "TC-R3-3": {
+  "id": "TC-R3-3",
+  "title": "a12_f12_s3.jpg (N 3) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a12_f12_s3.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:44:57Z",
+  "gif": "evidence/gif/TC-R3-3.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 496501
+ },
+ "TC-R3-4": {
+  "id": "TC-R3-4",
+  "title": "a12_f12_s4.jpg (N 4) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a12_f12_s4.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:00Z",
+  "gif": "evidence/gif/TC-R3-4.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 500237
+ },
+ "TC-R4-1": {
+  "id": "TC-R4-1",
+  "title": "a0_f0_s0.jpg (T 0) → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a0_f0_s0.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:03Z",
+  "gif": "evidence/gif/TC-R4-1.gif",
+  "video_s": 3.7,
+  "speed": 1.0,
+  "bytes": 524627
+ },
+ "TC-R4-2": {
+  "id": "TC-R4-2",
+  "title": "a1_f0_s0.jpg (T 1) → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a1_f0_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:05Z",
+  "gif": "evidence/gif/TC-R4-2.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 519304
+ },
+ "TC-R4-3": {
+  "id": "TC-R4-3",
+  "title": "a1_f1_s0.jpg (T 2) → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a1_f1_s0.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:08Z",
+  "gif": "evidence/gif/TC-R4-3.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 496174
+ },
+ "TC-R4-4": {
+  "id": "TC-R4-4",
+  "title": "a20_f18_s6.jpg (T 44) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a20_f18_s6.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:11Z",
+  "gif": "evidence/gif/TC-R4-4.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 478664
+ },
+ "TC-R4-5": {
+  "id": "TC-R4-5",
+  "title": "a20_f19_s6.jpg (T 45) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a20_f19_s6.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:14Z",
+  "gif": "evidence/gif/TC-R4-5.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 472599
+ },
+ "TC-R4-6": {
+  "id": "TC-R4-6",
+  "title": "a20_f20_s6.jpg (T 46) → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a20_f20_s6.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T06:45:17Z",
+  "gif": "evidence/gif/TC-R4-6.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 607448
+ },
+ "TC-PRI-1": {
+  "id": "TC-PRI-1",
+  "title": "a0_f0_s0_pri.jpg (R4 > R2) → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a0_f0_s0_pri.jpg -> INVALID (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:20Z",
+  "gif": "evidence/gif/TC-PRI-1.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 528370
+ },
+ "TC-PRI-2": {
+  "id": "TC-PRI-2",
+  "title": "a30_f15_s1.jpg (R4 > R3) → INVALID",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a30_f15_s1.jpg -> INVALID (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.3,
+  "at_utc": "2026-12-21T06:45:23Z",
+  "gif": "evidence/gif/TC-PRI-2.gif",
+  "video_s": 3.8,
+  "speed": 1.0,
+  "bytes": 564147
+ },
+ "TC-PRI-3": {
+  "id": "TC-PRI-3",
+  "title": "a3_f3_s3_pri.jpg (R1 ALERT) → ALERT",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a3_f3_s3_pri.jpg -> ALERT (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:26Z",
+  "gif": "evidence/gif/TC-PRI-3.gif",
+  "video_s": 3.6,
+  "speed": 1.0,
+  "bytes": 492040
+ },
+ "TC-MOCK-1": {
+  "id": "TC-MOCK-1",
+  "title": "cooler.jpg (default 8·8·8) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "cooler.jpg -> OK (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 3.2,
+  "at_utc": "2026-12-21T06:45:30Z",
+  "gif": "evidence/gif/TC-MOCK-1.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 588293
+ },
+ "TC-MOCK-2": {
+  "id": "TC-MOCK-2",
+  "title": "a9_f7_s5_a.jpg (suffix) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a9_f7_s5_a.jpg -> OK (attempts 1, upstream 172.18.0.4:8000)"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:33Z",
+  "gif": "evidence/gif/TC-MOCK-2.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 513693
+ },
+ "TC-MOCK-3": {
+  "id": "TC-MOCK-3",
+  "title": "a9_f7_s5.png (PNG) → OK",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a9_f7_s5.png -> OK (attempts 1, upstream 172.18.0.3:8000)"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:36Z",
+  "gif": "evidence/gif/TC-MOCK-3.gif",
+  "video_s": 3.5,
+  "speed": 1.0,
+  "bytes": 535550
+ },
+ "TC-G1-1": {
+  "id": "TC-G1-1",
+  "title": "ชุดปกติ 29 ไฟล์ → รับ 29 แถว",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 1.1,
+  "at_utc": "2026-12-21T06:45:37Z",
+  "gif": "evidence/gif/TC-G1-1.gif",
+  "video_s": 2.0,
+  "speed": 1.0,
+  "bytes": 823636
+ },
+ "TC-G1-2": {
+  "id": "TC-G1-2",
+  "title": "ชุดปกติ 30 ไฟล์ → รับ · สถานะสุดท้ายครบใน 60 วินาที",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "30 final in 1.7s"
+  ],
+  "seconds": 2.2,
+  "at_utc": "2026-12-21T06:45:40Z",
+  "gif": "evidence/gif/TC-G1-2.gif",
+  "video_s": 2.8,
+  "speed": 1.0,
+  "bytes": 1585770
+ },
+ "TC-G1-3": {
+  "id": "TC-G1-3",
+  "title": "ชุดปกติ 31 ไฟล์ → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ส่งได้ครั้งละไม่เกิน 30 ภาพ (เลือกมา 31 ภาพ)"
+  ],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:45:44Z",
+  "gif": "evidence/gif/TC-G1-3.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 766859
+ },
+ "TC-G1-4": {
+  "id": "TC-G1-4",
+  "title": "ไม่เลือกไฟล์ → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "submit-error 1 · submit-success 0 · browser validation blocks False"
+  ],
+  "seconds": 2.1,
+  "at_utc": "2026-12-21T06:45:47Z",
+  "gif": "evidence/gif/TC-G1-4.gif",
+  "video_s": 2.3,
+  "speed": 1.0,
+  "bytes": 337745
+ },
+ "TC-G1-5": {
+  "id": "TC-G1-5",
+  "title": "ชุด 1 ไฟล์ → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 1.0,
+  "at_utc": "2026-12-21T06:45:49Z",
+  "gif": "evidence/gif/TC-G1-5.gif",
+  "video_s": 2.0,
+  "speed": 1.0,
+  "bytes": 378167
+ },
+ "TC-G2-1": {
+  "id": "TC-G2-1",
+  "title": "JPG 5,242,879 ไบต์ → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.0,
+  "at_utc": "2026-12-21T06:45:51Z",
+  "gif": "evidence/gif/TC-G2-1.gif",
+  "video_s": 3.0,
+  "speed": 1.0,
+  "bytes": 546259
+ },
+ "TC-G2-2": {
+  "id": "TC-G2-2",
+  "title": "JPG 5,242,880 ไบต์ → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.0,
+  "at_utc": "2026-12-21T06:45:54Z",
+  "gif": "evidence/gif/TC-G2-2.gif",
+  "video_s": 3.0,
+  "speed": 1.0,
+  "bytes": 555147
+ },
+ "TC-G2-3": {
+  "id": "TC-G2-3",
+  "title": "JPG 5,242,881 ไบต์ + JPG ปกติ → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ไฟล์ size_5242881_a8_f6_s6.jpg มีขนาด 5242881 ไบต์ เกิน 5242880 ไบต์ (5 MB)"
+  ],
+  "seconds": 4.1,
+  "at_utc": "2026-12-21T06:45:59Z",
+  "gif": "evidence/gif/TC-G2-3.gif",
+  "video_s": 5.2,
+  "speed": 1.0,
+  "bytes": 601466
+ },
+ "TC-G2-4": {
+  "id": "TC-G2-4",
+  "title": "GIF + JPG → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ไฟล์ a8_f6_s6.gif ไม่ใช่ภาพ JPG หรือ PNG"
+  ],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:46:03Z",
+  "gif": "evidence/gif/TC-G2-4.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 557731
+ },
+ "TC-G2-5": {
+  "id": "TC-G2-5",
+  "title": "ไฟล์ข้อความนามสกุล .jpg → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ไฟล์ fake_a8_f6_s6.jpg ไม่ใช่ภาพ JPG หรือ PNG"
+  ],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:46:07Z",
+  "gif": "evidence/gif/TC-G2-5.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 499387
+ },
+ "TC-G3-1": {
+  "id": "TC-G3-1",
+  "title": "ด่วน 4 ไฟล์ → รับ · data-urgent=true",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 1.1,
+  "at_utc": "2026-12-21T06:46:09Z",
+  "gif": "evidence/gif/TC-G3-1.gif",
+  "video_s": 2.0,
+  "speed": 1.0,
+  "bytes": 563103
+ },
+ "TC-G3-2": {
+  "id": "TC-G3-2",
+  "title": "ด่วน 5 ไฟล์ → รับ · data-urgent=true",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 1.1,
+  "at_utc": "2026-12-21T06:46:10Z",
+  "gif": "evidence/gif/TC-G3-2.gif",
+  "video_s": 2.0,
+  "speed": 1.0,
+  "bytes": 672654
+ },
+ "TC-G3-3": {
+  "id": "TC-G3-3",
+  "title": "ด่วน 6 ไฟล์ → ปฏิเสธทั้งชุด",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error: ชุดด่วนมีได้ไม่เกิน 5 ภาพ (เลือกมา 6 ภาพ)"
+  ],
+  "seconds": 3.4,
+  "at_utc": "2026-12-21T06:46:14Z",
+  "gif": "evidence/gif/TC-G3-3.gif",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 631502
+ },
+ "TC-G4-1": {
+  "id": "TC-G4-1",
+  "title": "ปกติ 10 → ด่วน 5 → ด่วน 5 → ด่วน 4 : ปกติ 1",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "seq order UUUUNUUUUNUUNNNNNNNN (expected UUUUNUUUUNUUNNNNNNNN)"
+  ],
+  "seconds": 3.5,
+  "at_utc": "2026-12-21T06:46:19Z",
+  "gif": "evidence/gif/TC-G4-1.gif",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 1893343
+ },
+ "TC-G4-2": {
+  "id": "TC-G4-2",
+  "title": "ด่วน 5 + ด่วน 5 ไม่มีปกติ → ด่วน 10 ติดกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "seq order UUUUUUUUUU (expected UUUUUUUUUU)"
+  ],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:46:23Z",
+  "gif": "evidence/gif/TC-G4-2.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 2379750
+ },
+ "TC-G4-3": {
+  "id": "TC-G4-3",
+  "title": "ปกติ 3 → ด่วน 3 → ด่วน 3 · ปกติ 3",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "seq order UUUNNN (expected UUUNNN)"
+  ],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:46:28Z",
+  "gif": "evidence/gif/TC-G4-3.gif",
+  "video_s": 4.5,
+  "speed": 1.0,
+  "bytes": 1464895
+ },
+ "TC-G4-4": {
+  "id": "TC-G4-4",
+  "title": "ปกติ 2 → ด่วน 5 → ด่วน 5",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "seq order UUUUNUUUUNUU (expected UUUUNUUUUNUU)"
+  ],
+  "seconds": 3.4,
+  "at_utc": "2026-12-21T06:46:32Z",
+  "gif": "evidence/gif/TC-G4-4.gif",
+  "video_s": 4.6,
+  "speed": 1.0,
+  "bytes": 2042181
+ },
+ "TC-G5-1": {
+  "id": "TC-G5-1",
+  "title": "fail2 → OK · attempts 3",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
+  ],
+  "seconds": 4.4,
+  "at_utc": "2026-12-21T06:46:38Z",
+  "gif": "evidence/gif/TC-G5-1.gif",
+  "video_s": 5.8,
+  "speed": 1.0,
+  "bytes": 1388841
+ },
+ "TC-G5-2": {
+  "id": "TC-G5-2",
+  "title": "poison → ERROR · attempts 3",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
+  ],
+  "seconds": 4.3,
+  "at_utc": "2026-12-21T06:46:43Z",
+  "gif": "evidence/gif/TC-G5-2.gif",
+  "video_s": 5.7,
+  "speed": 1.0,
+  "bytes": 1135050
+ },
+ "TC-G5-3": {
+  "id": "TC-G5-3",
+  "title": "รายการปกติในชุดเดียวกัน → OK · ALERT · attempts 1",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "a3_f3_s3.jpg=ALERT/1 · a9_f6_s6.jpg=OK/1 · a8_f6_s6_poison.jpg=ERROR/3 · a8_f6_s6_fail2.jpg=OK/3"
+  ],
+  "seconds": 4.3,
+  "at_utc": "2026-12-21T06:46:49Z",
+  "gif": "evidence/gif/TC-G5-3.gif",
+  "video_s": 5.7,
+  "speed": 1.0,
+  "bytes": 1155630
+ },
+ "TC-G5-4": {
+  "id": "TC-G5-4",
+  "title": "ส่ง poison ซ้ำ → รายการใหม่ ERROR · รายการเดิมไม่เปลี่ยน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "old ERROR/3 · new ERROR/3"
+  ],
+  "seconds": 6.8,
+  "at_utc": "2026-12-21T06:46:56Z",
+  "gif": "evidence/gif/TC-G5-4.gif",
+  "video_s": 8.2,
+  "speed": 1.0,
+  "bytes": 1265798
+ },
+ "TC-G6-1": {
+  "id": "TC-G6-1",
+  "title": "P = 199 → รับทุกชุด · telemetry-pending 199",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "pending 199"
+  ],
+  "seconds": 3.1,
+  "at_utc": "2026-12-21T06:47:01Z",
+  "gif": "evidence/gif/TC-G6-1.gif",
+  "video_s": 4.2,
+  "speed": 1.0,
+  "bytes": 486434
+ },
+ "TC-G6-2": {
+  "id": "TC-G6-2",
+  "title": "P + n = 200 → รับ · pending 200",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "success HTTP 201"
+  ],
+  "seconds": 3.7,
+  "at_utc": "2026-12-21T06:47:05Z",
+  "gif": "evidence/gif/TC-G6-2.gif",
+  "video_s": 4.8,
+  "speed": 1.0,
+  "bytes": 857293
+ },
+ "TC-G6-3": {
+  "id": "TC-G6-3",
+  "title": "P + n = 201 → 429 · Retry-After 60",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "error HTTP 429 Retry-After 60: งานปกติที่ค้างอยู่ 200 ภาพ รวมกับชุดนี้ 1 ภาพ เกิน 200 ภาพ · โปรดลองใหม่ใน 60 วินาที"
+  ],
+  "seconds": 1.2,
+  "at_utc": "2026-12-21T06:47:07Z",
+  "gif": "evidence/gif/TC-G6-3.gif",
+  "video_s": 1.6,
+  "speed": 1.0,
+  "bytes": 747966
+ },
+ "TC-G6-4": {
+  "id": "TC-G6-4",
+  "title": "ที่ P = 200 ส่งด่วน 5 → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "success HTTP 201"
+  ],
+  "seconds": 1.3,
+  "at_utc": "2026-12-21T06:47:09Z",
+  "gif": "evidence/gif/TC-G6-4.gif",
+  "video_s": 1.7,
+  "speed": 1.0,
+  "bytes": 801310
+ },
+ "TC-G6-5": {
+  "id": "TC-G6-5",
+  "title": "P = 192 ส่งปกติ 17 → 429 · Retry-After 120",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.3,
+  "at_utc": "2026-12-21T06:47:12Z",
+  "gif": "evidence/gif/TC-G6-5.gif",
+  "video_s": 3.2,
+  "speed": 1.0,
+  "bytes": 595446
+ },
+ "TC-G8-1": {
+  "id": "TC-G8-1",
+  "title": "เหตุผล 9 ตัวอักษร → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 9 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (ตอนนี้ 9 ตัวอักษร) · status OK original OK"
+  ],
+  "seconds": 5.6,
+  "at_utc": "2026-12-21T06:47:19Z",
+  "gif": "evidence/gif/TC-G8-1.gif",
+  "video_s": 6.8,
+  "speed": 1.0,
+  "bytes": 1031135
+ },
+ "TC-G8-2": {
+  "id": "TC-G8-2",
+  "title": "เหตุผล 10 ตัวอักษร → รับ · เก็บสถานะเดิม",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 10 code points · accepted True  · status WARN original OK"
+  ],
+  "seconds": 5.5,
+  "at_utc": "2026-12-21T06:47:25Z",
+  "gif": "evidence/gif/TC-G8-2.gif",
+  "video_s": 6.6,
+  "speed": 1.0,
+  "bytes": 1003772
+ },
+ "TC-G8-3": {
+  "id": "TC-G8-3",
+  "title": "เหตุผล 11 ตัวอักษร → รับ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 11 code points · accepted True  · status WARN original OK"
+  ],
+  "seconds": 5.5,
+  "at_utc": "2026-12-21T06:47:32Z",
+  "gif": "evidence/gif/TC-G8-3.gif",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 933093
+ },
+ "TC-G8-4": {
+  "id": "TC-G8-4",
+  "title": "เหตุผลมีช่องว่างหัวท้าย เหลือ 6 → ปฏิเสธ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reason 6 code points · accepted False เหตุผลต้องยาวอย่างน้อย 10 ตัวอักษร (ตอนนี้ 6 ตัวอักษร) · status OK original OK"
+  ],
+  "seconds": 5.6,
+  "at_utc": "2026-12-21T06:47:38Z",
+  "gif": "evidence/gif/TC-G8-4.gif",
+  "video_s": 6.7,
+  "speed": 1.0,
+  "bytes": 975451
+ },
+ "TC-G8-5": {
+  "id": "TC-G8-5",
+  "title": "staff1 → ไม่มีปุ่มแก้ผล · API 403",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "override-open buttons 0 · API HTTP 403"
+  ],
+  "seconds": 3.5,
+  "at_utc": "2026-12-21T06:47:43Z",
+  "gif": "evidence/gif/TC-G8-5.gif",
+  "video_s": 3.3,
+  "speed": 1.0,
+  "bytes": 509535
+ },
+ "TC-G8-6": {
+  "id": "TC-G8-6",
+  "title": "admin1 → API แก้ผล 403",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.5,
+  "at_utc": "2026-12-21T06:47:47Z",
+  "gif": "evidence/gif/TC-G8-6.gif",
+  "video_s": 3.3,
+  "speed": 1.0,
+  "bytes": 451319
+ },
+ "TC-G9-1": {
+  "id": "TC-G9-1",
+  "title": "OK 3 · WARN 2 → 60.0 · ไม่แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.0 · alert none · total 5"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-21T06:47:51Z",
+  "gif": "evidence/gif/TC-G9-1.gif",
+  "video_s": 5.6,
+  "speed": 1.0,
+  "bytes": 779358
+ },
+ "TC-G9-2": {
+  "id": "TC-G9-2",
+  "title": "OK 82 · WARN 55 → 59.9 · แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 59.9 · alert red · total 137"
+  ],
+  "seconds": 7.4,
+  "at_utc": "2026-12-21T06:48:00Z",
+  "gif": "evidence/gif/TC-G9-2.gif",
+  "video_s": 9.0,
+  "speed": 1.0,
+  "bytes": 2212460
+ },
+ "TC-G9-3": {
+  "id": "TC-G9-3",
+  "title": "OK 83 · WARN 55 → 60.1 · ไม่แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.1 · alert none · total 138"
+  ],
+  "seconds": 7.5,
+  "at_utc": "2026-12-21T06:48:09Z",
+  "gif": "evidence/gif/TC-G9-3.gif",
+  "video_s": 9.1,
+  "speed": 1.0,
+  "bytes": 2576204
+ },
+ "TC-G9-4": {
+  "id": "TC-G9-4",
+  "title": "OK 1 · WARN 15 → 6.3 (ปัดครึ่งขึ้น) · แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 6.3 · alert red · total 16"
+  ],
+  "seconds": 3.8,
+  "at_utc": "2026-12-21T06:48:14Z",
+  "gif": "evidence/gif/TC-G9-4.gif",
+  "video_s": 5.4,
+  "speed": 1.0,
+  "bytes": 1248897
+ },
+ "TC-G9-5": {
+  "id": "TC-G9-5",
+  "title": "INVALID 2 · ERROR 1 → NA · total 3",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate NA · alert none · total 3"
+  ],
+  "seconds": 4.9,
+  "at_utc": "2026-12-21T06:48:20Z",
+  "gif": "evidence/gif/TC-G9-5.gif",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 1307490
+ },
+ "TC-G9-6": {
+  "id": "TC-G9-6",
+  "title": "OK 3 · WARN 2 · INVALID 4 · ERROR 1 → 60.0 · total 10",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U1 ok_rate 60.0 · alert none · total 10"
+  ],
+  "seconds": 4.7,
+  "at_utc": "2026-12-21T06:48:26Z",
+  "gif": "evidence/gif/TC-G9-6.gif",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 1633352
+ },
+ "TC-G9-7": {
+  "id": "TC-G9-7",
+  "title": "แก้ OK 1 รายการเป็น WARN → 40.0 · แดง",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "after override U1 ok_rate 40.0 · alert red"
+  ],
+  "seconds": 5.8,
+  "at_utc": "2026-12-21T06:48:33Z",
+  "gif": "evidence/gif/TC-G9-7.gif",
+  "video_s": 7.5,
+  "speed": 1.0,
+  "bytes": 1535222
+ },
+ "TC-G9-8": {
+  "id": "TC-G9-8",
+  "title": "U2 ไม่ส่ง → total 0 · NA",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "U2 {'rate': 'NA', 'alert': 'none', 'total': '0', 'date': '2026-12-21'}"
+  ],
+  "seconds": 2.6,
+  "at_utc": "2026-12-21T06:48:37Z",
+  "gif": "evidence/gif/TC-G9-8.gif",
+  "video_s": 4.2,
+  "speed": 1.0,
+  "bytes": 526981
+ },
+ "TC-G11-1": {
+  "id": "TC-G11-1",
+  "title": "ดาวน์โหลด CSV → หัวคอลัมน์และแถว U1 ตรงกับรายงาน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "csv header date,unit,total,ok,warn,alert,invalid,error,ok_rate · U1 row ['2026-12-21,U1,10,3,2,0,4,1,60.0']"
+  ],
+  "seconds": 7.8,
+  "at_utc": "2026-12-21T06:48:46Z",
+  "gif": "evidence/gif/TC-G11-1.gif",
+  "video_s": 8.3,
+  "speed": 1.0,
+  "bytes": 1520334
+ },
+ "TC-G12-1": {
+  "id": "TC-G12-1",
+  "title": "staff2 ไม่เห็นผลของ U1",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "staff2 sees 0 rows, U1 rows 0"
+  ],
+  "seconds": 2.8,
+  "at_utc": "2026-12-21T06:48:50Z",
+  "gif": "evidence/gif/TC-G12-1.gif",
+  "video_s": 3.9,
+  "speed": 1.0,
+  "bytes": 704359
+ },
+ "TC-G12-2": {
+  "id": "TC-G12-2",
+  "title": "admin1 เปิด /submit และเรียก API ส่งชุด → ถูกกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 3.9,
+  "at_utc": "2026-12-21T06:48:54Z",
+  "gif": "evidence/gif/TC-G12-2.gif",
+  "video_s": 4.4,
+  "speed": 1.0,
+  "bytes": 428051
+ },
+ "TC-G12-3": {
+  "id": "TC-G12-3",
+  "title": "staff1 เปิด /telemetry และ /report → ถูกกัน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 4.7,
+  "at_utc": "2026-12-21T06:49:00Z",
+  "gif": "evidence/gif/TC-G12-3.gif",
+  "video_s": 5.2,
+  "speed": 1.0,
+  "bytes": 462990
+ },
+ "TC-G12-4": {
+  "id": "TC-G12-4",
+  "title": "reviewer1 เห็นทั้ง U1 และ U2",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "reviewer1 units ['U1', 'U2']"
+  ],
+  "seconds": 1.6,
+  "at_utc": "2026-12-21T06:49:02Z",
+  "gif": "evidence/gif/TC-G12-4.gif",
+  "video_s": 2.3,
+  "speed": 1.0,
+  "bytes": 591349
+ },
+ "TC-G12-5": {
+  "id": "TC-G12-5",
+  "title": "ไม่ล็อกอิน เปิด /results → /login",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "url http://127.0.0.1:3430/login"
+  ],
+  "seconds": 1.9,
+  "at_utc": "2026-12-21T06:49:04Z",
+  "gif": "evidence/gif/TC-G12-5.gif",
+  "video_s": 3.0,
+  "speed": 1.0,
+  "bytes": 190492
+ },
+ "TC-AUTH-1": {
+  "id": "TC-AUTH-1",
+  "title": "ล็อกอิน 4 บัญชี → หน้าแรกตามบทบาท · ออกจากระบบได้",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "staff1 → /submit (staff1 · staff · U1) · staff2 → /submit (staff2 · staff · U2) · reviewer1 → /results (reviewer1 · reviewer) · admin1 → /telemetry (admin1 · admin)"
+  ],
+  "seconds": 1.3,
+  "at_utc": "2026-12-21T06:49:06Z",
+  "gif": "evidence/gif/TC-AUTH-1.gif",
+  "video_s": 1.9,
+  "speed": 1.0,
+  "bytes": 471390
+ },
+ "TC-AUTH-2": {
+  "id": "TC-AUTH-2",
+  "title": "รหัสผ่านผิด → login-error",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "url http://127.0.0.1:3430/login · ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+  ],
+  "seconds": 1.2,
+  "at_utc": "2026-12-21T06:49:08Z",
+  "gif": "evidence/gif/TC-AUTH-2.gif",
+  "video_s": 1.1,
+  "speed": 1.0,
+  "bytes": 122935
+ },
+ "TC-UP-1": {
+  "id": "TC-UP-1",
+  "title": "30 ไฟล์ → ทั้ง 2 upstream รับงาน",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "upstream rows [{'up': '172.18.0.3:8000', 'state': 'up', 'count': 13}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 17}] · nginx upstream addrs (last 200 lines) ['172.18.0.3:8000', '172.18.0.4:8000']"
+  ],
+  "seconds": 5.9,
+  "at_utc": "2026-12-21T06:49:14Z",
+  "gif": "evidence/gif/TC-UP-1.gif",
+  "video_s": 6.4,
+  "speed": 1.0,
+  "bytes": 1315412
+ },
+ "TC-UP-2": {
+  "id": "TC-UP-2",
+  "title": "หยุด mock-ai-1 → งานไม่ ERROR · mock-ai-1 down",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "ERROR 0 / 20 · upstreams [{'up': '172.18.0.3:8000', 'state': 'down', 'count': 4}, {'up': '172.18.0.4:8000', 'state': 'up', 'count': 20}]"
+  ],
+  "seconds": 18.6,
+  "at_utc": "2026-12-21T06:49:34Z",
+  "gif": "evidence/gif/TC-UP-2.gif",
+  "video_s": 19.6,
+  "speed": 1.0,
+  "bytes": 2784468
+ },
+ "TC-KEY-1": {
+  "id": "TC-KEY-1",
+  "title": "NGINX ไม่มี Authorization → 401",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.8,
+  "at_utc": "2026-12-21T06:49:45Z",
+  "gif": "evidence/gif/TC-KEY-1.gif",
+  "video_s": 2.5,
+  "speed": 1.0,
+  "bytes": 256088
+ },
+ "TC-STAMP-1": {
+  "id": "TC-STAMP-1",
+  "title": "build-stamp ครบทุกหน้า",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "staff1/submit: hw-1a-cy85i0\nAI_MODE=mock\ncommit 27d474f\n2026-12-21 06:49:47 UTC | staff1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 27d474f\n2026-12-21 06:49:48 UTC | reviewer1/results: hw-1a-cy85i0\nAI_MODE=mock\ncommit 27d474f\n2026-12-21 06:49:50 UTC | reviewer1/report: hw-1a-cy85i0\nAI_MODE=mock\ncommit 27d474f\n2026-12-21 06:49:51 UTC | admin1/telemetry: hw-1a-cy85i0\nAI_MODE=mock\ncommit 27d474f\n2026-12-21 06:49:52 UTC"
+  ],
+  "seconds": 7.0,
+  "at_utc": "2026-12-21T06:49:53Z",
+  "gif": "evidence/gif/TC-STAMP-1.gif",
+  "video_s": 8.4,
+  "speed": 1.0,
+  "bytes": 1894015
+ },
+ "TC-TEL-1": {
+  "id": "TC-TEL-1",
+  "title": "พัก Dispatcher มีงานปกติ 7 → telemetry-pending 7",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "pending 7 · paused true"
+  ],
+  "seconds": 3.0,
+  "at_utc": "2026-12-21T06:49:57Z",
+  "gif": "evidence/gif/TC-TEL-1.gif",
+  "video_s": 4.1,
+  "speed": 1.0,
+  "bytes": 711524
+ },
+ "TC-API-1": {
+  "id": "TC-API-1",
+  "title": "API ทดสอบไม่มี key หรือ key ผิด → ปฏิเสธ · ข้อมูลไม่ถูกลบ",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 4.7,
+  "at_utc": "2026-12-21T06:50:03Z",
+  "gif": "evidence/gif/TC-API-1.gif",
+  "video_s": 4.4,
+  "speed": 1.0,
+  "bytes": 725975
+ },
+ "TC-HEALTH-1": {
+  "id": "TC-HEALTH-1",
+  "title": "GET /api/health → 200",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [],
+  "seconds": 2.8,
+  "at_utc": "2026-12-21T06:50:06Z",
+  "gif": "evidence/gif/TC-HEALTH-1.gif",
+  "video_s": 2.5,
+  "speed": 1.0,
+  "bytes": 259541
+ },
+ "TC-RES-1": {
+  "id": "TC-RES-1",
+  "title": "results-summary และข้อมูลทุกแถว",
+  "verdict": "PASS",
+  "detail": "",
+  "notes": [
+   "summary count 4 pending 0 · statuses {'ALERT': 1, 'WARN': 1, 'OK': 2}"
+  ],
+  "seconds": 3.9,
+  "at_utc": "2026-12-21T06:50:11Z",
+  "gif": "evidence/gif/TC-RES-1.gif",
+  "video_s": 4.3,
+  "speed": 1.0,
+  "bytes": 836574
+ }
+}
