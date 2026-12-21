@@ -53,9 +53,9 @@ def metrics() -> dict:
     phase = phase_file.read_text().strip() if phase_file.is_file() else "setup"
     commit = subprocess.run(["git", "-C", str(HOME / "evidence"), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip() or None
-    try:
-        up = float(Path("/proc/uptime").read_text().split()[0])
-    except OSError:  # not Linux (local test)
+    try:  # age of PID 1 = since the container (instance) started; /proc/uptime is the host's
+        up = float(subprocess.run(["ps", "-o", "etimes=", "-p", "1"], capture_output=True, text=True).stdout)
+    except (OSError, ValueError):  # not Linux (local test)
         up = 0.0
     return {"phase": phase, "commit": commit, "instance_id": ARGS.instance_id,
             "instance_status": "running", "hourly_rate": ARGS.rate,

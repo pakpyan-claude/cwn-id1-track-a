@@ -100,7 +100,7 @@ def main() -> int:
             inst = instance(key, a.iid)
             host, port = ssh_endpoint(inst)
             state = inst.get("actual_status")
-            print(f"{time.strftime('%H:%M:%S')} {state} {inst.get('status_msg', '')[:80]}", flush=True)
+            print(f"{time.strftime('%H:%M:%S')} {state} {(inst.get('status_msg') or '')[:80]}", flush=True)
             if state == "running" and host:
                 print(json.dumps({"ssh_host": host, "ssh_port": port, "label": inst.get("label"),
                                   "gpu": inst.get("gpu_name"), "num_gpus": inst.get("num_gpus"),
