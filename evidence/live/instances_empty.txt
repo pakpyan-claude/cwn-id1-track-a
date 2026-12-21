@@ -1,0 +1,2 @@
+# 2026-12-21T05:57:36Z UTC · rent.py list (Vast.ai /api/v1/instances/) · after destroying 67067587 (hw-1a-cy85i0)
+instances: 0
