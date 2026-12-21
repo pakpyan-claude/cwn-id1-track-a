@@ -86,3 +86,67 @@ dagplan.py report coolercheck
 พรอมต์: "เตรียมเลย" (ตอบคำถาม "ให้เตรียมสคริปต์ timelapse และขั้นตอนบนเครื่องเช่าของแทร็ก A ก่อนเช่าเลยไหม")
 
 ผล: `hw/app/ai/ops/` — `rent.py` (Vast.ai API: search · create · wait · show ลบค่าลับ · destroy) · `remote_a.sh` (recorder → setup → serve c1/c2/c3 → feed · ค่าลับผ่าน stdin) · `feed.py` (nvidia-smi + ไฟล์ผล ให้ dashboard ผ่าน tunnel) · `timelapse.py` (จับ dashboard ทุก 20 วินาที เบลออีเมล/ยอดเงิน/API key แล้ว scp ทันที) · `webops.py` (C1 E2E · trickle · GIF /telemetry) · `RUNBOOK-A.md` · และ `ai/train/eval_hidden.py` (C2 ชุดลับ 200 ภาพตาม ORDER) · ทดสอบบนเครื่องเรา: timelapse กับ feed จำลอง · E2E และ GIF กับเว็บโหมด mock
+
+## Step 5–6 · ระยะ M และ C บนเครื่องที่เช่า
+
+```text
+เช่าเลย
+```
+
+```text
+เทรนถึงไหนแล้ว
+```
+
+```text
+ทำ eval ต่อเลย
+```
+
+```text
+รับทราบ ทำต่อได้เลย
+```
+
+บริบทที่ให้ AI ใช้: `app/ai/ops/RUNBOOK-A.md` · หัวข้อ "ระบบหลักฐาน" "การวัดคุณภาพบนชุดวัดผลลับ" "การวัด Serving" ของโจทย์กลาง · ไฟล์โจทย์ 10 หัวข้อ 3 · 6 · 8 · ผู้สอบเป็นผู้ยืนยันก่อนเช่าเครื่องและก่อนแต่ละช่วงที่ใช้เครดิต
+
+ผล: `results/train/` · `results/quality/` · `results/serving/` · `results/deploy/E2E.md` · `evidence/gif/gpu-*.gif` · คำตอบ `results/answers/M1-M4.md` · `results/answers/C1-C5.md`
+
+## Step 6 หลังคืนเครื่อง · COMPARE และ SERVING (M4 · C5)
+
+```text
+เขียนคำตอบใน results/answers ต่อเลย
+```
+
+AI เขียน `results/train/COMPARE.md` และ `results/serving/SERVING.md` บนเครื่องเรา (ไม่ได้อยู่ใน heartbeat จึงไม่กระทบกติกา sha256) · คำนวณตัวชี้วัด Validation ซ้ำด้วยสคริปต์แยก · ตรวจภาพชุดวัดผลลับด้วยตาจากภาพที่วาดกรอบของโมเดลที่เทรน · อ้างการใช้ GPU จาก `heartbeat.jsonl`
+
+## Step 7 · ระยะ D (โหมดจำลอง)
+
+```text
+ระหว่างรอ เริ่ม Phase D ทำ Playwright tests
+```
+
+```text
+ติดตั้ง playwright-cli แล้วทำ D1 ต่อเลย
+```
+
+```text
+Go to D3 first
+```
+
+```text
+แก้ F1 กับ F4 ต่อเลย การแก้จะไม่ผิดกฏอะไรของอาจารย์ใช่ไหม
+```
+
+D3 ใช้ Codex บัญชี `cyolo1` ผ่านสกิล `cyolo` · พรอมต์ที่ส่งให้ผู้ตรวจอยู่ใน `test/evidence/plan-review/prompt.txt`
+
+ผล: `test/` ทั้งโฟลเดอร์ · `evidence/gif/TC-*.gif` · คำตอบ `results/answers/D1-D5.md`
+
+## Step 8 · ปิดงาน
+
+```text
+ระหว่างรอ เขียน cost.md กับเตรียม Release ไว้ก่อน
+```
+
+```text
+Yes, after 13:57
+```
+
+ผล: ไฟล์ปิดงานบน `evidence-live` (`instances_empty.txt` · `vast_backcheck.mp4` · `vast_billing.csv`) · `results/cost.md` · คำตอบ `results/answers/E1.md`
