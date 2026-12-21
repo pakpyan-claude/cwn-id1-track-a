@@ -169,7 +169,8 @@ async def predict(
         with Image.open(io.BytesIO(content)) as image:
             if image.format not in ("JPEG", "PNG"):
                 raise HTTPException(status_code=415, detail="only JPEG and PNG images are supported")
-            rgb = np.asarray(image.convert("RGB"))
+            # Ultralytics treats numpy arrays as BGR (OpenCV order), like the files train.py validates on
+            bgr = np.ascontiguousarray(np.asarray(image.convert("RGB"))[:, :, ::-1])
     except (UnidentifiedImageError, OSError, ValueError) as exc:
         raise HTTPException(status_code=400, detail="invalid image") from exc
-    return await batcher.predict(rgb, model)
+    return await batcher.predict(bgr, model)
