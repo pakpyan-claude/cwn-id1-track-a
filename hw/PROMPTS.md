@@ -80,3 +80,9 @@ dagplan.py report coolercheck
 บริบทที่ให้ AI ใช้: checklist ข้อ "ซ้อมเทรน 1 epoch, eval, loadgen, dashboard กับ mock หรือข้อมูลชุดเล็ก" · หัวข้อ "การวัด Serving" · "รูปแบบล็อก NGINX" · "รูปแบบของไฟล์ผล" ในโจทย์กลาง
 
 ผลและบั๊กที่แก้: `results/answers/S3-rehearsal.md`
+
+## Step 5 prep · เครื่องมือบนเครื่องเช่า (ก่อนเช่า)
+
+พรอมต์: "เตรียมเลย" (ตอบคำถาม "ให้เตรียมสคริปต์ timelapse และขั้นตอนบนเครื่องเช่าของแทร็ก A ก่อนเช่าเลยไหม")
+
+ผล: `hw/app/ai/ops/` — `rent.py` (Vast.ai API: search · create · wait · show ลบค่าลับ · destroy) · `remote_a.sh` (recorder → setup → serve c1/c2/c3 → feed · ค่าลับผ่าน stdin) · `feed.py` (nvidia-smi + ไฟล์ผล ให้ dashboard ผ่าน tunnel) · `timelapse.py` (จับ dashboard ทุก 20 วินาที เบลออีเมล/ยอดเงิน/API key แล้ว scp ทันที) · `webops.py` (C1 E2E · trickle · GIF /telemetry) · `RUNBOOK-A.md` · และ `ai/train/eval_hidden.py` (C2 ชุดลับ 200 ภาพตาม ORDER) · ทดสอบบนเครื่องเรา: timelapse กับ feed จำลอง · E2E และ GIF กับเว็บโหมด mock
