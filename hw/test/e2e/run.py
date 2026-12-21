@@ -26,6 +26,8 @@ HW = Path(__file__).resolve().parents[2]
 
 
 def main() -> int:
+    for stream in (sys.stdout, sys.stderr):  # Thai details must not crash a redirected console (cp1252)
+        stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser()
     p.add_argument("only", nargs="*")
     p.add_argument("--out", type=Path, default=HW / "test" / "e2e" / "results.json")
